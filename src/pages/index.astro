@@ -2,9 +2,11 @@
 import { SECTION_ORDER } from '../i18n/routes.ts';
 import { UI } from '../i18n/ui.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedProjects } from '../lib/content.ts';
 
 const locale = 'es' as const;
 const t = UI[locale];
+const projects = await getPublishedProjects(locale);
 ---
 
 <BaseLayout
@@ -20,7 +22,8 @@ const t = UI[locale];
       <h1>{t.shell.heading}</h1>
       <p>{t.shell.lead}</p>
       <p class="shell-meta">
-        <code>color-scheme: dark</code> · <code>0 KB JS</code> · <code>script-src 'none'</code>
+        <code>color-scheme: dark</code> · <code>0 KB JS</code> · <code>script-src 'none'</code> ·{' '}
+        <code>{projects.length} proyectos validados</code>
       </p>
     </div>
   </section>

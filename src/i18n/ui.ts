@@ -1,3 +1,4 @@
+import { PROFILE } from '../data/profile.ts';
 import type { Locale } from './locales.ts';
 import type { SectionKey } from './routes.ts';
 
@@ -19,6 +20,45 @@ export interface UiDictionary {
     readonly fontAttributionPrefix: string;
     readonly fontLicenseLabel: string;
   };
+  readonly hero: {
+    readonly cvLabel: string;
+    readonly githubLabel: string;
+    readonly linkedinLabel: string;
+    readonly emailLabel: string;
+    readonly coreStackLabel: string;
+  };
+  readonly projects: {
+    readonly selectedHeading: string;
+    readonly selectedKicker: string;
+    readonly otherHeading: string;
+    readonly otherKicker: string;
+    readonly readCaseStudy: string;
+    readonly repositoryLabel: string;
+    readonly demoLabel: string;
+  };
+  readonly experience: {
+    readonly kicker: string;
+    readonly heading: string;
+    readonly educationHeading: string;
+  };
+  readonly stack: {
+    readonly kicker: string;
+    readonly heading: string;
+  };
+  readonly contact: {
+    readonly kicker: string;
+    readonly heading: string;
+    readonly lead: string;
+    readonly emailAction: string;
+    readonly cvAction: string;
+  };
+  readonly caseStudy: {
+    readonly backToProjects: string;
+    readonly roleLabel: string;
+    readonly yearLabel: string;
+    readonly stackLabel: string;
+    readonly linksLabel: string;
+  };
   readonly shell: {
     readonly title: string;
     readonly description: string;
@@ -39,7 +79,7 @@ export interface UiDictionary {
 
 export const UI: Readonly<Record<Locale, UiDictionary>> = {
   es: {
-    brand: 'Nombre Apellido',
+    brand: PROFILE.name,
     skipToContent: 'Saltar al contenido principal',
     navLabel: 'Navegación principal',
     nav: {
@@ -54,21 +94,60 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       githubLabel: 'GitHub',
       linkedinLabel: 'LinkedIn',
       emailLabel: 'Email',
-      githubUrl: 'https://github.com/example',
-      linkedinUrl: 'https://www.linkedin.com/in/example',
-      emailHref: 'mailto:hello@example.com',
-      rights: 'Nombre Apellido — Portfolio técnico (placeholder)',
+      githubUrl: PROFILE.githubUrl,
+      linkedinUrl: PROFILE.linkedinUrl,
+      emailHref: `mailto:${PROFILE.email}`,
+      rights: `${PROFILE.name} — Portfolio técnico`,
       fontAttributionPrefix: 'Tipografía: Geist Sans y Geist Mono',
       fontLicenseLabel: 'Licencia SIL OFL 1.1',
     },
+    hero: {
+      cvLabel: 'Descargar CV (ES)',
+      githubLabel: 'GitHub',
+      linkedinLabel: 'LinkedIn',
+      emailLabel: 'Email',
+      coreStackLabel: 'Stack principal',
+    },
+    projects: {
+      selectedKicker: 'Trabajo destacado',
+      selectedHeading: 'Proyectos seleccionados',
+      otherKicker: 'Más trabajo',
+      otherHeading: 'Otros proyectos',
+      readCaseStudy: 'Leer case study',
+      repositoryLabel: 'Repositorio',
+      demoLabel: 'Demo',
+    },
+    experience: {
+      kicker: 'Trayectoria',
+      heading: 'Experiencia y educación',
+      educationHeading: 'Educación',
+    },
+    stack: {
+      kicker: 'Capacidades técnicas',
+      heading: 'Stack técnico',
+    },
+    contact: {
+      kicker: 'Contacto directo',
+      heading: 'Hablemos',
+      lead: 'Sin formularios ni intermediarios: puedes escribirme directamente por correo o revisar mi código y trayectoria.',
+      emailAction: 'Enviar email',
+      cvAction: 'Descargar CV (ES)',
+    },
+    caseStudy: {
+      backToProjects: 'Volver a proyectos',
+      roleLabel: 'Rol',
+      yearLabel: 'Año',
+      stackLabel: 'Stack',
+      linksLabel: 'Enlaces',
+    },
     shell: {
-      title: 'Nombre Apellido — Full Stack Developer (Placeholder)',
+      title: `${PROFILE.name} — Full Stack Developer`,
       description:
         'Portfolio técnico bilingüe de Full Stack Developer orientado a arquitectura, calidad y rendimiento.',
-      kicker: 'Fase 2 · Base visual y shell accesible',
-      heading: 'Full Stack Developer',
-      lead: 'Estructura base en modo oscuro único, tipografía Geist self-hosted y cero JavaScript en el cliente. Las secciones de contenido real y case studies se incorporarán en las Fases 3 a 5.',
-      sectionPlaceholder: 'Región estructural reservada para las Fases 3 y 4.',
+      kicker: 'Fase 3 · Contenido, i18n y validadores activos',
+      heading: PROFILE.role.es,
+      lead: PROFILE.valueProposition.es,
+      sectionPlaceholder: 'Región estructural validada; se maquetará en la Fase 4.',
     },
     notFound: {
       title: '404 — Página no encontrada / Page not found',
@@ -81,7 +160,7 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
     },
   },
   en: {
-    brand: 'Nombre Apellido',
+    brand: PROFILE.name,
     skipToContent: 'Skip to main content',
     navLabel: 'Primary navigation',
     nav: {
@@ -96,21 +175,60 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       githubLabel: 'GitHub',
       linkedinLabel: 'LinkedIn',
       emailLabel: 'Email',
-      githubUrl: 'https://github.com/example',
-      linkedinUrl: 'https://www.linkedin.com/in/example',
-      emailHref: 'mailto:hello@example.com',
-      rights: 'Nombre Apellido — Technical portfolio (placeholder)',
+      githubUrl: PROFILE.githubUrl,
+      linkedinUrl: PROFILE.linkedinUrl,
+      emailHref: `mailto:${PROFILE.email}`,
+      rights: `${PROFILE.name} — Technical portfolio`,
       fontAttributionPrefix: 'Typography: Geist Sans and Geist Mono',
       fontLicenseLabel: 'SIL OFL 1.1 License',
     },
+    hero: {
+      cvLabel: 'Download CV (EN)',
+      githubLabel: 'GitHub',
+      linkedinLabel: 'LinkedIn',
+      emailLabel: 'Email',
+      coreStackLabel: 'Core stack',
+    },
+    projects: {
+      selectedKicker: 'Selected work',
+      selectedHeading: 'Selected projects',
+      otherKicker: 'More work',
+      otherHeading: 'Other projects',
+      readCaseStudy: 'Read case study',
+      repositoryLabel: 'Repository',
+      demoLabel: 'Live demo',
+    },
+    experience: {
+      kicker: 'Background',
+      heading: 'Experience & education',
+      educationHeading: 'Education',
+    },
+    stack: {
+      kicker: 'Technical capabilities',
+      heading: 'Tech stack',
+    },
+    contact: {
+      kicker: 'Direct contact',
+      heading: 'Get in touch',
+      lead: 'No forms or gatekeepers: reach out directly via email or inspect my code and background.',
+      emailAction: 'Send email',
+      cvAction: 'Download CV (EN)',
+    },
+    caseStudy: {
+      backToProjects: 'Back to projects',
+      roleLabel: 'Role',
+      yearLabel: 'Year',
+      stackLabel: 'Stack',
+      linksLabel: 'Links',
+    },
     shell: {
-      title: 'Nombre Apellido — Full Stack Developer (Placeholder)',
+      title: `${PROFILE.name} — Full Stack Developer`,
       description:
         'Bilingual Full Stack Developer technical portfolio focused on architecture, quality, and performance.',
-      kicker: 'Phase 2 · Visual baseline and accessible shell',
-      heading: 'Full Stack Developer',
-      lead: 'Dark-only visual foundation, self-hosted Geist typography, and zero client JavaScript. Content sections and case studies will be added in Phases 3 through 5.',
-      sectionPlaceholder: 'Structural anchor region reserved for Phases 3 and 4.',
+      kicker: 'Phase 3 · Content, i18n, and validators active',
+      heading: PROFILE.role.en,
+      lead: PROFILE.valueProposition.en,
+      sectionPlaceholder: 'Validated structural anchor region; UI will be built in Phase 4.',
     },
     notFound: {
       title: '404 — Page not found',

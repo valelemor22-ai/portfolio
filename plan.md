@@ -2,8 +2,8 @@
 
 **Estado:** aprobado (revisado tras auditoría técnica)  
 **Fecha:** 2026-11-19 (actualizado: 2026-11-20)  
-**Fase actual:** Fase 2 completada (pendiente aprobación de cierre). Fase 3 pendiente de brief y confirmación.  
-**Implementación:** Fase 1 (bootstrap seguro) y Fase 2 (base visual dark-only y shell accesible) completadas y verificadas.
+**Fase actual:** Fase 3 completada (pendiente aprobación de cierre). Fase 4 pendiente de brief y confirmación.  
+**Implementación:** Fases 1, 2 y 3 completadas y verificadas.
 
 ---
 
@@ -660,13 +660,14 @@ corepack pnpm lhci
 - **Qué:** tokens (modo oscuro único con `color-scheme: dark`), reset, fuentes, `BaseLayout`, header, footer, skip link, view transitions, 404 y navegación responsive (`flex-wrap` sin `<details>`).
 - **Por qué:** fijar el sistema visual y la base de accesibilidad antes de secciones.
 - **Gate:** sin FOUC; 0 KB de JS en el cliente; foco visible; reduced motion; contraste verificado en paleta oscura; cero estilos/scripts inline; sin overflow a 320px.
-- **Estado:** completada (2026-11-20; pendiente aprobación de cierre).
+- **Estado:** completada (2026-11-20).
 
 ### Fase 3 — Contenido, i18n y validadores
 
 - **Qué:** `content.config.ts`, 3 proyectos placeholder por idioma, datos de perfil/experiencia/educación/stack, diccionario UI, rutas, integridad bilingüe (incluyendo `src/data/*.ts`, existencia de CVs y prohibición de HTML crudo en Markdown) y tests.
 - **Por qué:** el contenido y sus reglas son el contrato de las páginas.
 - **Gate:** schema estricto; ambos idiomas; secciones obligatorias; `src/data/*.ts` y Markdown sin HTML crudo validados en build; tests de rutas, fechas e integridad; fixtures inválidas fallan con mensajes claros.
+- **Estado:** completada (2026-11-20; pendiente aprobación de cierre).
 
 ### Fase 4 — Home recruiter-first
 

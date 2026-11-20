@@ -4,15 +4,15 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Fase actual y progreso
 
-- **Fase actual:** Fase 2 — Base visual dark-only y shell accesible completada el 2026-11-20 (pendiente aprobación de cierre y commit antes de Fase 3).
-- **Completado:** Fase 0 (plan aprobado/auditado), Fase 1 (commit `56a7e6f`), Fase 2 (tokens dark-only WCAG AA/AAA, Geist Sans/Mono `1.9.2` WOFF2 + OFL, `BaseLayout`, `Header`, `Footer`, `SkipLink`, `LanguageSwitcher`, `/`, `/en/`, `404.astro`).
-- **Deuda temporal (bloqueada por fecha):** retirar `overrides: get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` a partir del `2026-11-24` (cuando `get-uri@8.0.2` cumpla cuarentena de 7d).
+- **Fase actual:** Fase 3 — Contenido, i18n y validadores completada el 2026-11-20 (pendiente aprobación de cierre; commit lo hace el usuario).
+- **Completado:** Fase 0, Fase 1 (`56a7e6f`), Fase 2 (`030dfe6`), Fase 3 (`content.config.ts`, 6 proyectos placeholder ES/EN, `src/data/*.ts`, `public/cv/*.pdf`, `format.ts`, `content-contract.ts`, `content-integrity.ts`, `content.ts`, 29/29 tests).
+- **Deuda temporal (bloqueada por fecha):** retirar `overrides: get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` a partir del `2026-11-24`.
 
 ## Estado actual
 
-- Repo Git en `main` (`56a7e6f`); cambios de Fase 2 en working tree pendientes de revisión/commit.
+- Repo Git en `main` (`030dfe6` en `origin/main`); cambios de Fase 3 en working tree listos para revisión/commit manual del usuario.
 - Entorno local: Node `24.16.0` + Corepack `0.35.0` en Windows (desde WSL2 vía `cmd.exe /c ... < /dev/null`); `pnpm@12.19.0`.
-- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit --audit-level high` ✅ (0 vulns) | `check` ✅ (0 errores) | `test` ✅ (13/13) | `build` ✅ (3 páginas, 0 JS, 8.6 KB CSS, 0 inline).
+- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit --audit-level high` ✅ (0 vulns) | `check` ✅ (28 archivos, 0 errores) | `test` ✅ (29/29) | `build` ✅ (3 páginas, 0 JS, 0 inline, integridad activa).
 
 ## Decisiones clave (y por qué)
 
@@ -41,9 +41,11 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 - No actualizar por iniciativa propia: respetar cuarentena de 7d y peer de `@astrojs/check`; usar `overrides` acotados y temporales solo con aprobación si una transitiva queda bloqueada por cuarentena.
 - En Windows usar `corepack pnpm ...` (y desde WSL2 invocar vía `cmd.exe /c ... < /dev/null` para evitar bloqueos de stdin en interop); `"test": "node --test \"tests/**/*.test.ts\""` funciona portable en Windows y Linux.
 - En TypeScript 6.0 `compilerOptions.types` ya no auto-incluye `@types/*`: declarar `"types": ["node"]` explícitamente en `tsconfig.json`.
+- En Astro 7.4.11, importar `z` desde `astro/zod` (Zod v4, usar `z.url()`), y resolver rutas a `public/` desde `process.cwd()` en código ejecutado dentro del bundle `.prerender/`.
+- **Commits y pushes:** nunca ejecutar `git commit` ni `git push`; el usuario hace todos los commits manualmente.
 
 ## Próximos pasos y bloqueos
 
-- **Siguiente:** esperar aprobación de cierre de Fase 2 (y commit si aplica) antes de presentar el brief de la Fase 3 (Content Collections, i18n completo y validadores).
+- **Siguiente:** esperar aprobación de cierre de Fase 3 antes de presentar el brief de la Fase 4 (Home recruiter-first).
 - **Bloqueos de contenido:** CV por idioma, textos reales, email, GitHub, LinkedIn, experiencia, educación, proyectos y capturas.
 - **Bloqueos de despliegue:** elegir host con cabeceras y dominio final antes de Fase 8.

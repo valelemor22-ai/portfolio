@@ -1,4 +1,4 @@
-import type { Locale } from './locales.ts';
+import { getAlternateLocale, type Locale } from './locales.ts';
 
 export const SECTION_ANCHORS = {
   work: '#work',
@@ -16,6 +16,12 @@ export const SECTION_ORDER: readonly SectionKey[] = [
   'contact',
 ];
 
+export interface TranslatableProjectRef {
+  readonly locale: Locale;
+  readonly slug: string;
+  readonly translationKey: string;
+}
+
 export function homePath(locale: Locale): string {
   return locale === 'es' ? '/' : '/en/';
 }
@@ -25,6 +31,26 @@ export function sectionPath(locale: Locale, section: SectionKey): string {
 }
 
 export function projectPath(locale: Locale, slug: string): string {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error(`Invalid project slug "${slug}". Expected lowercase kebab-case.`);
+  }
   const prefix = locale === 'es' ? '/proyectos' : '/en/projects';
   return `${prefix}/${slug}/`;
+}
+
+export function resolveAlternateProjectPath(
+  translationKey: string,
+  currentLocale: Locale,
+  entries: readonly TranslatableProjectRef[],
+): string {
+  const targetLocale = getAlternateLocale(currentLocale);
+  const match = entries.find(
+    (entry) => entry.translationKey === translationKey && entry.locale === targetLocale,
+  );
+  if (!match) {
+    throw new Error(
+      `Missing "${targetLocale}" translation for project translationKey "${translationKey}".`,
+    );
+  }
+  return projectPath(targetLocale, match.slug);
 }
