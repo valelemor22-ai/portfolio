@@ -1,0 +1,13 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { UI } from '../../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const label = UI[locale].skipToContent;
+---
+
+<a class="skip-link" href="#main-content">{label}</a>

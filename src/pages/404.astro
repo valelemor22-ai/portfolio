@@ -1,0 +1,46 @@
+---
+import { UI } from '../i18n/ui.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const es = UI.es.notFound;
+const en = UI.en.notFound;
+---
+
+<BaseLayout
+  locale="es"
+  title={es.title}
+  description={es.description}
+  currentPath="/"
+  alternatePath="/en/"
+  markActiveLanguage={false}
+  noindex={true}
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="container">
+      <p class="section-kicker">404</p>
+      <h1 id="not-found-title">
+        <span>{es.heading}</span> / <span lang="en">{en.heading}</span>
+      </h1>
+
+      <div class="not-found-grid">
+        <article class="not-found-card" lang="es">
+          <p class="section-kicker">{es.kicker}</p>
+          <h2>{es.heading}</h2>
+          <p>{es.message}</p>
+          <a class="button-primary" href="/" lang="es" hreflang="es">
+            {es.backHome}
+          </a>
+        </article>
+
+        <article class="not-found-card" lang="en">
+          <p class="section-kicker">{en.kicker}</p>
+          <h2>{en.heading}</h2>
+          <p>{en.message}</p>
+          <a class="button-primary" href="/en/" lang="en" hreflang="en">
+            {en.backHome}
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

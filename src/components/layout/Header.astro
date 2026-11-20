@@ -1,0 +1,51 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { SECTION_ORDER, homePath, sectionPath } from '../../i18n/routes.ts';
+import { UI } from '../../i18n/ui.ts';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  alternatePath: string;
+  markActiveLanguage?: boolean;
+}
+
+const {
+  locale,
+  currentPath,
+  alternatePath,
+  markActiveLanguage = true,
+} = Astro.props;
+const t = UI[locale];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href={homePath(locale)}>
+      <span class="site-brand-dot" aria-hidden="true"></span>
+      <span>{t.brand}</span>
+    </a>
+
+    <nav class="header-nav" aria-label={t.navLabel}>
+      <ul class="nav-list" role="list">
+        {
+          SECTION_ORDER.map((section) => (
+            <li>
+              <a class="nav-link" href={sectionPath(locale, section)}>
+                {t.nav[section]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <LanguageSwitcher
+      locale={locale}
+      currentPath={currentPath}
+      alternatePath={alternatePath}
+      markActive={markActiveLanguage}
+    />
+  </div>
+</header>

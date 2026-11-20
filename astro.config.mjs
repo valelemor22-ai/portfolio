@@ -7,6 +7,13 @@ export default defineConfig({
   site,
   trailingSlash: 'always',
   prefetch: false,
+  i18n: {
+    defaultLocale: 'es',
+    locales: ['es', 'en'],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   build: {
     format: 'directory',
     inlineStylesheets: 'never',

@@ -2,8 +2,8 @@
 
 **Estado:** aprobado (revisado tras auditoría técnica)  
 **Fecha:** 2026-11-19 (actualizado: 2026-11-20)  
-**Fase actual:** Fase 1 completada. Fase 2 pendiente de brief y confirmación.  
-**Implementación:** bootstrap seguro de Fase 1 completado y verificado.
+**Fase actual:** Fase 2 completada (pendiente aprobación de cierre). Fase 3 pendiente de brief y confirmación.  
+**Implementación:** Fase 1 (bootstrap seguro) y Fase 2 (base visual dark-only y shell accesible) completadas y verificadas.
 
 ---
 
@@ -660,6 +660,7 @@ corepack pnpm lhci
 - **Qué:** tokens (modo oscuro único con `color-scheme: dark`), reset, fuentes, `BaseLayout`, header, footer, skip link, view transitions, 404 y navegación responsive (`flex-wrap` sin `<details>`).
 - **Por qué:** fijar el sistema visual y la base de accesibilidad antes de secciones.
 - **Gate:** sin FOUC; 0 KB de JS en el cliente; foco visible; reduced motion; contraste verificado en paleta oscura; cero estilos/scripts inline; sin overflow a 320px.
+- **Estado:** completada (2026-11-20; pendiente aprobación de cierre).
 
 ### Fase 3 — Contenido, i18n y validadores
 

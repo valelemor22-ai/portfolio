@@ -1,18 +1,39 @@
 ---
-const title = 'Portfolio — Bootstrap';
+import { SECTION_ORDER } from '../i18n/routes.ts';
+import { UI } from '../i18n/ui.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const locale = 'es' as const;
+const t = UI[locale];
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>Portfolio</h1>
-      <p>Bootstrap de Fase 1 operativo.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  locale={locale}
+  title={t.shell.title}
+  description={t.shell.description}
+  currentPath="/"
+  alternatePath="/en/"
+>
+  <section class="section">
+    <div class="container shell-intro">
+      <p class="section-kicker">{t.shell.kicker}</p>
+      <h1>{t.shell.heading}</h1>
+      <p>{t.shell.lead}</p>
+      <p class="shell-meta">
+        <code>color-scheme: dark</code> · <code>0 KB JS</code> · <code>script-src 'none'</code>
+      </p>
+    </div>
+  </section>
+
+  {
+    SECTION_ORDER.map((section) => (
+      <section id={section} class="section" aria-labelledby={`heading-${section}`}>
+        <div class="container">
+          <p class="section-kicker">#{section}</p>
+          <h2 id={`heading-${section}`}>{t.nav[section]}</h2>
+          <p>{t.shell.sectionPlaceholder}</p>
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
