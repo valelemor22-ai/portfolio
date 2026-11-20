@@ -1,0 +1,83 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { UI } from '../../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  role: string;
+  year: number;
+  links: {
+    readonly repo?: string;
+    readonly demo?: string;
+  };
+}
+
+const { locale, title, role, year, links } = Astro.props;
+const t = UI[locale].projects;
+---
+
+<div class="project-meta">
+  <div class="project-meta-facts">
+    <span class="project-meta-year">{year}</span>
+    <span class="project-meta-sep" aria-hidden="true">/</span>
+    <span class="project-meta-role">{role}</span>
+  </div>
+
+  <div class="project-meta-links">
+    {
+      links.repo && (
+        <a
+          class="inline-link"
+          href={links.repo}
+          rel="noopener noreferrer"
+          aria-label={`${t.repositoryLabel}: ${title}`}
+        >
+          <span>{t.repositoryLabel}</span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+      )
+    }
+    {
+      links.demo && (
+        <a
+          class="inline-link"
+          href={links.demo}
+          rel="noopener noreferrer"
+          aria-label={`${t.demoLabel}: ${title}`}
+        >
+          <span>{t.demoLabel}</span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+      )
+    }
+  </div>
+</div>

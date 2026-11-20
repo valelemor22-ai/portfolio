@@ -1,0 +1,83 @@
+---
+import { EDUCATION } from '../../data/education.ts';
+import { EXPERIENCE } from '../../data/experience.ts';
+import { formatDateRange } from '../../i18n/format.ts';
+import type { Locale } from '../../i18n/locales.ts';
+import { UI } from '../../i18n/ui.ts';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale].experience;
+---
+
+<section id="experience" class="section" aria-labelledby="heading-experience">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-kicker">{t.kicker}</p>
+      <h2 id="heading-experience">{t.heading}</h2>
+    </div>
+
+    <ol class="timeline-list" role="list">
+      {
+        EXPERIENCE.map((item) => (
+          <li class="timeline-item">
+            <div class="timeline-meta">
+              <p class="timeline-dates">
+                <time datetime={item.startDate}>
+                  {formatDateRange(item.startDate, item.endDate, locale)}
+                </time>
+              </p>
+              <p class="timeline-location">{item.location[locale]}</p>
+            </div>
+
+            <div class="timeline-content">
+              <h3 class="timeline-title">
+                {item.role[locale]}
+                <span class="timeline-company"> · {item.company}</span>
+              </h3>
+              <p class="timeline-summary">{item.summary[locale]}</p>
+
+              <ul class="timeline-highlights">
+                {item.highlights[locale].map((point) => <li>{point}</li>)}
+              </ul>
+
+              <ul class="tag-list" role="list">
+                {item.stack.map((tech) => (
+                  <li>
+                    <Tag label={tech} subtle={true} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="education-block">
+      <h3 class="subsection-title">{t.educationHeading}</h3>
+      <ol class="education-list" role="list">
+        {
+          EDUCATION.map((item) => (
+            <li class="education-item">
+              <p class="timeline-dates">
+                <time datetime={item.startDate}>
+                  {formatDateRange(item.startDate, item.endDate, locale)}
+                </time>
+              </p>
+              <div class="education-content">
+                <h4 class="education-degree">{item.degree[locale]}</h4>
+                <p class="education-institution">{item.institution[locale]}</p>
+                <p class="education-details">{item.details[locale]}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

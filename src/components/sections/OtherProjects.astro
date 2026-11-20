@@ -1,0 +1,91 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { projectPath } from '../../i18n/routes.ts';
+import { UI } from '../../i18n/ui.ts';
+import { getProjectSlug, type ProjectEntry } from '../../lib/content.ts';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  locale: Locale;
+  projects: readonly ProjectEntry[];
+}
+
+const { locale, projects } = Astro.props;
+const t = UI[locale].projects;
+---
+
+{
+  projects.length > 0 && (
+    <section class="section" aria-labelledby="heading-other-projects">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">{t.otherKicker}</p>
+          <h2 id="heading-other-projects">{t.otherHeading}</h2>
+        </div>
+
+        <ul class="other-projects-list" role="list">
+          {projects.map((project) => {
+            const href = projectPath(locale, getProjectSlug(project));
+            return (
+              <li class="other-project-row">
+                <div class="other-project-main">
+                  <div class="other-project-head">
+                    <span class="project-meta-year">{project.data.year}</span>
+                    <h3 class="other-project-title">
+                      <a href={href}>{project.data.title}</a>
+                    </h3>
+                  </div>
+                  <p class="other-project-summary">{project.data.summary}</p>
+                </div>
+
+                <div class="other-project-aside">
+                  <ul
+                    class="tag-list"
+                    role="list"
+                    aria-label={UI[locale].caseStudy.stackLabel}
+                  >
+                    {project.data.stack.map((tech) => (
+                      <li>
+                        <Tag label={tech} subtle={true} />
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div class="other-project-links">
+                    <a
+                      class="inline-link"
+                      href={href}
+                      aria-label={`${t.readCaseStudy}: ${project.data.title}`}
+                    >
+                      {t.readCaseStudy}
+                    </a>
+                    {project.data.links.repo && (
+                      <a
+                        class="inline-link"
+                        href={project.data.links.repo}
+                        rel="noopener noreferrer"
+                        aria-label={`${t.repositoryLabel}: ${project.data.title}`}
+                      >
+                        {t.repositoryLabel}
+                      </a>
+                    )}
+                    {project.data.links.demo && (
+                      <a
+                        class="inline-link"
+                        href={project.data.links.demo}
+                        rel="noopener noreferrer"
+                        aria-label={`${t.demoLabel}: ${project.data.title}`}
+                      >
+                        {t.demoLabel}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}

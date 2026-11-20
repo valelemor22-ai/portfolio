@@ -1,0 +1,27 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { UI } from '../../i18n/ui.ts';
+import type { ProjectEntry } from '../../lib/content.ts';
+import ProjectCard from '../project/ProjectCard.astro';
+
+interface Props {
+  locale: Locale;
+  projects: readonly ProjectEntry[];
+}
+
+const { locale, projects } = Astro.props;
+const t = UI[locale].projects;
+---
+
+<section id="work" class="section" aria-labelledby="heading-work">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-kicker">{t.selectedKicker}</p>
+      <h2 id="heading-work">{t.selectedHeading}</h2>
+    </div>
+
+    <div class="projects-list">
+      {projects.map((project) => <ProjectCard locale={locale} project={project} />)}
+    </div>
+  </div>
+</section>

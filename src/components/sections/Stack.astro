@@ -1,0 +1,41 @@
+---
+import { STACK_GROUPS } from '../../data/stack.ts';
+import type { Locale } from '../../i18n/locales.ts';
+import { UI } from '../../i18n/ui.ts';
+import Tag from '../ui/Tag.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale].stack;
+---
+
+<section id="stack" class="section" aria-labelledby="heading-stack">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-kicker">{t.kicker}</p>
+      <h2 id="heading-stack">{t.heading}</h2>
+    </div>
+
+    <div class="stack-grid">
+      {
+        STACK_GROUPS.map((group) => (
+          <div class="stack-card-wrap">
+            <article class="stack-card">
+              <h3 class="stack-card-title">{group.label[locale]}</h3>
+              <ul class="tag-list" role="list">
+                {group.items.map((item) => (
+                  <li>
+                    <Tag label={item} />
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

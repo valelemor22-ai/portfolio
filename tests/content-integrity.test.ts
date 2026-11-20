@@ -213,7 +213,7 @@ const REPO_SITE_DATA: SiteDataBundle = {
 
 test('repository placeholder content passes all integrity checks in placeholder mode', () => {
   const projects = loadRepoProjects();
-  assert.equal(projects.length, 6, 'Expected 3 ES + 3 EN placeholder projects');
+  assert.equal(projects.length, 8, 'Expected 4 ES + 4 EN placeholder projects (3 featured + 1 other per locale)');
 
   const result = validateAllContent(projects, REPO_SITE_DATA, {
     contentMode: 'placeholder',

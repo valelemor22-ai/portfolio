@@ -1,0 +1,51 @@
+---
+import { PROFILE } from '../../data/profile.ts';
+import type { Locale } from '../../i18n/locales.ts';
+import { UI } from '../../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale].contact;
+const hero = UI[locale].hero;
+---
+
+<section id="contact" class="section" aria-labelledby="heading-contact">
+  <div class="container">
+    <div class="contact-card">
+      <div class="contact-copy">
+        <p class="section-kicker">{t.kicker}</p>
+        <h2 id="heading-contact">{t.heading}</h2>
+        <p>{t.lead}</p>
+        <p class="contact-email">
+          <code>{PROFILE.email}</code>
+        </p>
+      </div>
+
+      <div class="contact-actions">
+        <a class="button-primary" href={`mailto:${PROFILE.email}`}>
+          {t.emailAction}
+        </a>
+        <a class="button-secondary" href={PROFILE.cv[locale]} download>
+          {t.cvAction}
+        </a>
+        <a
+          class="button-secondary"
+          href={PROFILE.githubUrl}
+          rel="noopener noreferrer"
+        >
+          {hero.githubLabel}
+        </a>
+        <a
+          class="button-secondary"
+          href={PROFILE.linkedinUrl}
+          rel="noopener noreferrer"
+        >
+          {hero.linkedinLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

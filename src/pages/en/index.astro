@@ -1,12 +1,20 @@
 ---
-import { SECTION_ORDER } from '../../i18n/routes.ts';
+import Contact from '../../components/sections/Contact.astro';
+import Experience from '../../components/sections/Experience.astro';
+import Hero from '../../components/sections/Hero.astro';
+import OtherProjects from '../../components/sections/OtherProjects.astro';
+import SelectedProjects from '../../components/sections/SelectedProjects.astro';
+import Stack from '../../components/sections/Stack.astro';
 import { UI } from '../../i18n/ui.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublishedProjects } from '../../lib/content.ts';
+import { getFeaturedProjects, getOtherProjects } from '../../lib/content.ts';
 
 const locale = 'en' as const;
 const t = UI[locale];
-const projects = await getPublishedProjects(locale);
+const [featuredProjects, otherProjects] = await Promise.all([
+  getFeaturedProjects(locale),
+  getOtherProjects(locale),
+]);
 ---
 
 <BaseLayout
@@ -16,27 +24,10 @@ const projects = await getPublishedProjects(locale);
   currentPath="/en/"
   alternatePath="/"
 >
-  <section class="section">
-    <div class="container shell-intro">
-      <p class="section-kicker">{t.shell.kicker}</p>
-      <h1>{t.shell.heading}</h1>
-      <p>{t.shell.lead}</p>
-      <p class="shell-meta">
-        <code>color-scheme: dark</code> · <code>0 KB JS</code> · <code>script-src 'none'</code> ·{' '}
-        <code>{projects.length} validated projects</code>
-      </p>
-    </div>
-  </section>
-
-  {
-    SECTION_ORDER.map((section) => (
-      <section id={section} class="section" aria-labelledby={`heading-${section}`}>
-        <div class="container">
-          <p class="section-kicker">#{section}</p>
-          <h2 id={`heading-${section}`}>{t.nav[section]}</h2>
-          <p>{t.shell.sectionPlaceholder}</p>
-        </div>
-      </section>
-    ))
-  }
+  <Hero locale={locale} />
+  <SelectedProjects locale={locale} projects={featuredProjects} />
+  <OtherProjects locale={locale} projects={otherProjects} />
+  <Experience locale={locale} />
+  <Stack locale={locale} />
+  <Contact locale={locale} />
 </BaseLayout>

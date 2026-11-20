@@ -1,0 +1,74 @@
+---
+import type { Locale } from '../../i18n/locales.ts';
+import { projectPath } from '../../i18n/routes.ts';
+import { UI } from '../../i18n/ui.ts';
+import { getProjectSlug, type ProjectEntry } from '../../lib/content.ts';
+import Tag from '../ui/Tag.astro';
+import ProjectMeta from './ProjectMeta.astro';
+
+interface Props {
+  locale: Locale;
+  project: ProjectEntry;
+}
+
+const { locale, project } = Astro.props;
+const slug = getProjectSlug(project);
+const href = projectPath(locale, slug);
+const t = UI[locale].projects;
+---
+
+<article class="project-card-wrap">
+  <div class="project-card">
+    <ProjectMeta
+      locale={locale}
+      title={project.data.title}
+      role={project.data.role}
+      year={project.data.year}
+      links={project.data.links}
+    />
+
+    <div class="project-card-body">
+      <h3 class="project-card-title">
+        <a class="project-card-heading-link" href={href}>
+          {project.data.title}
+        </a>
+      </h3>
+      <p class="project-card-summary">{project.data.summary}</p>
+    </div>
+
+    <div class="project-card-footer">
+      <ul class="tag-list" role="list" aria-label={UI[locale].caseStudy.stackLabel}>
+        {
+          project.data.stack.map((item) => (
+            <li>
+              <Tag label={item} />
+            </li>
+          ))
+        }
+      </ul>
+
+      <a
+        class="case-study-link"
+        href={href}
+        aria-label={`${t.readCaseStudy}: ${project.data.title}`}
+      >
+        <span>{t.readCaseStudy}</span>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>
