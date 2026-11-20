@@ -1,9 +1,9 @@
 # Plan — Portfolio Full Stack bilingüe
 
-**Estado:** aprobado  
-**Fecha:** 2026-11-19  
-**Fase actual:** Fase 0 completada. Fase 1 pendiente de ejecución.  
-**Implementación:** aún no se ha escrito código de aplicación.
+**Estado:** aprobado (revisado tras auditoría técnica)  
+**Fecha:** 2026-11-19 (actualizado: 2026-11-20)  
+**Fase actual:** Fase 1 completada. Fase 2 pendiente de brief y confirmación.  
+**Implementación:** bootstrap seguro de Fase 1 completado y verificado.
 
 ---
 
@@ -47,6 +47,7 @@ El sitio debe demostrar criterio de ingeniería, no solo tecnologías. Para ello
 | Contenido inicial | Placeholders tipados, sustitución posterior |
 | Hosting | Se decide al final; debe permitir cabeceras HTTP personalizadas |
 | Fuentes | Geist Sans + Geist Mono, self-hosted |
+| Tema visual | Solo modo oscuro (`dark-only`), `color-scheme: dark`, 0 KB de JS en cliente |
 | Animaciones de navegación | View Transitions de documento nativas, sin JS |
 | Resaltado de código | Desactivado para mantener CSP estricta |
 | Archivo de proyectos | No; todos los proyectos se enlazan desde la home |
@@ -111,12 +112,12 @@ pnpm build
   → validación de secciones obligatorias
   → generación de sitemap/robots
   → guard de CSP sobre dist/
-  → HTML/CSS/JS estático
+  → HTML/CSS estático (0 JS en cliente)
 ```
 
 ### Decisiones estructurales
 
-- **Sin islas ni hidratación.** El único JavaScript será el tema: inicialización y toggle.
+- **Sin islas, sin hidratación y 0 KB de JavaScript en cliente.** Al ser un sitio exclusivamente en modo oscuro, no requiere scripts de inicialización ni de toggle de tema, permitiendo endurecer la CSP a `script-src 'none'`.
 - **Sin `<ClientRouter />`.** Astro lo descarta para CSP estricta porque inyecta scripts. Se usan transiciones de documento nativas:
 
   ```css
@@ -177,6 +178,12 @@ ignoreScripts: true
 saveExact: true
 strictPeerDependencies: true
 autoInstallPeers: false
+supportedArchitectures:
+  os:
+    - linux
+    - win32
+  cpu:
+    - x64
 ```
 
 `.npmrc`:
@@ -191,13 +198,13 @@ engine-strict=true
 
 Además:
 
-- `pnpm-lock.yaml` obligatorio y versionado.
+- `pnpm-lock.yaml` obligatorio y versionado, con resolución multi-arquitectura (`linux` y `win32`, `x64`) para que binarios precompilados como `sharp` y `esbuild` funcionen con `ignore-scripts=true` tanto en local como en CI.
 - CI instala con `pnpm install --frozen-lockfile`.
 - Ningún paquete puede ejecutar scripts de instalación. Si alguno los necesita, se rechaza o se aprueba explícitamente y se añade a una allowlist.
 - `minimumReleaseAge` se aplica también a transitivas. Si una transitiva nueva no cumple, se fija una versión anterior compatible; nunca se desactiva la cuarentena.
 - `pnpm audit --audit-level high` en CI; los avisos moderados se documentan con plan de corrección.
-- Dependabot mensual, con revisión del lockfile y del diff de scripts.
-- Acciones de GitHub fijadas por SHA, no por tag.
+- Dependabot mensual para los ecosistemas `npm` y `github-actions`, con `cooldown: { default-days: 7 }` alineado con la cuarentena de `pnpm`, y revisión del lockfile y del diff de scripts.
+- Acciones de GitHub fijadas por SHA (no por tag) y `actions/checkout` con `persist-credentials: false`.
 - Sin CDN, sin fuentes externas, sin analítica y sin scripts de terceros.
 
 ### Excluidos deliberadamente
@@ -226,7 +233,6 @@ portfolio/
 │  ├─ fonts/geist-mono.woff2
 │  ├─ fonts/OFL-Geist.txt
 │  ├─ og/default.png
-│  ├─ scripts/theme-init.js
 │  ├─ favicon.svg
 │  └─ site.webmanifest
 ├─ scripts/
@@ -237,7 +243,6 @@ portfolio/
 │  ├─ components/
 │  │  ├─ layout/Header.astro
 │  │  ├─ layout/Footer.astro
-│  │  ├─ layout/ThemeToggle.astro
 │  │  ├─ layout/LanguageSwitcher.astro
 │  │  ├─ layout/SkipLink.astro
 │  │  ├─ sections/Hero.astro
@@ -283,7 +288,6 @@ portfolio/
 │  │  ├─ sitemap.xml.ts
 │  │  ├─ robots.txt.ts
 │  │  └─ 404.astro
-│  ├─ scripts/theme-toggle.ts
 │  └─ styles/
 │     ├─ tokens.css
 │     ├─ reset.css
@@ -403,8 +407,9 @@ Se validan en build, no solo en tests:
 - Todos los proyectos publicados aparecen en la home: destacados o lista compacta.
 - Cada proyecto tiene al menos repo o demo.
 - Las secciones obligatorias están presentes en ambos idiomas.
+- El cuerpo Markdown no contiene HTML crudo ni enlaces fuera de esquemas permitidos (`https://`, `mailto:`, `/`, `#`).
 - Ningún proyecto borrador se renderiza en producción.
-- Todos los assets referenciados existen.
+- Todos los assets referenciados existen (incluyendo `public/cv/es.pdf` y `public/cv/en.pdf`).
 - En modo contenido final, no quedan tokens de placeholder.
 
 ### Datos tipados fuera de Content Collections
@@ -416,6 +421,8 @@ Se validan en build, no solo en tests:
 - `ui.ts`: diccionario de interfaz ES/EN.
 - `routes.ts`: constructores de rutas tipados.
 - `format.ts`: fechas con `Intl.DateTimeFormat`, sin `date-fns`.
+
+Estos módulos (`profile.ts`, `experience.ts`, `education.ts`, `stack.ts`) se validan en build desde `src/lib/content-integrity.ts` (y tests dedicados): formato de fechas ISO válidas (`YYYY-MM`), paridad bilingüe ES/EN, URLs `https://`, formato de email y existencia física de los CVs en `public/cv/`. En Fase 8, antes de publicar los CVs reales, se auditarán tamaño y eliminación de metadatos privados en los PDFs.
 
 Los placeholders estarán marcados de forma explícita y un guard de contenido final impedirá publicar `TODO`, `example.com` o textos de ejemplo.
 
@@ -456,22 +463,24 @@ Reglas:
 
 ## 9. Sistema visual
 
-### Paleta
+### Paleta (modo oscuro único)
 
-| Token | Oscuro | Claro |
-|---|---|---|
-| `--bg` | `#0A0B0D` | `#F7F8FA` |
-| `--surface-1` | `#12151A` | `#FFFFFF` |
-| `--surface-2` | `#171B21` | `#F1F3F6` |
-| `--border` | `#262B33` | `#DDE2E8` |
-| `--text` | `#F4F6F8` | `#111418` |
-| `--text-secondary` | `#A8B0BC` | `#4A5361` |
-| `--text-muted` | `#7C8595` | `#5F6B7A` |
-| `--accent` | `#8AB4FF` | `#1D4ED8` |
-| `--accent-contrast` | `#08101F` | `#FFFFFF` |
-| `--focus` | `#8AB4FF` | `#1D4ED8` |
+El sitio opera exclusivamente en modo oscuro (`color-scheme: dark;` en `:root`), sin selector de tema ni modo claro, eliminando JavaScript en el cliente y cualquier riesgo de FOUC.
 
-Contrastes ya verificados: texto principal >16:1, secundario >7:1, muted >4.9:1, acento >6.3:1 sobre fondos. El texto sobre botones de acento supera 6.7:1. La Fase 2 repetirá la comprobación con los tokens finales.
+| Token | Oscuro |
+|---|---|
+| `--bg` | `#0A0B0D` |
+| `--surface-1` | `#12151A` |
+| `--surface-2` | `#171B21` |
+| `--border` | `#262B33` |
+| `--text` | `#F4F6F8` |
+| `--text-secondary` | `#A8B0BC` |
+| `--text-muted` | `#7C8595` |
+| `--accent` | `#8AB4FF` |
+| `--accent-contrast` | `#08101F` |
+| `--focus` | `#8AB4FF` |
+
+Contrastes ya verificados en la paleta oscura: texto principal >16:1, secundario >7:1, muted >4.9:1, acento >6.3:1 sobre fondos. El texto sobre botones de acento supera 6.7:1. La Fase 2 repetirá la comprobación con los tokens finales.
 
 ### Tipografía
 
@@ -492,12 +501,12 @@ Contrastes ya verificados: texto principal >16:1, secundario >7:1, muted >4.9:1,
 - Microinteracciones de 150–200ms sobre color, borde y transformaciones de 1–2px.
 - `prefers-reduced-motion` desactiva transiciones y view transitions.
 - Header sticky con superficie sólida y borde, sin blur excesivo.
-- Navegación móvil sin JavaScript: el layout envuelve o usa `<details>` nativo.
+- Navegación móvil sin JavaScript: layout con `flex-wrap` limpio en dos filas desde 320px (fila superior con nombre y selector de idioma; fila inferior con los 4 enlaces de sección visibles), evitando `<details>` y estados abiertos atrapados al navegar por anclas.
 - Iconos como SVG inline con `currentColor`; sin librería.
 
 ### Estructura de la home
 
-1. Header con nombre, navegación, selector de idioma y tema.
+1. Header con nombre, navegación y selector de idioma.
 2. Hero: rol, propuesta de valor, stack principal, CV, GitHub, LinkedIn y email.
 3. 3 proyectos destacados en formato mini case study.
 4. “Otros proyectos” en lista compacta.
@@ -513,7 +522,7 @@ Contrastes ya verificados: texto principal >16:1, secundario >7:1, muted >4.9:1,
 Política objetivo, siempre como cabecera HTTP, nunca como `<meta>`:
 
 ```http
-Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; media-src 'none'; worker-src 'none'; upgrade-insecure-requests
+Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; manifest-src 'self'; media-src 'none'; worker-src 'none'; upgrade-insecure-requests
 ```
 
 Cabeceras complementarias:
@@ -528,20 +537,27 @@ X-Frame-Options: DENY
 Strict-Transport-Security: max-age=31536000; includeSubDomains
 ```
 
+Excepción necesaria de CORP para recursos consumidos por crawlers y previsualizadores externos: en `/og/*`, `/favicon.svg`, `/robots.txt` y `/sitemap.xml` se enviará `Cross-Origin-Resource-Policy: cross-origin` (manteniendo `same-origin` en el resto de rutas).
+
 HSTS solo se activa cuando el dominio propio esté estable y con HTTPS; no se usará `preload` inicialmente.
 
-Cómo se mantiene la CSP estricta:
+Cómo se mantiene la CSP estricta (`script-src 'none'`):
 
 - `build.inlineStylesheets: 'never'`.
-- `vite.build.assetsInlineLimit: 0` para que los scripts pequeños no se incrusten.
+- `vite.build.assetsInlineLimit: 0` para que ningún asset pequeño se incruste inline.
 - `prefetch: false` para evitar scripts automáticos de Astro.
-- Theme init como `/scripts/theme-init.js` externo y bloqueante en `<head>`.
-- Theme toggle como módulo externo.
+- Cero JavaScript en el cliente: al ser modo oscuro exclusivo no existe script de tema ni acceso a `localStorage`.
 - `markdown.syntaxHighlight: false`.
 - Sin `<ClientRouter />`.
 - Sin estilos inline, sin `style="..."`, sin event handlers inline.
-- JSON-LD se emite como `<script type="application/ld+json">`. Es un data block no ejecutable, no requiere hash y se permitirá explícitamente en el guard.
-- Un guard sobre `dist/` fallará el build si encuentra `<style>`, `style=`, `on*=`, `javascript:` o un `<script>` inline ejecutable.
+- JSON-LD se emite como `<script type="application/ld+json">`. Es un data block no ejecutable compatible con `script-src 'none'`. Su serializador en `src/lib/jsonld.ts` escapa obligatoriamente `<`, `>` y `&` a `\u003c`, `\u003e` y `\u0026` para impedir el cierre prematuro de la etiqueta `<script>`.
+- Un guard sobre `dist/` (`scripts/verify-dist.ts`) fallará el build si encuentra:
+  - `<style>`, atributos `style=` (incluidos los de `<svg>` inline) o atributos `on*=`.
+  - Cualquier `<script>` ejecutable (con o sin `src`, o sin `type="application/ld+json"`).
+  - Un bloque `<script type="application/ld+json">` cuyo contenido no sea JSON válido con `JSON.parse()` o que contenga `<` literal.
+  - Atributos `href`/`src` fuera de la *allowlist* de esquemas (`https://`, `mailto:`, `/`, `#`) tras decodificar entidades HTML.
+  - Enlaces externos (`https://`) sin `rel="noopener noreferrer"`.
+  - Ausencia de `dist/404.html` en raíz, falta de `<meta name="robots" content="noindex">` en 404, o presencia de `/404` en `dist/sitemap.xml`.
 
 ### Adaptadores de hosting
 
@@ -578,9 +594,9 @@ Si el host final no permite cabeceras, no se cumple el requisito de CSP y habrá
 - Skip link visible al foco.
 - Foco visible en todos los interactivos, con contraste ≥3:1.
 - Navegación completa por teclado.
-- Selector de tema con nombre accesible y estado comprensible.
+- Modo oscuro único con `color-scheme: dark` y contraste WCAG 2.2 AA verificado en todos los estados.
 - Selector de idioma como enlace, con `hreflang` y `lang`.
-- Enlaces externos sin abrir pestañas nuevas por defecto; si se abre, se indica.
+- Enlaces externos sin abrir pestañas nuevas por defecto; si se abre, se indica. Todos los enlaces externos `https://` llevarán `rel="noopener noreferrer"`.
 - Imágenes con alt obligatorio en portadas; iconos decorativos `aria-hidden`.
 - Información nunca solo por color.
 - `prefers-reduced-motion` respetado.
@@ -588,10 +604,10 @@ Si el host final no permite cabeceras, no se cumple el requisito de CSP y habrá
 
 ### Rendimiento
 
-- Cero frameworks de cliente; JS total previsto <3KB comprimido.
+- Cero frameworks y 0 KB de JavaScript en el cliente (sitio 100% HTML + CSS estático).
 - CSS externo, sin estilos inline.
 - Dos fuentes WOFF2 (~140KB total) self-hosted y preload de la principal.
-- Imágenes responsive con `Image`/`Picture`, AVIF/WebP, `width`/`height`, `sizes` y lazy loading salvo above-the-fold.
+- Imágenes responsive con `Image`/`Picture`, AVIF/WebP, `width`/`height` explícitos, `sizes`, `aspect-ratio` por CSS externo (sin `style="..."` inline) y lazy loading salvo above-the-fold.
 - Sin peticiones de terceros.
 - Objetivos Lighthouse ≥95 en Performance, Accessibility, Best Practices y SEO, en móvil y desktop.
 - Objetivos de campo: LCP <2.5s, CLS <0.1, INP <200ms.
@@ -614,11 +630,11 @@ corepack pnpm lhci
 ```
 
 - **Tests:** `node:test` nativo de Node 24, sin Vitest. Node ejecuta `.test.ts` con type stripping; ya verificado localmente.
-- **Typecheck:** `astro check` con `astro/tsconfigs/strict`, `noUncheckedIndexedAccess` y pruebas de tipos.
-- **Guard de distribución:** escanea `dist/` en busca de violaciones CSP, enlaces internos rotos, assets inexistentes y placeholders en modo final.
-- **CI:** GitHub Actions con Node 24.16.0, Corepack y pnpm 12.19.0; acciones fijadas por SHA; permisos `contents: read`; sin secretos.
-- **Lighthouse CI:** `@lhci/cli` con `staticDistDir: dist`, 3 ejecuciones y assert ≥0.95 en las cuatro categorías. LHCI valida HTML/CSS/JS/accesibilidad/SEO; las cabeceras se validan aparte en el preview del host.
-- **Dependabot:** actualizaciones mensuales agrupadas; la cuarentena puede retrasar una PR, lo cual es intencionado.
+- **Typecheck:** `pnpm check` ejecuta `astro sync && astro check` con `astro/tsconfigs/strict`, `noUncheckedIndexedAccess` y pruebas de tipos (garantiza que `.astro/types.d.ts` exista antes de validar en checkouts limpios de CI).
+- **Guard de distribución:** escanea `dist/` en busca de violaciones CSP (`script-src 'none'`, `style-src 'self'`), JSON-LD malformado o sin escapar, esquemas `href`/`src` fuera de allowlist, enlaces externos sin `rel="noopener noreferrer"`, enlaces internos rotos, `dist/404.html` (`noindex` y fuera de sitemap), assets inexistentes y placeholders en modo final.
+- **CI:** GitHub Actions con Node 24.16.0, Corepack y pnpm 12.19.0; acciones fijadas por SHA; `actions/checkout` con `persist-credentials: false`; permisos `contents: read`; sin secretos.
+- **Lighthouse CI:** `@lhci/cli` con `staticDistDir: dist`, 3 ejecuciones y assert ≥0.95 en las cuatro categorías. LHCI valida HTML/CSS/accesibilidad/SEO; las cabeceras se validan aparte en el preview del host.
+- **Dependabot:** actualizaciones mensuales agrupadas para `npm` y `github-actions`, con `cooldown: { default-days: 7 }` alineado con `minimumReleaseAge`.
 - **Política de fallo:** audit con high/critical, typecheck, tests, build, guard o Lighthouse por debajo del umbral rompen CI. No se ignoran silenciosamente.
 
 ---
@@ -637,19 +653,19 @@ corepack pnpm lhci
 - **Qué:** repositorio, `package.json`, `pnpm-workspace.yaml`, `.npmrc`, `.node-version`, `tsconfig`, `astro.config`, página mínima, lockfile y CI base.
 - **Por qué:** validar cadena de suministro, versiones y build antes de diseñar.
 - **Gate:** `install --frozen-lockfile`, `check`, `build` y `audit` pasan; exactamente 6 dependencias directas; ningún script de instalación ejecutado.
-- **Estado:** pendiente.
+- **Estado:** completada (2026-11-20).
 
 ### Fase 2 — Base visual y shell accesible
 
-- **Qué:** tokens, reset, fuentes, `BaseLayout`, header, footer, skip link, tema, view transitions, 404 y navegación responsive.
+- **Qué:** tokens (modo oscuro único con `color-scheme: dark`), reset, fuentes, `BaseLayout`, header, footer, skip link, view transitions, 404 y navegación responsive (`flex-wrap` sin `<details>`).
 - **Por qué:** fijar el sistema visual y la base de accesibilidad antes de secciones.
-- **Gate:** sin FOUC en ambos temas; sin JS el sitio sigue siendo usable; foco visible; reduced motion; contraste verificado; cero estilos/scripts inline; sin overflow a 320px.
+- **Gate:** sin FOUC; 0 KB de JS en el cliente; foco visible; reduced motion; contraste verificado en paleta oscura; cero estilos/scripts inline; sin overflow a 320px.
 
 ### Fase 3 — Contenido, i18n y validadores
 
-- **Qué:** `content.config.ts`, 3 proyectos placeholder por idioma, datos de perfil/experiencia/educación/stack, diccionario UI, rutas, integridad bilingüe y tests.
+- **Qué:** `content.config.ts`, 3 proyectos placeholder por idioma, datos de perfil/experiencia/educación/stack, diccionario UI, rutas, integridad bilingüe (incluyendo `src/data/*.ts`, existencia de CVs y prohibición de HTML crudo en Markdown) y tests.
 - **Por qué:** el contenido y sus reglas son el contrato de las páginas.
-- **Gate:** schema estricto; ambos idiomas; secciones obligatorias; tests de rutas, fechas e integridad; fixtures inválidas fallan con mensajes claros.
+- **Gate:** schema estricto; ambos idiomas; secciones obligatorias; `src/data/*.ts` y Markdown sin HTML crudo validados en build; tests de rutas, fechas e integridad; fixtures inválidas fallan con mensajes claros.
 
 ### Fase 4 — Home recruiter-first
 
@@ -661,25 +677,25 @@ corepack pnpm lhci
 
 - **Qué:** rutas dinámicas ES/EN, render Markdown, cabecera de proyecto, portada responsive, stack, repo/demo, selector de idioma equivalente y 404.
 - **Por qué:** demostrar criterio técnico, no solo tecnologías.
-- **Gate:** cada proyecto en ambos idiomas; H2 obligatorios; canonical/hreflang; sin enlaces rotos; sin estilos inline desde Markdown; todos los proyectos alcanzables desde la home.
+- **Gate:** cada proyecto en ambos idiomas; H2 obligatorios; canonical/hreflang; sin enlaces rotos; sin estilos inline desde Markdown ni imágenes; todos los proyectos alcanzables desde la home.
 
 ### Fase 6 — SEO, CSP y hardening
 
-- **Qué:** componente SEO, OG, JSON-LD Person, sitemap, robots, contrato de cabeceras y `verify-dist`.
+- **Qué:** componente SEO, OG, JSON-LD Person con serialización segura, sitemap, robots, contrato de cabeceras (`script-src 'none'` y excepción CORP `cross-origin` para `/og/*`) y `verify-dist`.
 - **Por qué:** cerrar seguridad y descubribilidad antes de desplegar.
-- **Gate:** CSP canónica documentada; build sin violaciones inline; sitemap completo; JSON-LD válido; canonical/hreflang en todas las páginas; guard funcionando.
+- **Gate:** CSP canónica documentada; build sin violaciones inline ni scripts ejecutables; sitemap completo sin `/404`; `dist/404.html` con `noindex`; JSON-LD válido y escapado; allowlist de esquemas y `rel="noopener noreferrer"` verificados; canonical/hreflang en todas las páginas; guard funcionando.
 
 ### Fase 7 — CI, Lighthouse y calidad
 
-- **Qué:** workflow completo, audit, tests, build, guard, LHCI y Dependabot.
+- **Qué:** workflow completo (`persist-credentials: false`, `astro sync && astro check`), audit, tests, build, guard, LHCI y Dependabot (`npm` + `github-actions` con `cooldown: 7d`).
 - **Por qué:** convertir los criterios de calidad en un gate reproducible.
 - **Gate:** CI verde; audit sin high/critical; Lighthouse ≥95 en las cuatro categorías; sin nuevas dependencias directas.
 
 ### Fase 8 — Host, contenido final, despliegue y handoff
 
-- **Qué:** elegir host, materializar sus cabeceras, configurar `SITE_URL`, sustituir placeholders por datos reales, CVs, enlaces y capturas; QA final y documentación.
+- **Qué:** elegir host, materializar sus cabeceras, configurar `SITE_URL`, sustituir placeholders por datos reales, CVs (con limpieza previa de metadatos privados en los PDFs), enlaces y capturas; QA final y documentación.
 - **Por qué:** cerrar el requisito de seguridad real y evitar publicar contenido de ejemplo.
-- **Gate:** cero placeholders; cabeceras verificadas con `curl -I`; 404 correcto; Lighthouse ≥95 en preview; teclado y lector de pantalla revisados; README, autoría, despliegue y política de dependencias documentados.
+- **Gate:** cero placeholders; PDFs de CV auditados sin metadatos privados; cabeceras verificadas con `curl -I` (incluyendo CSP `script-src 'none'` y CORP `cross-origin` en `/og/default.png`); 404 correcto; Lighthouse ≥95 en preview; teclado y lector de pantalla revisados; README, autoría, despliegue y política de dependencias documentados.
 
 ---
 
@@ -687,14 +703,14 @@ corepack pnpm lhci
 
 | Fase | Seguridad | Calidad |
 |---|---|---|
-| 1 | Versiones exactas, lockfile, cuarentena, `ignore-scripts`, sin scripts de instalación | Instalación reproducible, build y typecheck |
-| 2 | Scripts externos, sin inline, CSP futura compatible | Sin FOUC, contraste, teclado, reduced motion, responsive |
-| 3 | Contenido confiable, URLs HTTPS, sin HTML/scripts crudos | Schema, paridad bilingüe, secciones, tests |
-| 4 | Enlaces externos seguros, sin formularios, CV y datos reales | Recorrido de reclutador, jerarquía, accesibilidad |
-| 5 | Markdown sin estilos inline, imágenes con alt | Case studies completos, hreflang, enlaces internos |
-| 6 | CSP estricta, cabeceras, guard de `dist`, JSON-LD seguro | SEO técnico, sitemap, canonical, metadatos |
-| 7 | Audit, acciones fijadas por SHA, sin secretos | CI reproducible, Lighthouse ≥95 |
-| 8 | Cabeceras reales, cache, HSTS, contenido sin placeholders | QA cross-browser, lector de pantalla, documentación |
+| 1 | Versiones exactas, lockfile multi-arquitectura, cuarentena, `ignore-scripts`, sin scripts de instalación, `persist-credentials: false` | Instalación reproducible, `astro sync && astro check`, build y test |
+| 2 | 0 KB de JS en cliente, sin inline, compatible con `script-src 'none'` | Sin FOUC, contraste oscuro, teclado, reduced motion, responsive sin `<details>` |
+| 3 | Contenido confiable, URLs HTTPS, sin HTML/scripts crudos en Markdown, validación de `src/data/*.ts` | Schema, paridad bilingüe, secciones, tests |
+| 4 | Enlaces externos con `rel="noopener noreferrer"`, sin formularios, CV y datos reales | Recorrido de reclutador, jerarquía, accesibilidad |
+| 5 | Markdown e imágenes sin estilos inline, imágenes con alt | Case studies completos, hreflang, enlaces internos |
+| 6 | CSP `script-src 'none'`, excepción CORP en `/og/*`, guard de `dist` (allowlist + 404), JSON-LD escapado | SEO técnico, sitemap, canonical, metadatos |
+| 7 | Audit, acciones fijadas por SHA, `persist-credentials: false`, Dependabot con `cooldown`, sin secretos | CI reproducible, Lighthouse ≥95 |
+| 8 | Cabeceras reales, cache, HSTS, PDFs sin metadatos privados, contenido sin placeholders | QA cross-browser, lector de pantalla, documentación |
 
 **Definición de terminado global:** cada fase debe pasar `check`, `test`, `build`, `audit` y `verify:dist`; no puede introducir dependencias directas nuevas sin justificación; no puede añadir scripts/estilos inline ni peticiones de terceros; y debe dejar la accesibilidad y el contenido bilingüe en el estado acordado.
 
@@ -758,7 +774,8 @@ También se inicializará el repositorio Git local si sigue sin existir.
 - TypeScript `6.0.3`, `@astrojs/check` `0.9.12`, `@types/node` `24.19.2`, `@lhci/cli` `0.16.1`.
 - Node `24.16.0`, pnpm `12.19.0` vía Corepack.
 - Sin `^`, sin `~`, sin rangos.
-- `ignore-scripts=true`, `save-exact=true`, cuarentena de 7 días.
+- `ignore-scripts=true`, `save-exact=true`, cuarentena de 7 días y `supportedArchitectures` (`linux`/`win32`, `x64`) en `pnpm-workspace.yaml`.
+- Script `"check": "astro sync && astro check"` en `package.json`.
 - `astro.config.mjs`: `output: 'static'`, `site` con placeholder controlado, `build.format: 'directory'`, `trailingSlash: 'always'`, `markdown.syntaxHighlight: false`, `prefetch: false`, `build.inlineStylesheets: 'never'`, `vite.build.assetsInlineLimit: 0`.
 - `tsconfig.json` extendiendo `astro/tsconfigs/strict`, con `noUncheckedIndexedAccess` y `allowImportingTsExtensions`.
 - Página inicial mínima, solo para validar el pipeline.
@@ -771,7 +788,7 @@ También se inicializará el repositorio Git local si sigue sin existir.
 - Confirmar que no hay dependencias directas fuera de las seis aprobadas.
 - Ejecutar `pnpm audit --audit-level high`.
 - Test mínimo que verifique versiones y configuración del bootstrap.
-- CI inicial sin secretos, con permisos de solo lectura y acciones fijadas por SHA.
+- CI inicial sin secretos, con permisos de solo lectura, `actions/checkout` con `persist-credentials: false` y acciones fijadas por SHA.
 
 ### Criterios de aceptación
 
@@ -816,4 +833,9 @@ Y además:
 
 El plan fue aprobado el 2026-11-19.
 
-La Fase 1 no se ha ejecutado todavía. Antes de empezar se enviará el brief de la fase y se esperará confirmación explícita. En cada fase se repetirá el mismo gate: brief, confirmación, implementación, evidencia y aprobación antes de avanzar.
+### Registro de cambios aprobados
+
+- **2026-11-20 (Auditoría técnica y modo oscuro):** Se adopta modo oscuro exclusivo (*dark-only*, `color-scheme: dark`, 0 KB de JS en cliente) endureciendo la CSP a `script-src 'none'` y eliminando los archivos de toggle de tema. Se incorporan las correcciones de seguridad (escape de JSON-LD, excepción `Cross-Origin-Resource-Policy: cross-origin` para `/og/*`, prohibición de HTML crudo en Markdown + allowlist de esquemas y `rel="noopener noreferrer"` en `verify-dist.ts`, `persist-credentials: false` en CI + Dependabot `npm`/`github-actions` con `cooldown: 7d`, `supportedArchitectures` en `pnpm-workspace.yaml`) y las mejoras técnicas (`astro sync && astro check`, navegación móvil `flex-wrap` sin `<details>`, validación de `src/data/*.ts` + auditoría de PDFs, y validación explícita de `dist/404.html`).
+- **2026-11-20 (Fase 1 — override temporal en transitiva de dev):** Se aprueba `overrides: { "get-uri>basic-ftp": "6.2.6" }` en `pnpm-workspace.yaml` para resolver `GHSA-c475-qrg2-pj4r` (high) y dos advisories moderados en `basic-ftp@5.3.1` mientras `get-uri@8.0.2` (publicado `2026-11-16`) cumple la cuarentena de 7 días. Retirable a partir del `2026-11-24`.
+
+La Fase 1 se completó el 2026-11-20 con todos sus gates en verde. La Fase 2 está pendiente de brief y confirmación explícita. En cada fase se repetirá el mismo gate: brief, confirmación, implementación, evidencia y aprobación antes de avanzar.

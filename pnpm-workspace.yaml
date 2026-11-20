@@ -1,0 +1,15 @@
+packages: []
+minimumReleaseAge: 10080
+ignoreScripts: true
+saveExact: true
+strictPeerDependencies: true
+autoInstallPeers: false
+supportedArchitectures:
+  os:
+    - linux
+    - win32
+  cpu:
+    - x64
+# Temporal hasta 2026-11-24 cuando get-uri@8.0.2 (basic-ftp@^6.2.4) supere la cuarentena de 7 dias
+overrides:
+  get-uri>basic-ftp: 6.2.6

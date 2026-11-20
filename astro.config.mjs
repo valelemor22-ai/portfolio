@@ -1,0 +1,22 @@
+import { defineConfig } from 'astro/config';
+
+const site = process.env.SITE_URL ?? 'https://example.com';
+
+export default defineConfig({
+  output: 'static',
+  site,
+  trailingSlash: 'always',
+  prefetch: false,
+  build: {
+    format: 'directory',
+    inlineStylesheets: 'never',
+  },
+  markdown: {
+    syntaxHighlight: false,
+  },
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
+  },
+});
