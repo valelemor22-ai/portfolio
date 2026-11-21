@@ -2,8 +2,8 @@
 
 **Estado:** aprobado (revisado tras auditoría técnica)  
 **Fecha:** 2026-11-19 (actualizado: 2026-11-21)  
-**Fase actual:** Fase 7 completada (pendiente aprobación de cierre). Fase 8 pendiente de brief y confirmación.  
-**Implementación:** Fases 1 a 7 completadas y verificadas.
+**Fase actual:** Fase 8 — Subfase 8A completada (Cloudflare Pages `_headers`, `docs/*.md`, auditor de PDFs). Subfase 8B pendiente de datos reales, CVs finales y verificación `curl -I` en preview.  
+**Implementación:** Fases 1 a 7 y Subfase 8A completadas y verificadas.
 
 ---
 
@@ -45,7 +45,7 @@ El sitio debe demostrar criterio de ingeniería, no solo tecnologías. Para ello
 | Idioma por defecto | Español en `/` |
 | Segundo idioma | Inglés en `/en/` |
 | Contenido inicial | Placeholders tipados, sustitución posterior |
-| Hosting | Se decide al final; debe permitir cabeceras HTTP personalizadas |
+| Hosting | Cloudflare Pages (plan gratuito; cabeceras en `public/_headers`) |
 | Fuentes | Geist Sans + Geist Mono, self-hosted |
 | Tema visual | Solo modo oscuro (`dark-only`), `color-scheme: dark`, 0 KB de JS en cliente |
 | Animaciones de navegación | View Transitions de documento nativas, sin JS |
@@ -695,13 +695,14 @@ corepack pnpm lhci
 - **Qué:** workflow completo (`persist-credentials: false`, `astro sync && astro check`), audit, tests, build, guard, LHCI y Dependabot (`npm` + `github-actions` con `cooldown: 7d`).
 - **Por qué:** convertir los criterios de calidad en un gate reproducible.
 - **Gate:** CI verde; audit sin high/critical; Lighthouse ≥95 en las cuatro categorías; sin nuevas dependencias directas.
-- **Estado:** completada (2026-11-21; pendiente aprobación de cierre).
+- **Estado:** completada (2026-11-21).
 
 ### Fase 8 — Host, contenido final, despliegue y handoff
 
 - **Qué:** elegir host, materializar sus cabeceras, configurar `SITE_URL`, sustituir placeholders por datos reales, CVs (con limpieza previa de metadatos privados en los PDFs), enlaces y capturas; QA final y documentación.
 - **Por qué:** cerrar el requisito de seguridad real y evitar publicar contenido de ejemplo.
 - **Gate:** cero placeholders; PDFs de CV auditados sin metadatos privados; cabeceras verificadas con `curl -I` (incluyendo CSP `script-src 'none'` y CORP `cross-origin` en `/og/default.png`); 404 correcto; Lighthouse ≥95 en preview; teclado y lector de pantalla revisados; README, autoría, despliegue y política de dependencias documentados.
+- **Estado:** Subfase 8A completada (2026-11-21: Cloudflare Pages elegido, `public/_headers` materializado, `docs/{CONTENT,DEPLOY,SECURITY}.md` y auditor de PDFs). Subfase 8B pendiente de datos reales, CVs finales, `SITE_URL` y QA `curl -I` en preview.
 
 ---
 
@@ -843,5 +844,6 @@ El plan fue aprobado el 2026-11-19.
 
 - **2026-11-20 (Auditoría técnica y modo oscuro):** Se adopta modo oscuro exclusivo (*dark-only*, `color-scheme: dark`, 0 KB de JS en cliente) endureciendo la CSP a `script-src 'none'` y eliminando los archivos de toggle de tema. Se incorporan las correcciones de seguridad (escape de JSON-LD, excepción `Cross-Origin-Resource-Policy: cross-origin` para `/og/*`, prohibición de HTML crudo en Markdown + allowlist de esquemas y `rel="noopener noreferrer"` en `verify-dist.ts`, `persist-credentials: false` en CI + Dependabot `npm`/`github-actions` con `cooldown: 7d`, `supportedArchitectures` en `pnpm-workspace.yaml`) y las mejoras técnicas (`astro sync && astro check`, navegación móvil `flex-wrap` sin `<details>`, validación de `src/data/*.ts` + auditoría de PDFs, y validación explícita de `dist/404.html`).
 - **2026-11-20 (Fase 1 — override temporal en transitiva de dev):** Se aprueba `overrides: { "get-uri>basic-ftp": "6.2.6" }` en `pnpm-workspace.yaml` para resolver `GHSA-c475-qrg2-pj4r` (high) y dos advisories moderados en `basic-ftp@5.3.1` mientras `get-uri@8.0.2` (publicado `2026-11-16`) cumple la cuarentena de 7 días. Retirable a partir del `2026-11-24`.
+- **2026-11-21 (Fase 8 — Subfase 8A):** Se aprueba **Cloudflare Pages** (plan gratuito) como proveedor de hosting, materializando `public/_headers` sincronizado con `deploy/headers.ts` (HSTS opt-in hasta dominio estable), documentación operativa `docs/{CONTENT,DEPLOY,SECURITY}.md` y auditoría de tamaño/privacidad de PDFs.
 
 La Fase 1 se completó el 2026-11-20 con todos sus gates en verde. La Fase 2 está pendiente de brief y confirmación explícita. En cada fase se repetirá el mismo gate: brief, confirmación, implementación, evidencia y aprobación antes de avanzar.

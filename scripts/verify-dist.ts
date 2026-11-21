@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getContentMode, type ContentMode } from '../src/data/site.ts';
 import { hasPlaceholderToken } from '../src/i18n/content-contract.ts';
+import { inspectPdfBuffer } from '../src/lib/content-integrity.ts';
 
 export interface VerifyDistOptions {
   readonly contentMode?: ContentMode;
@@ -356,6 +357,30 @@ export function verifyDistDirectory(
     const pngHeader = readFileSync(ogImagePath).subarray(0, 8);
     if (!pngHeader.equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
       errors.push('dist/og/default.png: Invalid PNG signature.');
+    }
+  }
+
+  for (const cvLocale of ['es', 'en'] as const) {
+    const cvPath = path.join(distDir, 'cv', `${cvLocale}.pdf`);
+    if (!existsSync(cvPath)) {
+      errors.push(`Missing required CV PDF: dist/cv/${cvLocale}.pdf.`);
+    } else {
+      errors.push(
+        ...inspectPdfBuffer(readFileSync(cvPath), `dist/cv/${cvLocale}.pdf`, contentMode),
+      );
+    }
+  }
+
+  const headersPath = path.join(distDir, '_headers');
+  if (existsSync(headersPath)) {
+    const headersText = readFileSync(headersPath, 'utf8');
+    if (!headersText.includes("script-src 'none'")) {
+      errors.push("dist/_headers: Missing strict CSP directive script-src 'none'.");
+    }
+    if (!headersText.includes('Cross-Origin-Resource-Policy: cross-origin')) {
+      errors.push(
+        'dist/_headers: Missing Cross-Origin-Resource-Policy: cross-origin exception for public assets.',
+      );
     }
   }
 

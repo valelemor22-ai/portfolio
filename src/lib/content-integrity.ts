@@ -71,6 +71,58 @@ const REQUIRED_STACK_KEYS: readonly StackGroupKey[] = [
   'tools',
 ];
 
+export const MAX_CV_PDF_BYTES = 1_500_000;
+
+const LOCAL_PATH_LEAK_RE =
+  /(?:[A-Z]:\\Users\\|\/Users\/[a-zA-Z0-9._-]+\/|\/home\/[a-zA-Z0-9._-]+\/)/;
+
+const PDF_METADATA_PLACEHOLDER_RE =
+  /(?:CV Placeholder|Sustituir en Fase 8|Replace in Phase 8|\[PLACEHOLDER\])/i;
+
+export function inspectPdfBuffer(
+  buffer: Buffer,
+  label: string,
+  contentMode: ContentMode,
+): readonly string[] {
+  const errors: string[] = [];
+
+  if (buffer.subarray(0, 5).toString('ascii') !== '%PDF-') {
+    errors.push(`${label}: file does not have a valid %PDF- header.`);
+    return errors;
+  }
+
+  if (buffer.byteLength > MAX_CV_PDF_BYTES) {
+    errors.push(
+      `${label}: PDF size (${buffer.byteLength} bytes) exceeds budget of ${MAX_CV_PDF_BYTES} bytes (1.5 MB).`,
+    );
+  }
+
+  const latin1 = buffer.toString('latin1');
+  const leakMatch = LOCAL_PATH_LEAK_RE.exec(latin1);
+  if (leakMatch) {
+    errors.push(
+      `${label}: PDF appears to leak a local filesystem path ("${leakMatch[0]}"). Strip PDF metadata before publishing.`,
+    );
+  }
+
+  if (contentMode === 'final') {
+    const placeholderMatch = PDF_METADATA_PLACEHOLDER_RE.exec(latin1);
+    if (placeholderMatch) {
+      errors.push(
+        `${label}: Placeholder PDF content ("${placeholderMatch[0]}") is not allowed in final content mode.`,
+      );
+    }
+    const sensitiveMetaMatch = /\/(?:Author|Creator|Producer)\s*\(([^)]+)\)/.exec(latin1);
+    if (sensitiveMetaMatch && sensitiveMetaMatch[1]?.trim()) {
+      errors.push(
+        `${label}: PDF contains unstripped metadata field "${sensitiveMetaMatch[0]}". Strip private PDF metadata before publishing.`,
+      );
+    }
+  }
+
+  return errors;
+}
+
 function stripFencedCodeBlocks(markdown: string): string {
   const lines = markdown.split(/\r?\n/);
   const kept: string[] = [];
@@ -411,10 +463,13 @@ export function validateSiteDataIntegrity(
       if (!existsSync(diskPath)) {
         errors.push(`profile.cv.${locale}: missing PDF file on disk at "${diskPath}".`);
       } else {
-        const header = readFileSync(diskPath).subarray(0, 5).toString('ascii');
-        if (header !== '%PDF-') {
-          errors.push(`profile.cv.${locale}: file "${cvPath}" does not have a valid %PDF- header.`);
-        }
+        errors.push(
+          ...inspectPdfBuffer(
+            readFileSync(diskPath),
+            `profile.cv.${locale} (${cvPath})`,
+            options.contentMode,
+          ),
+        );
       }
     }
   }

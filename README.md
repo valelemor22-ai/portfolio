@@ -30,6 +30,13 @@ corepack pnpm dev
 corepack pnpm preview
 ```
 
+## Documentación operativa
+
+- [Guía de contenido bilingüe y CVs](./docs/CONTENT.md)
+- [Guía de despliegue en Cloudflare Pages y verificación `curl -I`](./docs/DEPLOY.md)
+- [Política de seguridad, CSP y cadena de suministro](./docs/SECURITY.md)
+- [Contrato canónico de cabeceras HTTP](./deploy/README.md)
+
 ## Política de cadena de suministro
 
 - Versiones exactas en `package.json` (sin rangos `^` ni `~`) y `pnpm-lock.yaml` versionado.
