@@ -55,6 +55,12 @@ export interface IntegrityResult {
   readonly errors: readonly string[];
 }
 
+export interface RenderedHeading {
+  readonly depth: number;
+  readonly slug?: string;
+  readonly text: string;
+}
+
 const PROJECT_ID_RE = /^(es|en)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const TRANSLATION_KEY_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -357,6 +363,9 @@ export function validateProjectsIntegrity(
       if (project.seo?.description) {
         checkNoPlaceholders(project.seo.description, `${label}.seo.description`, errors);
       }
+      if (project.coverAlt) {
+        checkNoPlaceholders(project.coverAlt, `${label}.coverAlt`, errors);
+      }
       checkNoPlaceholders(project.body, `${label}.body`, errors);
     }
   }
@@ -550,6 +559,48 @@ export function validateAllContent(
     ok: errors.length === 0,
     errors,
   };
+}
+
+export function validateRenderedProjectHeadings(
+  headings: readonly RenderedHeading[],
+  locale: Locale,
+  contextLabel: string,
+): readonly string[] {
+  const errors: string[] = [];
+
+  const h1Headings = headings.filter((h) => h.depth === 1);
+  if (h1Headings.length > 0) {
+    errors.push(
+      `${contextLabel}: Rendered Markdown must not include H1 headings (found "${h1Headings[0]?.text ?? ''}").`,
+    );
+  }
+
+  const h2Texts = headings.filter((h) => h.depth === 2).map((h) => h.text.trim());
+  const expectedH2 = REQUIRED_PROJECT_H2[locale];
+  const matches =
+    h2Texts.length === expectedH2.length &&
+    expectedH2.every((expected, idx) => h2Texts[idx] === expected);
+
+  if (!matches) {
+    errors.push(
+      `${contextLabel}: Rendered H2 headings must be [${expectedH2.join(', ')}] in exact order; found [${h2Texts.join(', ')}].`,
+    );
+  }
+
+  return errors;
+}
+
+export function assertRenderedProjectHeadings(
+  headings: readonly RenderedHeading[],
+  locale: Locale,
+  contextLabel: string,
+): void {
+  const errors = validateRenderedProjectHeadings(headings, locale, contextLabel);
+  if (errors.length > 0) {
+    throw new Error(
+      `Rendered heading check failed for ${contextLabel}:\n- ${errors.join('\n- ')}`,
+    );
+  }
 }
 
 export function assertContentIntegrity(

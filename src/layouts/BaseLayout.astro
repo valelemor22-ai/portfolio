@@ -7,6 +7,7 @@ import '../styles/layout.css';
 
 import { getAlternateLocale, type Locale } from '../i18n/locales.ts';
 import { homePath } from '../i18n/routes.ts';
+import { buildCanonicalAndAlternates } from '../lib/seo.ts';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
@@ -30,6 +31,16 @@ const {
   markActiveLanguage = true,
   noindex = false,
 } = Astro.props;
+
+const seoLinks =
+  !noindex && Astro.site
+    ? buildCanonicalAndAlternates({
+        site: Astro.site,
+        locale,
+        currentPath,
+        alternatePath,
+      })
+    : null;
 ---
 
 <!doctype html>
@@ -42,6 +53,13 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    {seoLinks && <link rel="canonical" href={seoLinks.canonical} />}
+    {
+      seoLinks &&
+        seoLinks.alternates.map((alt) => (
+          <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+        ))
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
     <link

@@ -1,9 +1,9 @@
 # Plan — Portfolio Full Stack bilingüe
 
 **Estado:** aprobado (revisado tras auditoría técnica)  
-**Fecha:** 2026-11-19 (actualizado: 2026-11-20)  
-**Fase actual:** Fase 4 completada (pendiente aprobación de cierre). Fase 5 pendiente de brief y confirmación.  
-**Implementación:** Fases 1 a 4 completadas y verificadas.
+**Fecha:** 2026-11-19 (actualizado: 2026-11-21)  
+**Fase actual:** Fase 5 completada (pendiente aprobación de cierre). Fase 6 pendiente de brief y confirmación.  
+**Implementación:** Fases 1 a 5 completadas y verificadas.
 
 ---
 
@@ -674,13 +674,14 @@ corepack pnpm lhci
 - **Qué:** Hero, 3 destacados, otros proyectos, experiencia/educación, stack y contacto.
 - **Por qué:** es la página principal y el recorrido de decisión del reclutador.
 - **Gate:** orden y jerarquía correctos; CV, GitHub, LinkedIn y email visibles; todos los proyectos enlazados; responsive; teclado; sin métricas inventadas.
-- **Estado:** completada (2026-11-20; pendiente aprobación de cierre).
+- **Estado:** completada (2026-11-20).
 
 ### Fase 5 — Case studies
 
 - **Qué:** rutas dinámicas ES/EN, render Markdown, cabecera de proyecto, portada responsive, stack, repo/demo, selector de idioma equivalente y 404.
 - **Por qué:** demostrar criterio técnico, no solo tecnologías.
 - **Gate:** cada proyecto en ambos idiomas; H2 obligatorios; canonical/hreflang; sin enlaces rotos; sin estilos inline desde Markdown ni imágenes; todos los proyectos alcanzables desde la home.
+- **Estado:** completada (2026-11-21; pendiente aprobación de cierre).
 
 ### Fase 6 — SEO, CSP y hardening
 

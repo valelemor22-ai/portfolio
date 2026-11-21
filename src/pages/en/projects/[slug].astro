@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import CaseStudyHeader from '../../../components/project/CaseStudyHeader.astro';
+import { PROFILE } from '../../../data/profile.ts';
+import { projectPath } from '../../../i18n/routes.ts';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  getAlternateProjectPathFor,
+  getProjectSlug,
+  getPublishedProjects,
+  type ProjectEntry,
+} from '../../../lib/content.ts';
+import { assertRenderedProjectHeadings } from '../../../lib/content-integrity.ts';
+
+export async function getStaticPaths() {
+  const projects = await getPublishedProjects('en');
+  return projects.map((project) => ({
+    params: { slug: getProjectSlug(project) },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectEntry;
+}
+
+const locale = 'en' as const;
+const { project } = Astro.props;
+const slug = getProjectSlug(project);
+const currentPath = projectPath(locale, slug);
+const alternatePath = await getAlternateProjectPathFor(project);
+
+const { Content, headings } = await render(project);
+assertRenderedProjectHeadings(headings, locale, project.id);
+
+const pageTitle = project.data.seo?.title ?? `${project.data.title} — ${PROFILE.name}`;
+const pageDescription = project.data.seo?.description ?? project.data.summary;
+---
+
+<BaseLayout
+  locale={locale}
+  title={pageTitle}
+  description={pageDescription}
+  currentPath={currentPath}
+  alternatePath={alternatePath}
+>
+  <article class="case-study">
+    <CaseStudyHeader locale={locale} project={project} />
+    <section class="section case-study-body" aria-label={project.data.title}>
+      <div class="container">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,79 @@
+---
+import { Picture } from 'astro:assets';
+import type { Locale } from '../../i18n/locales.ts';
+import { sectionPath } from '../../i18n/routes.ts';
+import { UI } from '../../i18n/ui.ts';
+import type { ProjectEntry } from '../../lib/content.ts';
+import Tag from '../ui/Tag.astro';
+import ProjectMeta from './ProjectMeta.astro';
+
+interface Props {
+  locale: Locale;
+  project: ProjectEntry;
+}
+
+const { locale, project } = Astro.props;
+const t = UI[locale].caseStudy;
+const backHref = sectionPath(locale, 'work');
+---
+
+<header class="section case-study-header">
+  <div class="container case-study-header-inner">
+    <a class="case-study-back" href={backHref}>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M19 12H5" />
+        <path d="m12 19-7-7 7-7" />
+      </svg>
+      <span>{t.backToProjects}</span>
+    </a>
+
+    <ProjectMeta
+      locale={locale}
+      title={project.data.title}
+      role={project.data.role}
+      year={project.data.year}
+      links={project.data.links}
+    />
+
+    <h1>{project.data.title}</h1>
+    <p class="case-study-summary">{project.data.summary}</p>
+
+    <ul class="tag-list" role="list" aria-label={t.stackLabel}>
+      {
+        project.data.stack.map((tech) => (
+          <li>
+            <Tag label={tech} />
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      project.data.cover && project.data.coverAlt && (
+        <figure class="case-study-cover">
+          <Picture
+            src={project.data.cover}
+            alt={project.data.coverAlt}
+            formats={['avif', 'webp']}
+            widths={[640, 960, 1200]}
+            sizes="(min-width: 72rem) 66rem, 92vw"
+            loading="eager"
+            decoding="async"
+            class="case-study-img"
+          />
+        </figure>
+      )
+    }
+  </div>
+</header>

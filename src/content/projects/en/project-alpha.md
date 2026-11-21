@@ -12,6 +12,8 @@ stack:
   - Astro
 featured: true
 order: 1
+cover: "../../../assets/projects/placeholder-cover.png"
+coverAlt: "[PLACEHOLDER] Dark-mode architectural preview of the order management platform"
 links:
   repo: "https://github.com/example/project-alpha"
   demo: "https://example.com/project-alpha"

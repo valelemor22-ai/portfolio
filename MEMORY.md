@@ -4,15 +4,15 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Fase actual y progreso
 
-- **Fase actual:** Fase 4 — Home recruiter-first completada el 2026-11-20 (pendiente aprobación de cierre; commits los hace siempre el usuario).
-- **Completado:** Fase 0, Fase 1 (`56a7e6f`), Fase 2 (`030dfe6`), Fase 3 (content collections + validadores), Fase 4 (`Hero`, `SelectedProjects`, `OtherProjects`, `Experience`, `Stack`, `Contact`, `ProjectCard`, `ProjectMeta`, `Tag`, 4.º proyecto placeholder no destacado, container queries, 33/33 tests).
+- **Fase actual:** Fase 5 — Case studies completada el 2026-11-21 (pendiente aprobación de cierre; commits los hace siempre el usuario).
+- **Completado:** Fases 0–5 (`CaseStudyHeader`, `/proyectos/[slug]`, `/en/projects/[slug]`, `<Picture>` AVIF/WebP sin `style=`, `assertRenderedProjectHeadings`, `canonical`/`hreflang` recíprocos en `src/lib/seo.ts`, 11 páginas HTML, 36/36 tests).
 - **Deuda temporal (bloqueada por fecha):** retirar `overrides: get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` tras `2026-11-23T18:36Z` (`2026-11-24`), cuando `get-uri@8.0.2` (`2026-11-16`) salga de cuarentena sin romper `audit`.
 
 ## Estado actual
 
-- Repo Git en `main`; cambios de Fases 3–4 en working tree listos para commit/push manual del usuario.
+- Repo Git en `main`; cambios pendientes en working tree para revisión/commit manual del usuario.
 - Entorno local: Node `24.16.0` + Corepack `0.35.0` en Windows (desde WSL2 vía `cmd.exe /c ... < /dev/null`); `pnpm@12.19.0`.
-- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit --audit-level high` ✅ (0 vulns) | `check` ✅ (38 archivos, 0 errores) | `test` ✅ (33/33) | `build` ✅ (3 páginas, 0 JS, 0 inline).
+- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit --audit-level high` ✅ (0 vulns) | `check` ✅ (43 archivos, 0 errores) | `test` ✅ (36/36) | `build` ✅ (11 páginas, 0 JS, 0 inline, 0 enlaces rotos).
 
 ## Decisiones clave (y por qué)
 
@@ -46,6 +46,6 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Próximos pasos y bloqueos
 
-- **Siguiente:** esperar aprobación de cierre de Fase 4 antes de presentar el brief de la Fase 5 (Case studies).
+- **Siguiente:** esperar aprobación de cierre de Fase 5 antes de presentar el brief de la Fase 6 (SEO completo, CSP canónica y `verify-dist`).
 - **Bloqueos de contenido:** CV por idioma, textos reales, email, GitHub, LinkedIn, experiencia, educación, proyectos y capturas.
 - **Bloqueos de despliegue:** elegir host con cabeceras y dominio final antes de Fase 8.
