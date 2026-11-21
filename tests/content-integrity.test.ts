@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { CERTIFICATIONS } from '../src/data/certifications.ts';
 import { EDUCATION } from '../src/data/education.ts';
 import { EXPERIENCE } from '../src/data/experience.ts';
 import { PROFILE } from '../src/data/profile.ts';
@@ -208,12 +209,13 @@ const REPO_SITE_DATA: SiteDataBundle = {
   profile: PROFILE,
   experience: EXPERIENCE,
   education: EDUCATION,
+  certifications: CERTIFICATIONS,
   stackGroups: STACK_GROUPS,
 };
 
-test('repository placeholder content passes all integrity checks in placeholder mode', () => {
+test('repository content passes all integrity checks and contains zero text placeholders', () => {
   const projects = loadRepoProjects();
-  assert.equal(projects.length, 8, 'Expected 4 ES + 4 EN placeholder projects (3 featured + 1 other per locale)');
+  assert.equal(projects.length, 8, 'Expected 4 ES + 4 EN projects (3 featured + 1 other per locale)');
 
   const result = validateAllContent(projects, REPO_SITE_DATA, {
     contentMode: 'placeholder',
@@ -221,9 +223,16 @@ test('repository placeholder content passes all integrity checks in placeholder 
   });
 
   assert.equal(result.ok, true, `Unexpected integrity errors:\n${result.errors.join('\n')}`);
+
+  const finalProjectErrors = validateProjectsIntegrity(projects, 'final');
+  assert.deepEqual(
+    finalProjectErrors,
+    [],
+    `Real project files must contain zero placeholder tokens:\n${finalProjectErrors.join('\n')}`,
+  );
 });
 
-test('final content mode rejects placeholder tokens in projects and site data', () => {
+test('final content mode rejects placeholder tokens in projects, site data, and placeholder CV PDFs', () => {
   const projects = loadRepoProjects();
   const result = validateAllContent(projects, REPO_SITE_DATA, {
     contentMode: 'final',
@@ -232,7 +241,18 @@ test('final content mode rejects placeholder tokens in projects and site data', 
 
   assert.equal(result.ok, false);
   assert.ok(
-    result.errors.some((err) => err.includes('not allowed in final content mode')),
+    result.errors.some((err) => err.includes('Placeholder PDF content')),
+    'Expected placeholder CV PDFs to be flagged until real PDFs are uploaded',
+  );
+
+  const placeholderProjects = makeThreeValidPairs();
+  placeholderProjects[0] = {
+    ...placeholderProjects[0]!,
+    title: '[PLACEHOLDER] Proyecto pendiente',
+  };
+  const projErrors = validateProjectsIntegrity(placeholderProjects, 'final');
+  assert.ok(
+    projErrors.some((err) => err.includes('not allowed in final content mode')),
     'Expected placeholder rejection errors in final mode',
   );
 });

@@ -7,6 +7,7 @@ export interface UiDictionary {
   readonly skipToContent: string;
   readonly navLabel: string;
   readonly nav: Readonly<Record<SectionKey, string>>;
+  readonly certificationsNav: string;
   readonly languageSwitcherLabel: string;
   readonly footer: {
     readonly linksLabel: string;
@@ -40,6 +41,21 @@ export interface UiDictionary {
     readonly kicker: string;
     readonly heading: string;
     readonly educationHeading: string;
+    readonly viewCertificationsLabel: string;
+  };
+  readonly certifications: {
+    readonly pageTitle: string;
+    readonly pageDescription: string;
+    readonly kicker: string;
+    readonly heading: string;
+    readonly lead: string;
+    readonly backHome: string;
+    readonly totalSuffix: string;
+    readonly issuedLabel: string;
+    readonly expiresLabel: string;
+    readonly credentialIdLabel: string;
+    readonly verifyLabel: string;
+    readonly skillsLabel: string;
   };
   readonly stack: {
     readonly kicker: string;
@@ -88,6 +104,7 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       stack: 'Stack',
       contact: 'Contacto',
     },
+    certificationsNav: 'Certificados',
     languageSwitcherLabel: 'Selector de idioma',
     footer: {
       linksLabel: 'Enlaces directos',
@@ -121,6 +138,22 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       kicker: 'Trayectoria',
       heading: 'Experiencia y educación',
       educationHeading: 'Educación',
+      viewCertificationsLabel: 'Ver todas las certificaciones',
+    },
+    certifications: {
+      pageTitle: `Certificados — ${PROFILE.name}`,
+      pageDescription:
+        'Listado completo de certificaciones técnicas y formación continua en desarrollo full stack, arquitectura, seguridad y accesibilidad.',
+      kicker: 'Formación acreditada',
+      heading: 'Certificados',
+      lead: 'Listado completo de certificaciones técnicas completadas, ordenadas de la más reciente a la más antigua.',
+      backHome: 'Volver al inicio',
+      totalSuffix: 'certificaciones',
+      issuedLabel: 'Emitido',
+      expiresLabel: 'Vence',
+      credentialIdLabel: 'ID',
+      verifyLabel: 'Verificar credencial',
+      skillsLabel: 'Competencias',
     },
     stack: {
       kicker: 'Capacidades técnicas',
@@ -169,6 +202,7 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       stack: 'Stack',
       contact: 'Contact',
     },
+    certificationsNav: 'Certifications',
     languageSwitcherLabel: 'Language selector',
     footer: {
       linksLabel: 'Direct links',
@@ -202,6 +236,22 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       kicker: 'Background',
       heading: 'Experience & education',
       educationHeading: 'Education',
+      viewCertificationsLabel: 'View all certifications',
+    },
+    certifications: {
+      pageTitle: `Certifications — ${PROFILE.name}`,
+      pageDescription:
+        'Complete list of technical certifications and continuous training in full stack engineering, architecture, security, and accessibility.',
+      kicker: 'Verified credentials',
+      heading: 'Certifications',
+      lead: 'Complete list of completed technical certifications, ordered from most recent to earliest.',
+      backHome: 'Back to home',
+      totalSuffix: 'certifications',
+      issuedLabel: 'Issued',
+      expiresLabel: 'Expires',
+      credentialIdLabel: 'ID',
+      verifyLabel: 'Verify credential',
+      skillsLabel: 'Skills',
     },
     stack: {
       kicker: 'Technical capabilities',

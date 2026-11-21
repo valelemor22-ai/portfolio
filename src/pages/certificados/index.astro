@@ -1,0 +1,22 @@
+---
+import CertificationList from '../../components/sections/CertificationList.astro';
+import { CERTIFICATIONS } from '../../data/certifications.ts';
+import { certificationsPath } from '../../i18n/routes.ts';
+import { UI } from '../../i18n/ui.ts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllValidatedProjects } from '../../lib/content.ts';
+
+const locale = 'es' as const;
+const t = UI[locale].certifications;
+await getAllValidatedProjects();
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.pageTitle}
+  description={t.pageDescription}
+  currentPath={certificationsPath('es')}
+  alternatePath={certificationsPath('en')}
+>
+  <CertificationList locale={locale} certifications={CERTIFICATIONS} />
+</BaseLayout>

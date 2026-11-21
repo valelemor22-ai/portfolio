@@ -15,61 +15,46 @@ export interface ExperienceEntry {
 
 export const EXPERIENCE: readonly ExperienceEntry[] = [
   {
-    id: 'placeholder-exp-1',
-    company: '[PLACEHOLDER] Empresa Tecnológica A',
+    id: 'proyectos-practicos-backend-fullstack',
+    company: 'Proyectos Académicos e Independientes (UNLaR / GitHub)',
     role: {
-      es: 'Full Stack Developer',
-      en: 'Full Stack Developer',
+      es: 'Desarrollador Full Stack & Backend (Java / Python / React)',
+      en: 'Full Stack & Backend Developer (Java / Python / React)',
     },
-    startDate: '2024-01',
+    startDate: '2024-03',
     endDate: null,
     location: {
-      es: 'Remoto',
-      en: 'Remote',
+      es: 'La Rioja, Argentina · Remoto',
+      en: 'La Rioja, Argentina · Remote',
     },
     summary: {
-      es: '[PLACEHOLDER] Diseño y mantenimiento de servicios backend e interfaces web con foco en estabilidad, tipado estricto y pruebas automatizadas.',
-      en: '[PLACEHOLDER] Design and maintenance of backend services and web interfaces focused on reliability, strict typing, and automated testing.',
+      es: 'Diseño y desarrollo práctico de APIs RESTful en Java (Spring Boot) y Python (Flask / Django REST Framework), modelado de bases de datos relacionales e integración con interfaces Frontend en React.js.',
+      en: 'Hands-on design and development of RESTful APIs in Java (Spring Boot) and Python (Flask / Django REST Framework), relational database modeling, and frontend integration with React.js.',
     },
     highlights: {
       es: [
-        '[PLACEHOLDER] Definición de contratos de API y validación de datos extremo a extremo.',
-        '[PLACEHOLDER] Mejora de accesibilidad, rendimiento de carga y automatización de despliegues en CI.',
+        'Construcción de APIs RESTful siguiendo el patrón MVC y principios de POO con autenticación y autorización mediante JWT y Spring Security.',
+        'Modelado relacional, operaciones CRUD y persistencia de datos sobre MySQL, MariaDB y PostgreSQL utilizando Hibernate/JPA y Flask-SQLAlchemy.',
+        'Desarrollo de interfaces en React.js para consumo de APIs propias, pruebas de contratos HTTP con Postman, control de versiones con Git/GitHub y contenedores Docker.',
       ],
       en: [
-        '[PLACEHOLDER] Defined API contracts and end-to-end data validation.',
-        '[PLACEHOLDER] Improved accessibility, loading performance, and CI deployment automation.',
+        'Built RESTful APIs following the MVC pattern and OOP principles with JWT authentication and authorization using Spring Security.',
+        'Modeled relational schemas, CRUD workflows, and data persistence across MySQL, MariaDB, and PostgreSQL with Hibernate/JPA and Flask-SQLAlchemy.',
+        'Developed React.js interfaces consuming custom APIs, verified HTTP contracts with Postman, and managed version control and containers with Git/GitHub and Docker.',
       ],
     },
-    stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Docker'],
-  },
-  {
-    id: 'placeholder-exp-2',
-    company: '[PLACEHOLDER] Estudio de Producto B',
-    role: {
-      es: 'Desarrollador Web Full Stack',
-      en: 'Full Stack Web Developer',
-    },
-    startDate: '2022-03',
-    endDate: '2023-12',
-    location: {
-      es: 'Híbrido',
-      en: 'Hybrid',
-    },
-    summary: {
-      es: '[PLACEHOLDER] Implementación de módulos frontend accesibles y endpoints REST conectados a bases de datos relacionales.',
-      en: '[PLACEHOLDER] Implemented accessible frontend modules and REST endpoints backed by relational databases.',
-    },
-    highlights: {
-      es: [
-        '[PLACEHOLDER] Refactorización de consultas SQL y modelado de esquemas con migraciones versionadas.',
-        '[PLACEHOLDER] Establecimiento de suites de pruebas unitarias e integración continua.',
-      ],
-      en: [
-        '[PLACEHOLDER] Refactored SQL queries and schema modeling with versioned migrations.',
-        '[PLACEHOLDER] Established unit test suites and continuous integration checks.',
-      ],
-    },
-    stack: ['TypeScript', 'HTML/CSS', 'Node.js', 'PostgreSQL'],
+    stack: [
+      'Java',
+      'Spring Boot',
+      'Spring Security',
+      'Hibernate / JPA',
+      'Python',
+      'Django REST Framework',
+      'Flask',
+      'React.js',
+      'PostgreSQL',
+      'MySQL',
+      'Docker',
+    ],
   },
 ];

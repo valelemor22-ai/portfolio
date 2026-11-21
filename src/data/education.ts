@@ -11,20 +11,20 @@ export interface EducationEntry {
 
 export const EDUCATION: readonly EducationEntry[] = [
   {
-    id: 'placeholder-edu-1',
+    id: 'unlar-ingenieria-sistemas',
     institution: {
-      es: '[PLACEHOLDER] Universidad / Centro de Formación',
-      en: '[PLACEHOLDER] University / Educational Institution',
+      es: 'Universidad Nacional de La Rioja (UNLaR)',
+      en: 'Universidad Nacional de La Rioja (UNLaR)',
     },
     degree: {
-      es: '[PLACEHOLDER] Grado en Ingeniería de Software / Desarrollo de Aplicaciones Web',
-      en: '[PLACEHOLDER] B.S. in Software Engineering / Web Application Development',
+      es: 'Ingeniería en Sistemas de Información (3.er año — En curso)',
+      en: 'Information Systems Engineering (3rd year — In progress)',
     },
-    startDate: '2018-09',
-    endDate: '2022-06',
+    startDate: '2023-03',
+    endDate: null,
     details: {
-      es: '[PLACEHOLDER] Especialización en arquitectura web, bases de datos relacionales y sistemas distribuidos.',
-      en: '[PLACEHOLDER] Focus on web architecture, relational databases, and distributed systems.',
+      es: 'Formación universitaria en ingeniería de software, programación orientada a objetos (POO), estructuras de datos, modelado de bases de datos relacionales y arquitectura de sistemas.',
+      en: 'University engineering degree covering software engineering, object-oriented programming (OOP), data structures, relational database modeling, and systems architecture.',
     },
   },
 ];

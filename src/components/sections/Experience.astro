@@ -1,8 +1,10 @@
 ---
+import { CERTIFICATIONS } from '../../data/certifications.ts';
 import { EDUCATION } from '../../data/education.ts';
 import { EXPERIENCE } from '../../data/experience.ts';
 import { formatDateRange } from '../../i18n/format.ts';
 import type { Locale } from '../../i18n/locales.ts';
+import { certificationsPath } from '../../i18n/routes.ts';
 import { UI } from '../../i18n/ui.ts';
 import Tag from '../ui/Tag.astro';
 
@@ -78,6 +80,29 @@ const t = UI[locale].experience;
           ))
         }
       </ol>
+
+      <div class="education-cta">
+        <a class="button-secondary" href={certificationsPath(locale)}>
+          <span>
+            {t.viewCertificationsLabel} ({CERTIFICATIONS.length})
+          </span>
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 </section>

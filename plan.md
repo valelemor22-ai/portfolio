@@ -2,8 +2,8 @@
 
 **Estado:** aprobado (revisado tras auditoría técnica)  
 **Fecha:** 2026-11-19 (actualizado: 2026-11-21)  
-**Fase actual:** Fase 8 — Subfase 8A completada (Cloudflare Pages `_headers`, `docs/*.md`, auditor de PDFs). Subfase 8B pendiente de datos reales, CVs finales y verificación `curl -I` en preview.  
-**Implementación:** Fases 1 a 7 y Subfase 8A completadas y verificadas.
+**Fase actual:** Fase 8 — Subfase 8A completada y datos reales del CV cargados en Subfase 8B. Pendiente solo subir CVs finales con los certificados restantes, fijar `SITE_URL` de Cloudflare Pages y activar `contentMode: 'final'`.  
+**Implementación:** Fases 1 a 7, Subfase 8A y carga de perfil/educación/experiencia/stack/7 certificaciones/4 proyectos reales completadas y verificadas.
 
 ---
 
@@ -249,6 +249,7 @@ portfolio/
 │  │  ├─ sections/SelectedProjects.astro
 │  │  ├─ sections/OtherProjects.astro
 │  │  ├─ sections/Experience.astro
+│  │  ├─ sections/CertificationList.astro
 │  │  ├─ sections/Stack.astro
 │  │  ├─ sections/Contact.astro
 │  │  ├─ project/ProjectCard.astro
@@ -266,6 +267,7 @@ portfolio/
 │  │  ├─ profile.ts
 │  │  ├─ experience.ts
 │  │  ├─ education.ts
+│  │  ├─ certifications.ts
 │  │  ├─ stack.ts
 │  │  └─ site.ts
 │  ├─ i18n/
@@ -282,8 +284,10 @@ portfolio/
 │  │  └─ jsonld.ts
 │  ├─ pages/
 │  │  ├─ index.astro
+│  │  ├─ certificados/index.astro
 │  │  ├─ proyectos/[slug].astro
 │  │  ├─ en/index.astro
+│  │  ├─ en/certificates/index.astro
 │  │  ├─ en/projects/[slug].astro
 │  │  ├─ sitemap.xml.ts
 │  │  ├─ robots.txt.ts
@@ -417,6 +421,7 @@ Se validan en build, no solo en tests:
 - `profile.ts`: nombre, rol, propuesta de valor, ubicación, disponibilidad, email, GitHub, LinkedIn y CV por idioma.
 - `experience.ts`: empresa, rol localizado, fechas ISO, ubicación, resumen, logros y stack.
 - `education.ts`: centro, titulación, fechas y detalles localizados.
+- `certifications.ts`: título localizado, emisor, fecha ISO de emisión/vencimiento, ID y URL de verificación `https://`, competencias y resumen opcional.
 - `stack.ts`: grupos Frontend, Backend, Bases de datos y Herramientas, con etiquetas localizadas.
 - `ui.ts`: diccionario de interfaz ES/EN.
 - `routes.ts`: constructores de rutas tipados.
@@ -445,8 +450,8 @@ i18n: {
 Mapa de rutas:
 
 ```text
-ES  /                         /proyectos/<slug>/       /sitemap.xml
-EN  /en/                      /en/projects/<slug>/    /sitemap.xml
+ES  /                         /certificados/           /proyectos/<slug>/       /sitemap.xml
+EN  /en/                      /en/certificates/        /en/projects/<slug>/     /sitemap.xml
 ```
 
 Reglas:
@@ -845,5 +850,6 @@ El plan fue aprobado el 2026-11-19.
 - **2026-11-20 (Auditoría técnica y modo oscuro):** Se adopta modo oscuro exclusivo (*dark-only*, `color-scheme: dark`, 0 KB de JS en cliente) endureciendo la CSP a `script-src 'none'` y eliminando los archivos de toggle de tema. Se incorporan las correcciones de seguridad (escape de JSON-LD, excepción `Cross-Origin-Resource-Policy: cross-origin` para `/og/*`, prohibición de HTML crudo en Markdown + allowlist de esquemas y `rel="noopener noreferrer"` en `verify-dist.ts`, `persist-credentials: false` en CI + Dependabot `npm`/`github-actions` con `cooldown: 7d`, `supportedArchitectures` en `pnpm-workspace.yaml`) y las mejoras técnicas (`astro sync && astro check`, navegación móvil `flex-wrap` sin `<details>`, validación de `src/data/*.ts` + auditoría de PDFs, y validación explícita de `dist/404.html`).
 - **2026-11-20 (Fase 1 — override temporal en transitiva de dev):** Se aprueba `overrides: { "get-uri>basic-ftp": "6.2.6" }` en `pnpm-workspace.yaml` para resolver `GHSA-c475-qrg2-pj4r` (high) y dos advisories moderados en `basic-ftp@5.3.1` mientras `get-uri@8.0.2` (publicado `2026-11-16`) cumple la cuarentena de 7 días. Retirable a partir del `2026-11-24`.
 - **2026-11-21 (Fase 8 — Subfase 8A):** Se aprueba **Cloudflare Pages** (plan gratuito) como proveedor de hosting, materializando `public/_headers` sincronizado con `deploy/headers.ts` (HSTS opt-in hasta dominio estable), documentación operativa `docs/{CONTENT,DEPLOY,SECURITY}.md` y auditoría de tamaño/privacidad de PDFs.
+- **2026-11-21 (Ampliación aprobada — Certificados):** Al contar con más de 7 certificaciones, se añade página dedicada bilingüe `/certificados/` (ES) y `/en/certificates/` (EN), enlazada desde el header (`Certificados` / `Certifications`) y desde Educación en la home, alimentada por `src/data/certifications.ts` validado en build, con `canonical`/`hreflang`, `sitemap.xml` y cobertura en Lighthouse CI.
 
 La Fase 1 se completó el 2026-11-20 con todos sus gates en verde. La Fase 2 está pendiente de brief y confirmación explícita. En cada fase se repetirá el mismo gate: brief, confirmación, implementación, evidencia y aprobación antes de avanzar.

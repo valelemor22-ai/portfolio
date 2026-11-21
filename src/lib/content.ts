@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import path from 'node:path';
+import { CERTIFICATIONS } from '../data/certifications.ts';
 import { EDUCATION } from '../data/education.ts';
 import { EXPERIENCE } from '../data/experience.ts';
 import { PROFILE } from '../data/profile.ts';
@@ -62,6 +63,7 @@ export async function getAllValidatedProjects(): Promise<readonly ProjectEntry[]
           profile: PROFILE,
           experience: EXPERIENCE,
           education: EDUCATION,
+          certifications: CERTIFICATIONS,
           stackGroups: STACK_GROUPS,
         },
         {

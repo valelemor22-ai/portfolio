@@ -4,15 +4,15 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Fase actual y progreso
 
-- **Fase actual:** Fase 8 — Subfase 8A completada el 2026-11-21 (Cloudflare Pages `public/_headers`, `docs/{CONTENT,DEPLOY,SECURITY}.md`, auditor de PDFs). Subfase 8B pendiente de datos reales, CVs, `SITE_URL` y `curl -I` en preview.
-- **Completado:** Fases 0–7 y Subfase 8A; todos los gates (7/7) en verde y Lighthouse 100/100/100/100 (CLS=0).
-- **Deuda temporal (bloqueada por fecha):** retirar `overrides: get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` tras `2026-11-23T18:36Z` (`2026-11-24`), cuando `get-uri@8.0.2` (`2026-11-16`) salga de cuarentena sin romper `audit`.
+- **Fase actual:** Fase 8 (Subfase 8B en curso) — datos reales del CV cargados el 2026-11-21 (perfil, UNLaR 3.er año `2023-03`, stack Java/Python/React/SQL, 7 certificaciones actuales y 4 proyectos reales ES/EN).
+- **Completado:** Fases 0–7, Subfase 8A (`public/_headers`, `docs/*.md`), `/certificados/` + `/en/certificates/`, y carga de datos reales (51/51 tests, 13 páginas, `verify:dist` PASSED).
+- **Deuda temporal (bloqueada por fecha):** retirar `overrides: get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` tras `2026-11-23T18:36Z` (`2026-11-24`).
 
 ## Estado actual
 
-- Repo Git en `main`; cambios pendientes en working tree para revisión/commit manual del usuario. Host elegido: **Cloudflare Pages** (`public/_headers` sincronizado con `deploy/headers.ts`).
+- Repo Git en `main`; datos reales cargados en working tree listos para revisión/commit manual del usuario. Host elegido: **Cloudflare Pages**.
 - Entorno local: Node `24.16.0` + Corepack `0.35.0` en Windows (desde WSL2 vía `cmd.exe /c ... < /dev/null`); `pnpm@12.19.0`.
-- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit` ✅ (0 vulns) | `check` ✅ | `test` ✅ | `build` ✅ | `verify:dist` ✅ | `lhci` ✅ (100/100/100/100).
+- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit` ✅ (0 vulns) | `check` ✅ (59 archivos) | `test` ✅ (51/51) | `build` ✅ (13 páginas) | `verify:dist` ✅ | `lhci` ✅ (18/18 runs).
 
 ## Decisiones clave (y por qué)
 
@@ -46,6 +46,6 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Próximos pasos y bloqueos
 
-- **Siguiente:** Subfase 8B — recibir datos reales/CVs/proyectos y `SITE_URL`, activar `contentMode: 'final'`, y validar preview en Cloudflare Pages con `curl -I`.
-- **Bloqueos de contenido (8B):** CV real ES/EN, textos reales, email, GitHub, LinkedIn, experiencia, educación, proyectos y capturas.
+- **Siguiente:** cuando el usuario suba los certificados faltantes y sus PDFs definitivos (`public/cv/{es,en}.pdf`) + `SITE_URL` de Cloudflare Pages, activar `contentMode: 'final'` y validar `curl -I`.
+- **Bloqueos de contenido (8B):** certificados adicionales pendientes del usuario y PDFs finales `public/cv/{es,en}.pdf`.
 - **Bloqueos de despliegue (8B):** conectar repo a Cloudflare Pages, fijar `SITE_URL` y verificar cabeceras con `curl -I`.

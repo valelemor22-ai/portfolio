@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   SECTION_ANCHORS,
   SECTION_ORDER,
+  certificationsPath,
   homePath,
   projectPath,
   resolveAlternateProjectPath,
@@ -20,6 +21,8 @@ const SAMPLE_REFS: readonly TranslatableProjectRef[] = [
 test('homePath and sectionPath generate localized URLs with neutral anchors', () => {
   assert.equal(homePath('es'), '/');
   assert.equal(homePath('en'), '/en/');
+  assert.equal(certificationsPath('es'), '/certificados/');
+  assert.equal(certificationsPath('en'), '/en/certificates/');
 
   assert.deepEqual(SECTION_ORDER, ['work', 'experience', 'stack', 'contact']);
   assert.deepEqual(SECTION_ANCHORS, {

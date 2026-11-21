@@ -16,29 +16,37 @@ export interface ProfileData {
 }
 
 export const PROFILE: ProfileData = {
-  name: 'Nombre Apellido',
+  name: 'Valentino Lemor',
   role: {
-    es: 'Full Stack Developer',
-    en: 'Full Stack Developer',
+    es: 'Desarrollador Full Stack & Backend',
+    en: 'Full Stack & Backend Developer',
   },
   valueProposition: {
-    es: '[PLACEHOLDER] Desarrollo aplicaciones web full stack priorizando arquitectura clara, seguridad por diseño, accesibilidad WCAG 2.2 AA y rendimiento medible.',
-    en: '[PLACEHOLDER] I build full stack web applications focused on clear architecture, security by design, WCAG 2.2 AA accessibility, and measurable performance.',
+    es: 'Estudiante de 3.er año de Ingeniería en Sistemas de Información (UNLaR) con perfil orientado a desarrollo Backend en Java (Spring Boot, Spring Security, Hibernate/JPA) y Python (Django REST Framework, Flask). Experiencia práctica diseñando APIs RESTful con autenticación JWT, bases de datos relacionales (PostgreSQL, MySQL, MariaDB), contenedores Docker e interfaces en React.js.',
+    en: 'Third-year Information Systems Engineering student (UNLaR) focused on Backend development with Java (Spring Boot, Spring Security, Hibernate/JPA) and Python (Django REST Framework, Flask). Hands-on experience building RESTful APIs with JWT authentication, relational databases (PostgreSQL, MySQL, MariaDB), Docker containers, and React.js frontends.',
   },
   location: {
-    es: '[PLACEHOLDER] Ciudad, País (Remoto / Híbrido)',
-    en: '[PLACEHOLDER] City, Country (Remote / Hybrid)',
+    es: 'La Rioja, Argentina (Modalidad remota)',
+    en: 'La Rioja, Argentina (Remote available)',
   },
   availability: {
-    es: '[PLACEHOLDER] Disponible para oportunidades Full Stack',
-    en: '[PLACEHOLDER] Available for Full Stack opportunities',
+    es: 'Disponible para oportunidades Backend / Full Stack',
+    en: 'Available for Backend / Full Stack opportunities',
   },
-  email: 'hello@example.com',
-  githubUrl: 'https://github.com/example',
-  linkedinUrl: 'https://www.linkedin.com/in/example',
+  email: 'valelemor22@gmail.com',
+  githubUrl: 'https://github.com/valelemor22-ai',
+  linkedinUrl: 'https://www.linkedin.com/in/valentino-lemor-884665382',
   cv: {
     es: '/cv/es.pdf',
     en: '/cv/en.pdf',
   },
-  coreStack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Astro'],
+  coreStack: [
+    'Java',
+    'Spring Boot',
+    'Python',
+    'Django REST',
+    'React.js',
+    'PostgreSQL',
+    'Docker',
+  ],
 };

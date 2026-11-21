@@ -26,6 +26,10 @@ export function homePath(locale: Locale): string {
   return locale === 'es' ? '/' : '/en/';
 }
 
+export function certificationsPath(locale: Locale): string {
+  return locale === 'es' ? '/certificados/' : '/en/certificates/';
+}
+
 export function sectionPath(locale: Locale, section: SectionKey): string {
   return `${homePath(locale)}${SECTION_ANCHORS[section]}`;
 }

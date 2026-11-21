@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { SITE_CONFIG } from '../data/site.ts';
-import { homePath, projectPath } from '../i18n/routes.ts';
+import { certificationsPath, homePath, projectPath } from '../i18n/routes.ts';
 import {
   getProjectSlug,
   getPublishedProjects,
@@ -46,10 +46,14 @@ export const GET: APIRoute = async (context) => {
 
   const esHome = toAbsoluteUrl(homePath('es'), site);
   const enHome = toAbsoluteUrl(homePath('en'), site);
+  const esCerts = toAbsoluteUrl(certificationsPath('es'), site);
+  const enCerts = toAbsoluteUrl(certificationsPath('en'), site);
 
   const entries: SitemapEntry[] = [
     { loc: esHome, esHref: esHome, enHref: enHome },
     { loc: enHome, esHref: esHome, enHref: enHome },
+    { loc: esCerts, esHref: esCerts, enHref: enCerts },
+    { loc: enCerts, esHref: esCerts, enHref: enCerts },
   ];
 
   for (const esProject of esProjects) {

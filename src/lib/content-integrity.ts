@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import type { CertificationEntry } from '../data/certifications.ts';
 import type { EducationEntry } from '../data/education.ts';
 import type { ExperienceEntry } from '../data/experience.ts';
 import type { ProfileData } from '../data/profile.ts';
@@ -42,6 +43,7 @@ export interface SiteDataBundle {
   readonly profile: ProfileData;
   readonly experience: readonly ExperienceEntry[];
   readonly education: readonly EducationEntry[];
+  readonly certifications?: readonly CertificationEntry[];
   readonly stackGroups: readonly StackGroup[];
 }
 
@@ -430,7 +432,7 @@ export function validateSiteDataIntegrity(
   options: IntegrityCheckOptions,
 ): readonly string[] {
   const errors: string[] = [];
-  const { profile, experience, education, stackGroups } = data;
+  const { profile, experience, education, certifications = [], stackGroups } = data;
 
   if (!profile.name.trim()) {
     errors.push('profile.name must not be empty.');
@@ -561,6 +563,33 @@ export function validateSiteDataIntegrity(
     }
   }
 
+  const certIds = new Set<string>();
+  for (const cert of certifications) {
+    const label = `certifications(${cert.id})`;
+    if (certIds.has(cert.id)) {
+      errors.push(`${label}: duplicate id.`);
+    }
+    certIds.add(cert.id);
+    if (!cert.issuer.trim()) {
+      errors.push(`${label}: issuer must not be empty.`);
+    }
+    validateIsoRange(cert.issueDate, cert.expirationDate ?? null, label, errors);
+    if (cert.credentialUrl) {
+      assertHttpsUrl(cert.credentialUrl, `${label}.credentialUrl`, errors);
+    }
+    if (cert.skills.length === 0) {
+      errors.push(`${label}: skills must not be empty.`);
+    }
+    for (const locale of LOCALES) {
+      if (!cert.title[locale].trim()) {
+        errors.push(`${label}.title.${locale} must not be empty.`);
+      }
+      if (cert.summary && !cert.summary[locale].trim()) {
+        errors.push(`${label}.summary.${locale} must not be empty when summary is defined.`);
+      }
+    }
+  }
+
   if (options.contentMode === 'final') {
     checkNoPlaceholders(profile.name, 'profile.name', errors);
     checkNoPlaceholders(profile.email, 'profile.email', errors);
@@ -594,6 +623,22 @@ export function validateSiteDataIntegrity(
         );
         checkNoPlaceholders(item.degree[locale], `education(${item.id}).degree.${locale}`, errors);
         checkNoPlaceholders(item.details[locale], `education(${item.id}).details.${locale}`, errors);
+      }
+    }
+    for (const cert of certifications) {
+      const label = `certifications(${cert.id})`;
+      checkNoPlaceholders(cert.issuer, `${label}.issuer`, errors);
+      if (cert.credentialId) {
+        checkNoPlaceholders(cert.credentialId, `${label}.credentialId`, errors);
+      }
+      if (cert.credentialUrl) {
+        checkNoPlaceholders(cert.credentialUrl, `${label}.credentialUrl`, errors);
+      }
+      for (const locale of LOCALES) {
+        checkNoPlaceholders(cert.title[locale], `${label}.title.${locale}`, errors);
+        if (cert.summary) {
+          checkNoPlaceholders(cert.summary[locale], `${label}.summary.${locale}`, errors);
+        }
       }
     }
   }

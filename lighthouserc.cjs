@@ -7,8 +7,10 @@ module.exports = {
       url: [
         'http://localhost/',
         'http://localhost/en/',
-        'http://localhost/proyectos/proyecto-alfa/',
-        'http://localhost/en/projects/project-alpha/',
+        'http://localhost/certificados/',
+        'http://localhost/en/certificates/',
+        'http://localhost/proyectos/api-rest-java-spring-boot/',
+        'http://localhost/en/projects/java-spring-boot-rest-api/',
       ],
       settings: {
         chromeFlags:

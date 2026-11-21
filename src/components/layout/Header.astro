@@ -1,6 +1,10 @@
 ---
 import type { Locale } from '../../i18n/locales.ts';
-import { SECTION_ORDER, homePath, sectionPath } from '../../i18n/routes.ts';
+import {
+  certificationsPath,
+  homePath,
+  sectionPath,
+} from '../../i18n/routes.ts';
 import { UI } from '../../i18n/ui.ts';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
@@ -18,6 +22,8 @@ const {
   markActiveLanguage = true,
 } = Astro.props;
 const t = UI[locale];
+const certsHref = certificationsPath(locale);
+const isCertsPage = currentPath === certsHref;
 ---
 
 <header class="site-header">
@@ -29,15 +35,35 @@ const t = UI[locale];
 
     <nav class="header-nav" aria-label={t.navLabel}>
       <ul class="nav-list" role="list">
-        {
-          SECTION_ORDER.map((section) => (
-            <li>
-              <a class="nav-link" href={sectionPath(locale, section)}>
-                {t.nav[section]}
-              </a>
-            </li>
-          ))
-        }
+        <li>
+          <a class="nav-link" href={sectionPath(locale, 'work')}>
+            {t.nav.work}
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href={sectionPath(locale, 'experience')}>
+            {t.nav.experience}
+          </a>
+        </li>
+        <li>
+          <a
+            class="nav-link"
+            href={certsHref}
+            aria-current={isCertsPage ? 'page' : undefined}
+          >
+            {t.certificationsNav}
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href={sectionPath(locale, 'stack')}>
+            {t.nav.stack}
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href={sectionPath(locale, 'contact')}>
+            {t.nav.contact}
+          </a>
+        </li>
       </ul>
     </nav>
 
