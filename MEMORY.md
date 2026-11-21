@@ -4,15 +4,15 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Fase actual y progreso
 
-- **Fase actual:** Fase 6 — SEO, CSP y hardening completada el 2026-11-21 (pendiente aprobación de cierre; commits los hace siempre el usuario).
-- **Completado:** Fases 0–6 (`Seo.astro`, `JsonLd.astro`, `public/og/default.png`, `sitemap.xml.ts`, `robots.txt.ts`, `deploy/headers.ts`, `deploy/README.md`, `scripts/verify-dist.ts`, 42/42 tests, `verify:dist` PASSED).
+- **Fase actual:** Fase 7 — CI, Lighthouse y calidad completada el 2026-11-21 (pendiente aprobación de cierre; commits los hace siempre el usuario).
+- **Completado:** Fases 0–7 (`lighthouserc.cjs` 3 pasadas ≥0.95, `.github/dependabot.yml` con `cooldown: 7d`, `ci.yml` con los 7 gates, 45/45 tests, `verify:dist` y `lhci` 100% en verde).
 - **Deuda temporal (bloqueada por fecha):** retirar `overrides: get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` tras `2026-11-23T18:36Z` (`2026-11-24`), cuando `get-uri@8.0.2` (`2026-11-16`) salga de cuarentena sin romper `audit`.
 
 ## Estado actual
 
 - Repo Git en `main`; cambios pendientes en working tree para revisión/commit manual del usuario. Sin `_headers` ni `vercel.json` hasta Fase 8.
 - Entorno local: Node `24.16.0` + Corepack `0.35.0` en Windows (desde WSL2 vía `cmd.exe /c ... < /dev/null`); `pnpm@12.19.0`.
-- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit --audit-level high` ✅ (0 vulns) | `check` ✅ (51 archivos, 0 errores) | `test` ✅ (42/42) | `build` ✅ (11 páginas + sitemap/robots) | `verify:dist` ✅.
+- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit` ✅ (0 vulns) | `check` ✅ (53 archivos, 0 errores) | `test` ✅ (45/45) | `build` ✅ | `verify:dist` ✅ | `lhci` ✅ (12/12 runs ≥95).
 
 ## Decisiones clave (y por qué)
 
@@ -46,6 +46,6 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Próximos pasos y bloqueos
 
-- **Siguiente:** esperar aprobación de cierre de Fase 6 antes de presentar el brief de la Fase 7 (CI completa, Lighthouse CI y Dependabot).
+- **Siguiente:** esperar aprobación de cierre de Fase 7 antes de presentar el brief de la Fase 8 (elección de host, cabeceras reales, contenido/CVs finales y QA).
 - **Bloqueos de contenido:** CV por idioma, textos reales, email, GitHub, LinkedIn, experiencia, educación, proyectos y capturas.
 - **Bloqueos de despliegue:** elegir host con cabeceras y dominio final antes de Fase 8.

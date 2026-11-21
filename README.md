@@ -19,6 +19,8 @@ corepack pnpm audit --audit-level high
 corepack pnpm check
 corepack pnpm test
 corepack pnpm build
+corepack pnpm verify:dist
+corepack pnpm lhci
 ```
 
 Desarrollo local:

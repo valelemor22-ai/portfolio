@@ -2,8 +2,8 @@
 
 **Estado:** aprobado (revisado tras auditoría técnica)  
 **Fecha:** 2026-11-19 (actualizado: 2026-11-21)  
-**Fase actual:** Fase 6 completada (pendiente aprobación de cierre). Fase 7 pendiente de brief y confirmación.  
-**Implementación:** Fases 1 a 6 completadas y verificadas.
+**Fase actual:** Fase 7 completada (pendiente aprobación de cierre). Fase 8 pendiente de brief y confirmación.  
+**Implementación:** Fases 1 a 7 completadas y verificadas.
 
 ---
 
@@ -688,13 +688,14 @@ corepack pnpm lhci
 - **Qué:** componente SEO, OG, JSON-LD Person con serialización segura, sitemap, robots, contrato de cabeceras (`script-src 'none'` y excepción CORP `cross-origin` para `/og/*`) y `verify-dist`.
 - **Por qué:** cerrar seguridad y descubribilidad antes de desplegar.
 - **Gate:** CSP canónica documentada; build sin violaciones inline ni scripts ejecutables; sitemap completo sin `/404`; `dist/404.html` con `noindex`; JSON-LD válido y escapado; allowlist de esquemas y `rel="noopener noreferrer"` verificados; canonical/hreflang en todas las páginas; guard funcionando.
-- **Estado:** completada (2026-11-21; pendiente aprobación de cierre).
+- **Estado:** completada (2026-11-21).
 
 ### Fase 7 — CI, Lighthouse y calidad
 
 - **Qué:** workflow completo (`persist-credentials: false`, `astro sync && astro check`), audit, tests, build, guard, LHCI y Dependabot (`npm` + `github-actions` con `cooldown: 7d`).
 - **Por qué:** convertir los criterios de calidad en un gate reproducible.
 - **Gate:** CI verde; audit sin high/critical; Lighthouse ≥95 en las cuatro categorías; sin nuevas dependencias directas.
+- **Estado:** completada (2026-11-21; pendiente aprobación de cierre).
 
 ### Fase 8 — Host, contenido final, despliegue y handoff
 

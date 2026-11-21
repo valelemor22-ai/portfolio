@@ -37,9 +37,9 @@ const label = UI[locale].languageSwitcherLabel;
           lang={code}
           hreflang={code}
           aria-current={isCurrent ? 'page' : undefined}
-          aria-label={meta.nativeName}
         >
           {meta.code}
+          <span class="sr-only"> ({meta.nativeName})</span>
         </a>
       );
     })

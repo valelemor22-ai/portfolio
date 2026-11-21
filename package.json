@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check": "astro sync && astro check",
     "test": "node --test \"tests/**/*.test.ts\"",
-    "verify:dist": "node scripts/verify-dist.ts"
+    "verify:dist": "node scripts/verify-dist.ts",
+    "lhci": "lhci collect --config=./lighthouserc.cjs && lhci assert --config=./lighthouserc.cjs"
   },
   "dependencies": {
     "astro": "7.4.11",
