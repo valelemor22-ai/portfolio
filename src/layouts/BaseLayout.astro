@@ -5,12 +5,15 @@ import '../styles/fonts.css';
 import '../styles/base.css';
 import '../styles/layout.css';
 
+import { SITE_CONFIG } from '../data/site.ts';
 import { getAlternateLocale, type Locale } from '../i18n/locales.ts';
 import { homePath } from '../i18n/routes.ts';
-import { buildCanonicalAndAlternates } from '../lib/seo.ts';
+import { buildPersonJsonLd } from '../lib/jsonld.ts';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import Seo from '../components/seo/Seo.astro';
 
 interface Props {
   locale: Locale;
@@ -20,6 +23,7 @@ interface Props {
   alternatePath?: string;
   markActiveLanguage?: boolean;
   noindex?: boolean;
+  ogType?: 'website' | 'article';
 }
 
 const {
@@ -30,17 +34,11 @@ const {
   alternatePath = homePath(getAlternateLocale(locale)),
   markActiveLanguage = true,
   noindex = false,
+  ogType = 'website',
 } = Astro.props;
 
-const seoLinks =
-  !noindex && Astro.site
-    ? buildCanonicalAndAlternates({
-        site: Astro.site,
-        locale,
-        currentPath,
-        alternatePath,
-      })
-    : null;
+const site = Astro.site ?? new URL(SITE_CONFIG.placeholderSiteUrl);
+const personJsonLd = noindex ? null : buildPersonJsonLd(site, locale);
 ---
 
 <!doctype html>
@@ -50,16 +48,16 @@ const seoLinks =
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0A0B0D" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
-    {seoLinks && <link rel="canonical" href={seoLinks.canonical} />}
-    {
-      seoLinks &&
-        seoLinks.alternates.map((alt) => (
-          <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
-        ))
-    }
+    <Seo
+      site={site}
+      locale={locale}
+      title={title}
+      description={description}
+      currentPath={currentPath}
+      alternatePath={alternatePath}
+      noindex={noindex}
+      ogType={ogType}
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
     <link
@@ -69,6 +67,7 @@ const seoLinks =
       type="font/woff2"
       crossorigin
     />
+    {personJsonLd && <JsonLd data={personJsonLd} />}
   </head>
   <body>
     <div class="page-shell">

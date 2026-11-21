@@ -2,8 +2,8 @@
 
 **Estado:** aprobado (revisado tras auditoría técnica)  
 **Fecha:** 2026-11-19 (actualizado: 2026-11-21)  
-**Fase actual:** Fase 5 completada (pendiente aprobación de cierre). Fase 6 pendiente de brief y confirmación.  
-**Implementación:** Fases 1 a 5 completadas y verificadas.
+**Fase actual:** Fase 6 completada (pendiente aprobación de cierre). Fase 7 pendiente de brief y confirmación.  
+**Implementación:** Fases 1 a 6 completadas y verificadas.
 
 ---
 
@@ -681,13 +681,14 @@ corepack pnpm lhci
 - **Qué:** rutas dinámicas ES/EN, render Markdown, cabecera de proyecto, portada responsive, stack, repo/demo, selector de idioma equivalente y 404.
 - **Por qué:** demostrar criterio técnico, no solo tecnologías.
 - **Gate:** cada proyecto en ambos idiomas; H2 obligatorios; canonical/hreflang; sin enlaces rotos; sin estilos inline desde Markdown ni imágenes; todos los proyectos alcanzables desde la home.
-- **Estado:** completada (2026-11-21; pendiente aprobación de cierre).
+- **Estado:** completada (2026-11-21).
 
 ### Fase 6 — SEO, CSP y hardening
 
 - **Qué:** componente SEO, OG, JSON-LD Person con serialización segura, sitemap, robots, contrato de cabeceras (`script-src 'none'` y excepción CORP `cross-origin` para `/og/*`) y `verify-dist`.
 - **Por qué:** cerrar seguridad y descubribilidad antes de desplegar.
 - **Gate:** CSP canónica documentada; build sin violaciones inline ni scripts ejecutables; sitemap completo sin `/404`; `dist/404.html` con `noindex`; JSON-LD válido y escapado; allowlist de esquemas y `rel="noopener noreferrer"` verificados; canonical/hreflang en todas las páginas; guard funcionando.
+- **Estado:** completada (2026-11-21; pendiente aprobación de cierre).
 
 ### Fase 7 — CI, Lighthouse y calidad
 
