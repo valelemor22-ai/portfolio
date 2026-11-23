@@ -371,6 +371,16 @@ export function verifyDistDirectory(
     }
   }
 
+  const certDir = path.join(distDir, 'certificates');
+  if (existsSync(certDir)) {
+    for (const certFile of walkFiles(certDir)) {
+      if (certFile.toLowerCase().endsWith('.pdf')) {
+        const rel = path.relative(distDir, certFile).replaceAll('\\', '/');
+        errors.push(...inspectPdfBuffer(readFileSync(certFile), `dist/${rel}`, contentMode));
+      }
+    }
+  }
+
   const headersPath = path.join(distDir, '_headers');
   if (existsSync(headersPath)) {
     const headersText = readFileSync(headersPath, 'utf8');

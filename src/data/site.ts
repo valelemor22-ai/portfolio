@@ -6,10 +6,13 @@ export interface SiteConfig {
 }
 
 export function getContentMode(): ContentMode {
-  return process.env.CONTENT_MODE === 'final' ? 'final' : 'placeholder';
+  if (process.env.CONTENT_MODE === 'placeholder') {
+    return 'placeholder';
+  }
+  return 'final';
 }
 
 export const SITE_CONFIG: SiteConfig = {
   contentMode: getContentMode(),
-  placeholderSiteUrl: 'https://example.com',
+  placeholderSiteUrl: 'https://valentino-lemor.pages.dev',
 };

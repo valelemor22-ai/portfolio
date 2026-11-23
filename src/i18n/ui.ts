@@ -55,6 +55,7 @@ export interface UiDictionary {
     readonly expiresLabel: string;
     readonly credentialIdLabel: string;
     readonly verifyLabel: string;
+    readonly viewPdfLabel: string;
     readonly skillsLabel: string;
   };
   readonly stack: {
@@ -153,6 +154,7 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       expiresLabel: 'Vence',
       credentialIdLabel: 'ID',
       verifyLabel: 'Verificar credencial',
+      viewPdfLabel: 'Ver PDF',
       skillsLabel: 'Competencias',
     },
     stack: {
@@ -251,6 +253,7 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       expiresLabel: 'Expires',
       credentialIdLabel: 'ID',
       verifyLabel: 'Verify credential',
+      viewPdfLabel: 'View PDF',
       skillsLabel: 'Skills',
     },
     stack: {

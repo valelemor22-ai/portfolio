@@ -18,20 +18,20 @@ export interface ProfileData {
 export const PROFILE: ProfileData = {
   name: 'Valentino Lemor',
   role: {
-    es: 'Desarrollador Full Stack & Backend',
+    es: 'Desarrollador Full Stack y Backend',
     en: 'Full Stack & Backend Developer',
   },
   valueProposition: {
-    es: 'Estudiante de 3.er año de Ingeniería en Sistemas de Información (UNLaR) con perfil orientado a desarrollo Backend en Java (Spring Boot, Spring Security, Hibernate/JPA) y Python (Django REST Framework, Flask). Experiencia práctica diseñando APIs RESTful con autenticación JWT, bases de datos relacionales (PostgreSQL, MySQL, MariaDB), contenedores Docker e interfaces en React.js.',
-    en: 'Third-year Information Systems Engineering student (UNLaR) focused on Backend development with Java (Spring Boot, Spring Security, Hibernate/JPA) and Python (Django REST Framework, Flask). Hands-on experience building RESTful APIs with JWT authentication, relational databases (PostgreSQL, MySQL, MariaDB), Docker containers, and React.js frontends.',
+    es: 'Desarrollador Full Stack y Backend, estudiante avanzado (3.er año) de Ingeniería en Sistemas de Información (UNLaR). Experiencia práctica en diseño y construcción de APIs RESTful seguras con Java (Spring Boot, Spring Security, Hibernate/JPA) y Python (Django REST Framework, Flask), autenticación JWT, control de acceso basado en roles (RBAC), bases de datos SQL/NoSQL (PostgreSQL, MySQL, MariaDB, MongoDB) y desarrollo Frontend con React.js, TypeScript, JavaScript y Astro.',
+    en: 'Full Stack and Backend Developer, advanced (3rd-year) Information Systems Engineering student at UNLaR. Hands-on experience designing and building secure RESTful APIs with Java (Spring Boot, Spring Security, Hibernate/JPA) and Python (Django REST Framework, Flask), JWT authentication, role-based access control (RBAC), SQL/NoSQL databases (PostgreSQL, MySQL, MariaDB, MongoDB), and frontend interfaces with React.js, TypeScript, JavaScript, and Astro.',
   },
   location: {
-    es: 'La Rioja, Argentina (Modalidad remota)',
-    en: 'La Rioja, Argentina (Remote available)',
+    es: 'La Rioja, Argentina (Disponible para modalidad remota)',
+    en: 'La Rioja, Argentina (Available for remote work)',
   },
   availability: {
-    es: 'Disponible para oportunidades Backend / Full Stack',
-    en: 'Available for Backend / Full Stack opportunities',
+    es: 'Disponible para posiciones Backend o Full Stack en modalidad remota',
+    en: 'Available for remote Backend or Full Stack positions',
   },
   email: 'valelemor22@gmail.com',
   githubUrl: 'https://github.com/valelemor22-ai',

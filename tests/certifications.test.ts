@@ -18,35 +18,31 @@ function readText(relativePath: string): string {
 }
 
 test('repository certifications pass validation in both placeholder and final mode, and final mode rejects placeholder fixtures', () => {
-  assert.ok(CERTIFICATIONS.length >= 7, 'Expected at least 7 real certifications');
-
-  const okErrors = validateSiteDataIntegrity(
-    {
-      profile: PROFILE,
-      experience: EXPERIENCE,
-      education: EDUCATION,
-      certifications: CERTIFICATIONS,
-      stackGroups: STACK_GROUPS,
-    },
-    { contentMode: 'placeholder', publicDir },
+  assert.equal(CERTIFICATIONS.length, 11, 'Expected all 11 real certifications');
+  assert.equal(
+    CERTIFICATIONS.filter((cert) => Boolean(cert.pdfUrl)).length,
+    9,
+    'Expected 9 hosted certificate PDFs',
   );
-  assert.deepEqual(okErrors, []);
-
-  const finalCertErrors = validateSiteDataIntegrity(
-    {
-      profile: PROFILE,
-      experience: EXPERIENCE,
-      education: EDUCATION,
-      certifications: CERTIFICATIONS,
-      stackGroups: STACK_GROUPS,
-    },
-    { contentMode: 'final', publicDir },
-  ).filter((e) => e.startsWith('certifications('));
-  assert.deepEqual(
-    finalCertErrors,
-    [],
-    `Real certifications must contain zero placeholder tokens: ${finalCertErrors.join('; ')}`,
+  assert.equal(
+    CERTIFICATIONS.filter((cert) => Boolean(cert.credentialUrl)).length,
+    7,
+    'Expected 7 official external verification URLs',
   );
+
+  for (const mode of ['placeholder', 'final'] as const) {
+    const errors = validateSiteDataIntegrity(
+      {
+        profile: PROFILE,
+        experience: EXPERIENCE,
+        education: EDUCATION,
+        certifications: CERTIFICATIONS,
+        stackGroups: STACK_GROUPS,
+      },
+      { contentMode: mode, publicDir },
+    );
+    assert.deepEqual(errors, [], `Unexpected errors in ${mode} mode: ${errors.join('; ')}`);
+  }
 
   const fixtureWithPlaceholder: readonly CertificationEntry[] = [
     ...CERTIFICATIONS,
@@ -91,7 +87,16 @@ test('validateSiteDataIntegrity rejects invalid certification dates, URLs, dupli
       title: { es: 'Título ES', en: 'Title EN' },
       issuer: 'Issuer',
       issueDate: '2025-13',
+      pdfUrl: '/certificates/../cv/es.pdf',
       skills: ['TypeScript'],
+    },
+    {
+      id: 'missing-pdf-cert',
+      title: { es: 'Falta PDF', en: 'Missing PDF' },
+      issuer: 'Issuer',
+      issueDate: '2025-05',
+      pdfUrl: '/certificates/non-existent-file.pdf',
+      skills: ['SQL'],
     },
   ];
 
@@ -113,6 +118,8 @@ test('validateSiteDataIntegrity rejects invalid certification dates, URLs, dupli
   assert.ok(errors.some((e) => e.includes('skills must not be empty')));
   assert.ok(errors.some((e) => e.includes('title.es must not be empty')));
   assert.ok(errors.some((e) => e.includes('Invalid ISO year-month')));
+  assert.ok(errors.some((e) => e.includes('must point to /certificates/<kebab-slug>.pdf')));
+  assert.ok(errors.some((e) => e.includes('missing PDF file on disk')));
 });
 
 test('certifications components and pages contain zero scripts, inline styles, or target=_blank', () => {

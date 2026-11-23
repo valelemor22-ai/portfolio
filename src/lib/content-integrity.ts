@@ -577,6 +577,27 @@ export function validateSiteDataIntegrity(
     if (cert.credentialUrl) {
       assertHttpsUrl(cert.credentialUrl, `${label}.credentialUrl`, errors);
     }
+    if (cert.pdfUrl) {
+      const validCertPdfPath = /^\/certificates\/[a-z0-9]+(?:-[a-z0-9]+)*\.pdf$/.test(cert.pdfUrl);
+      if (!validCertPdfPath) {
+        errors.push(
+          `${label}.pdfUrl ("${cert.pdfUrl}") must point to /certificates/<kebab-slug>.pdf.`,
+        );
+      } else {
+        const diskPath = path.join(options.publicDir, cert.pdfUrl.slice(1));
+        if (!existsSync(diskPath)) {
+          errors.push(`${label}.pdfUrl: missing PDF file on disk at "${diskPath}".`);
+        } else {
+          errors.push(
+            ...inspectPdfBuffer(
+              readFileSync(diskPath),
+              `${label}.pdfUrl (${cert.pdfUrl})`,
+              options.contentMode,
+            ),
+          );
+        }
+      }
+    }
     if (cert.skills.length === 0) {
       errors.push(`${label}: skills must not be empty.`);
     }
@@ -633,6 +654,9 @@ export function validateSiteDataIntegrity(
       }
       if (cert.credentialUrl) {
         checkNoPlaceholders(cert.credentialUrl, `${label}.credentialUrl`, errors);
+      }
+      if (cert.pdfUrl) {
+        checkNoPlaceholders(cert.pdfUrl, `${label}.pdfUrl`, errors);
       }
       for (const locale of LOCALES) {
         checkNoPlaceholders(cert.title[locale], `${label}.title.${locale}`, errors);

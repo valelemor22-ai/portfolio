@@ -11,7 +11,7 @@ Este documento explica cómo sustituir los placeholders iniciales por tu conteni
 | Perfil, rol, propuesta de valor, email, GitHub, LinkedIn, CV | `src/data/profile.ts` | Email válido, URLs `https://`, campos ES/EN no vacíos, existencia de `public/cv/{es,en}.pdf` |
 | Experiencia laboral | `src/data/experience.ts` | Fechas ISO `YYYY-MM` válidas (`startDate <= endDate`), paridad en número de logros ES/EN, stack no vacío |
 | Educación | `src/data/education.ts` | Fechas ISO `YYYY-MM` válidas, textos ES/EN no vacíos |
-| Certificaciones (`/certificados/` y `/en/certificates/`) | `src/data/certifications.ts` | IDs únicos, fechas ISO `YYYY-MM` (`issueDate <= expirationDate`), URLs `https://`, títulos/resúmenes ES/EN y `skills` no vacíos |
+| Certificaciones (`/certificados/` y `/en/certificates/`) | `src/data/certifications.ts` y `public/certificates/<id>.pdf` (opcional) | IDs únicos, fechas ISO `YYYY-MM` (`issueDate <= expirationDate`), URLs `https://`, PDFs locales `< 1.5 MB` limpios de metadatos privados, títulos/resúmenes ES/EN y `skills` no vacíos |
 | Stack técnico (4 grupos) | `src/data/stack.ts` | Presencia obligatoria de `frontend`, `backend`, `databases`, `tools` y etiquetas ES/EN |
 | Modo de contenido | `src/data/site.ts` | Cambia de `'placeholder'` a `'final'` al terminar la sustitución |
 | Proyectos / case studies | `src/content/projects/es/<slug>.md` y `src/content/projects/en/<slug>.md` | Schema Zod + paridad 1:1 por `translationKey` + 4 `H2` exactos + sin HTML crudo |

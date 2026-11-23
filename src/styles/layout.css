@@ -984,6 +984,14 @@
   gap: var(--space-3);
 }
 
+.cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  flex-shrink: 0;
+}
+
 @container (min-width: 28rem) {
   .cert-card {
     padding: var(--space-6);
@@ -991,7 +999,11 @@
 
   .cert-footer {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
+  }
+
+  .cert-actions {
+    justify-content: flex-end;
   }
 }

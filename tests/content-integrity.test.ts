@@ -213,38 +213,24 @@ const REPO_SITE_DATA: SiteDataBundle = {
   stackGroups: STACK_GROUPS,
 };
 
-test('repository content passes all integrity checks and contains zero text placeholders', () => {
+test('repository content passes all integrity checks in both placeholder and final content mode', () => {
   const projects = loadRepoProjects();
   assert.equal(projects.length, 8, 'Expected 4 ES + 4 EN projects (3 featured + 1 other per locale)');
 
-  const result = validateAllContent(projects, REPO_SITE_DATA, {
-    contentMode: 'placeholder',
-    publicDir,
-  });
-
-  assert.equal(result.ok, true, `Unexpected integrity errors:\n${result.errors.join('\n')}`);
-
-  const finalProjectErrors = validateProjectsIntegrity(projects, 'final');
-  assert.deepEqual(
-    finalProjectErrors,
-    [],
-    `Real project files must contain zero placeholder tokens:\n${finalProjectErrors.join('\n')}`,
-  );
+  for (const mode of ['placeholder', 'final'] as const) {
+    const result = validateAllContent(projects, REPO_SITE_DATA, {
+      contentMode: mode,
+      publicDir,
+    });
+    assert.equal(
+      result.ok,
+      true,
+      `Unexpected integrity errors in "${mode}" mode:\n${result.errors.join('\n')}`,
+    );
+  }
 });
 
-test('final content mode rejects placeholder tokens in projects, site data, and placeholder CV PDFs', () => {
-  const projects = loadRepoProjects();
-  const result = validateAllContent(projects, REPO_SITE_DATA, {
-    contentMode: 'final',
-    publicDir,
-  });
-
-  assert.equal(result.ok, false);
-  assert.ok(
-    result.errors.some((err) => err.includes('Placeholder PDF content')),
-    'Expected placeholder CV PDFs to be flagged until real PDFs are uploaded',
-  );
-
+test('final content mode rejects placeholder tokens in projects and site data fixtures', () => {
   const placeholderProjects = makeThreeValidPairs();
   placeholderProjects[0] = {
     ...placeholderProjects[0]!,
@@ -254,6 +240,22 @@ test('final content mode rejects placeholder tokens in projects, site data, and 
   assert.ok(
     projErrors.some((err) => err.includes('not allowed in final content mode')),
     'Expected placeholder rejection errors in final mode',
+  );
+
+  const placeholderSiteData: SiteDataBundle = {
+    ...REPO_SITE_DATA,
+    profile: {
+      ...PROFILE,
+      name: 'Nombre Apellido',
+    },
+  };
+  const siteErrors = validateSiteDataIntegrity(placeholderSiteData, {
+    contentMode: 'final',
+    publicDir,
+  });
+  assert.ok(
+    siteErrors.some((err) => err.includes('not allowed in final content mode')),
+    'Expected placeholder rejection in site data',
   );
 });
 

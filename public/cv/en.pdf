@@ -3,34 +3,102 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 4 0 obj
-<< /Length 79 >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 4523 >>
 stream
 BT
-/F1 14 Tf
-72 760 Td
-(CV Placeholder EN - Replace in Phase 8) Tj
+/F2 18 Tf 1 0 0 1 44 792 Tm (VALENTINO LEMOR) Tj
+/F2 11 Tf 1 0 0 1 44 774 Tm (Full Stack & Backend Developer | Java - Spring Boot - Python - React.js) Tj
+/F1 9 Tf 1 0 0 1 44 759 Tm (La Rioja, Argentina \(available for remote work\) | valelemor22@gmail.com) Tj
+/F1 9 Tf 1 0 0 1 44 746 Tm (LinkedIn: https://www.linkedin.com/in/valentino-lemor-884665382 | GitHub: https://github.com/valelemor22-ai) Tj
+/F2 10.5 Tf 1 0 0 1 44 724 Tm (PROFESSIONAL SUMMARY) Tj
+/F1 9 Tf 1 0 0 1 44 709 Tm (Full Stack and Backend Developer, advanced \(3rd-year\) Information Systems Engineering student at UNLaR.) Tj
+/F1 9 Tf 1 0 0 1 44 696 Tm (Hands-on experience designing and building secure RESTful APIs with Java \(Spring Boot, Spring Security,) Tj
+/F1 9 Tf 1 0 0 1 44 683 Tm (Hibernate/JPA\) and Python \(Django REST Framework, Flask\), JWT authentication, role-based access control \(RBAC\),) Tj
+/F1 9 Tf 1 0 0 1 44 670 Tm (relational database modeling \(PostgreSQL, MySQL, MariaDB\), and frontend web interfaces with React.js,) Tj
+/F1 9 Tf 1 0 0 1 44 657 Tm (TypeScript, JavaScript, and Astro. Proficient with Docker containers, API contract testing with Postman, continuous) Tj
+/F1 9 Tf 1 0 0 1 44 644 Tm (integration with GitHub Actions \(CI/CD\), MVC/OOP architecture, and Git/GitHub version control.) Tj
+/F2 10.5 Tf 1 0 0 1 44 622 Tm (TECHNICAL SKILLS) Tj
+/F1 9 Tf 1 0 0 1 44 607 Tm (- Java Backend: Java SE, Spring Boot, Spring Framework, Spring MVC, Spring Security, Hibernate, JPA, Maven) Tj
+/F1 9 Tf 1 0 0 1 44 593 Tm (- Python Backend: Python, Django, Django REST Framework, Flask, Flask-SQLAlchemy) Tj
+/F1 9 Tf 1 0 0 1 44 579 Tm (- API Architecture & Security: REST APIs, JWT, RBAC, CRUD Operations, Schema Validation, JSON, HTTP Security / CSP) Tj
+/F1 9 Tf 1 0 0 1 44 565 Tm (- Frontend: React.js, TypeScript, JavaScript \(ES6+\), Astro, HTML5, CSS3, Tailwind CSS, Web Accessibility \(WCAG 2.2 AA\)) Tj
+/F1 9 Tf 1 0 0 1 44 551 Tm (- Databases: SQL, PostgreSQL, MySQL, MariaDB, MongoDB \(NoSQL\), Relational Modeling, SQL Querying) Tj
+/F1 9 Tf 1 0 0 1 44 537 Tm (- Tools & Methodologies: Git, GitHub, Docker, GitHub Actions \(CI/CD\), Postman, Lighthouse CI, VS Code, Scrum, OOP, MVC) Tj
+/F2 10.5 Tf 1 0 0 1 44 515 Tm (PROJECTS) Tj
+/F2 9.5 Tf 1 0 0 1 44 499 Tm (Java REST API | Spring Boot, Spring Security, Hibernate/JPA, MySQL, JWT | 2025 - 2026) Tj
+/F1 9 Tf 1 0 0 1 44 485 Tm (- Designed and developed a RESTful API in Java with Spring Boot applying layered architecture, MVC pattern, and OOP.) Tj
+/F1 9 Tf 1 0 0 1 44 472 Tm (- Implemented stateless authentication and authorization using JWT tokens with Spring Security.) Tj
+/F1 9 Tf 1 0 0 1 44 459 Tm (- Managed relational persistence with Hibernate/JPA on MySQL, including entity validation and HTTP exception handling.) Tj
+/F1 9 Tf 1 0 0 1 44 446 Tm (Repository: https://github.com/valelemor22-ai/api-spring-boot) Tj
+/F2 9.5 Tf 1 0 0 1 44 428 Tm (Python REST API | Flask, Django REST Framework, PostgreSQL, JWT | 2025 - 2026) Tj
+/F1 9 Tf 1 0 0 1 44 414 Tm (- Built RESTful services in Python using Flask \(Flask-SQLAlchemy\) and Django REST Framework for CRUD operations.) Tj
+/F1 9 Tf 1 0 0 1 44 401 Tm (- Implemented JWT authentication and role-based access control \(RBAC\) to protect sensitive endpoints.) Tj
+/F1 9 Tf 1 0 0 1 44 388 Tm (- Designed and normalized relational schemas in PostgreSQL and verified HTTP contracts with Postman.) Tj
+/F1 9 Tf 1 0 0 1 44 375 Tm (Repository: https://github.com/valelemor22-ai/api-flask-django) Tj
+/F2 9.5 Tf 1 0 0 1 44 357 Tm (Full Stack Dashboard | React.js, JavaScript \(ES6+\), REST APIs \(Java / Python\) | 2026) Tj
+/F1 9 Tf 1 0 0 1 44 343 Tm (- Built a React.js frontend connected to custom REST APIs developed in Java \(Spring Boot\) and Python \(Flask / DRF\).) Tj
+/F1 9 Tf 1 0 0 1 44 330 Tm (- Designed reusable UI components, client state management, and asynchronous API fetching with loading/error handling.) Tj
+/F1 9 Tf 1 0 0 1 44 317 Tm (Repository: https://github.com/valelemor22-ai) Tj
+/F2 9.5 Tf 1 0 0 1 44 299 Tm (Bilingual Technical Portfolio | Astro, TypeScript, Native CSS, GitHub Actions \(CI/CD\) | 2026) Tj
+/F1 9 Tf 1 0 0 1 44 285 Tm (- Engineered a bilingual \(ES/EN\) static site with strict TypeScript, build-time schema validation, and zero client JS.) Tj
+/F1 9 Tf 1 0 0 1 44 272 Tm (- Hardened HTTP security with strict CSP \(script-src none\), 51 automated node:test tests, and 100/100 Lighthouse CI.) Tj
+/F1 9 Tf 1 0 0 1 44 259 Tm (Repository: https://github.com/valelemor22-ai/portfolio) Tj
 ET
 endstream
 endobj
-5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 1982 >>
+stream
+BT
+/F2 10.5 Tf 1 0 0 1 44 792 Tm (EDUCATION) Tj
+/F2 9.5 Tf 1 0 0 1 44 776 Tm (Information Systems Engineering — Universidad Nacional de La Rioja \(UNLaR\), La Rioja, Argentina) Tj
+/F1 9 Tf 1 0 0 1 44 762 Tm (March 2023 - Present \(3rd year in progress, advanced student\)) Tj
+/F2 10.5 Tf 1 0 0 1 44 738 Tm (CERTIFICATIONS \(11\)) Tj
+/F1 9 Tf 1 0 0 1 44 722 Tm (- Databases with MySQL + ChatGPT and MongoDB — Udemy \(DataBoosters Academy\) | Nov 2026 | 12.5 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 708 Tm (- JavaScript Mastery: From Beginner to Expert — Udemy \(lubutech dev\) | Nov 2026 | 12.5 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 694 Tm (- Learn HTML5 and CSS3 from Zero to Expert — Udemy \(Portal Ingeniería\) | Nov 2026 | 7.5 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 680 Tm (- Web Development with HTML, CSS & JavaScript from Scratch — Udemy \(DataBoosters Academy\) | Nov 2026 | 3.5 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 666 Tm (- Intensive MySQL Course: Learn SQL from Zero to Expert — Udemy \(lubutech dev\) | Nov 2026 | 3 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 652 Tm (- SQL: Database Creation \(From Zero to Professional\) — Udemy \(DataBoosters Academy\) | Nov 2026 | 2 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 638 Tm (- Ethical Hacking Course: From Zero to Hacking Applications — BIG School | Oct 2026 | 6 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 624 Tm (- Introduction to AI Development — MoureDev / BIG School | Oct 2026 | 4 hrs | Python, Generative AI) Tj
+/F1 9 Tf 1 0 0 1 44 610 Tm (- Introduction to Programming with the C Language from Scratch — Udemy | Jun 2026 | 11 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 596 Tm (- Full Stack Development with Java — Udemy | Java, Spring Boot, Hibernate/JPA, REST APIs) Tj
+/F1 9 Tf 1 0 0 1 44 582 Tm (- Full Stack Development with Python — Udemy | Python, Flask, Django, SQL Databases) Tj
+/F2 10.5 Tf 1 0 0 1 44 556 Tm (LANGUAGES) Tj
+/F1 9 Tf 1 0 0 1 44 540 Tm (- Spanish: Native) Tj
+/F1 9 Tf 1 0 0 1 44 526 Tm (- English: Intermediate \(B1\) — Technical documentation reading and software engineering comprehension) Tj
+ET
+endstream
 endobj
 xref
-0 6
+0 9
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000115 00000 n 
-0000000241 00000 n 
-0000000370 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000000456 00000 n 
+0000005030 00000 n 
+0000005166 00000 n 
 trailer
-<< /Size 6 /Root 1 0 R >>
+<< /Size 9 /Root 1 0 R >>
 startxref
-438
+7199
 %%EOF

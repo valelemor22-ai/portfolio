@@ -1,9 +1,9 @@
 # Plan — Portfolio Full Stack bilingüe
 
 **Estado:** aprobado (revisado tras auditoría técnica)  
-**Fecha:** 2026-11-19 (actualizado: 2026-11-21)  
-**Fase actual:** Fase 8 — Subfase 8A completada y datos reales del CV cargados en Subfase 8B. Pendiente solo subir CVs finales con los certificados restantes, fijar `SITE_URL` de Cloudflare Pages y activar `contentMode: 'final'`.  
-**Implementación:** Fases 1 a 7, Subfase 8A y carga de perfil/educación/experiencia/stack/7 certificaciones/4 proyectos reales completadas y verificadas.
+**Fecha:** 2026-11-19 (actualizado: 2026-11-23)  
+**Fase actual:** Fase 8 completada en local (`contentMode: 'final'`, 11 certificaciones depuradas con 9 PDFs alojados y 7 URLs verificables, CVs PDF reales ES/EN, 0 placeholders). Solo resta desplegar en Cloudflare Pages y verificar cabeceras con `curl -I`.  
+**Implementación:** Fases 1 a 8 completadas y verificadas en local.
 
 ---
 
@@ -421,7 +421,7 @@ Se validan en build, no solo en tests:
 - `profile.ts`: nombre, rol, propuesta de valor, ubicación, disponibilidad, email, GitHub, LinkedIn y CV por idioma.
 - `experience.ts`: empresa, rol localizado, fechas ISO, ubicación, resumen, logros y stack.
 - `education.ts`: centro, titulación, fechas y detalles localizados.
-- `certifications.ts`: título localizado, emisor, fecha ISO de emisión/vencimiento, ID y URL de verificación `https://`, competencias y resumen opcional.
+- `certifications.ts`: título localizado, emisor, fecha ISO de emisión/vencimiento, ID y URL de verificación `https://`, ruta opcional de PDF local (`/certificates/<slug>.pdf`), competencias y resumen opcional.
 - `stack.ts`: grupos Frontend, Backend, Bases de datos y Herramientas, con etiquetas localizadas.
 - `ui.ts`: diccionario de interfaz ES/EN.
 - `routes.ts`: constructores de rutas tipados.
@@ -707,7 +707,7 @@ corepack pnpm lhci
 - **Qué:** elegir host, materializar sus cabeceras, configurar `SITE_URL`, sustituir placeholders por datos reales, CVs (con limpieza previa de metadatos privados en los PDFs), enlaces y capturas; QA final y documentación.
 - **Por qué:** cerrar el requisito de seguridad real y evitar publicar contenido de ejemplo.
 - **Gate:** cero placeholders; PDFs de CV auditados sin metadatos privados; cabeceras verificadas con `curl -I` (incluyendo CSP `script-src 'none'` y CORP `cross-origin` en `/og/default.png`); 404 correcto; Lighthouse ≥95 en preview; teclado y lector de pantalla revisados; README, autoría, despliegue y política de dependencias documentados.
-- **Estado:** Subfase 8A completada (2026-11-21: Cloudflare Pages elegido, `public/_headers` materializado, `docs/{CONTENT,DEPLOY,SECURITY}.md` y auditor de PDFs). Subfase 8B pendiente de datos reales, CVs finales, `SITE_URL` y QA `curl -I` en preview.
+- **Estado:** completada en local (2026-11-23: Cloudflare Pages `public/_headers`, `docs/{CONTENT,DEPLOY,SECURITY}.md`, perfil real, 11 certificaciones depuradas con 9 PDFs alojados en `public/certificates/` y 7 enlaces oficiales `ude.my`, 4 proyectos reales, `public/cv/{es,en}.pdf` limpios y `contentMode: 'final'` con 0 placeholders). Pendiente solo verificación `curl -I` tras publicar en Cloudflare Pages.
 
 ---
 

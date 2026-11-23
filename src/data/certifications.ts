@@ -8,51 +8,159 @@ export interface CertificationEntry {
   readonly expirationDate?: string; // YYYY-MM
   readonly credentialId?: string;
   readonly credentialUrl?: string; // https://
+  readonly pdfUrl?: string; // /certificates/<slug>.pdf
   readonly skills: readonly string[];
   readonly summary?: LocalizedText;
 }
 
 export const CERTIFICATIONS: readonly CertificationEntry[] = [
   {
-    id: 'mouredev-bigschool-ia-2026',
+    id: 'udemy-bases-datos-mysql-chatgpt-mongodb',
     title: {
-      es: 'Iniciación al Desarrollo con IA',
-      en: 'Introduction to Development with AI',
+      es: 'Bases de Datos con MySQL + ChatGPT y MongoDB',
+      en: 'Databases with MySQL + ChatGPT and MongoDB',
     },
-    issuer: 'MoureDev / BIG School',
-    issueDate: '2026-10',
-    skills: ['Python', 'IA Generativa', 'Prompt Engineering'],
+    issuer: 'Udemy (DataBoosters Academy)',
+    issueDate: '2026-11',
+    credentialId: 'UC-07c185f7-9a61-4712-8513-522aac522a54',
+    credentialUrl: 'https://ude.my/UC-07c185f7-9a61-4712-8513-522aac522a54',
+    pdfUrl: '/certificates/udemy-bases-datos-mysql-chatgpt-mongodb.pdf',
+    skills: ['MySQL', 'MongoDB (NoSQL)', 'SQL', 'Modelado de Datos'],
     summary: {
-      es: 'Certificado de asistencia (4 horas) enfocado en fundamentos de inteligencia artificial generativa aplicada al desarrollo de software con Python e ingeniería de prompts.',
-      en: 'Certificate of attendance (4 hours) covering generative AI fundamentals applied to software development with Python and prompt engineering.',
+      es: 'Certificado de finalización (12.5 horas) en diseño y administración de bases de datos relacionales en MySQL y NoSQL en MongoDB.',
+      en: 'Certificate of completion (12.5 hours) covering relational database design in MySQL and document-oriented NoSQL in MongoDB.',
     },
   },
   {
-    id: 'udemy-c-desde-cero',
+    id: 'udemy-maestria-javascript',
+    title: {
+      es: 'Maestría en JavaScript: Desde Principiante Hasta Experto',
+      en: 'JavaScript Mastery: From Beginner to Expert',
+    },
+    issuer: 'Udemy (lubutech dev)',
+    issueDate: '2026-11',
+    credentialId: 'UC-965a0ba6-6050-40b7-99d0-ada9624be917',
+    credentialUrl: 'https://ude.my/UC-965a0ba6-6050-40b7-99d0-ada9624be917',
+    pdfUrl: '/certificates/udemy-maestria-javascript.pdf',
+    skills: ['JavaScript (ES6+)', 'DOM', 'Asincronía', 'Programación Funcional'],
+    summary: {
+      es: 'Certificado de finalización (12.5 horas) en JavaScript moderno (ES6+), programación asíncrona, manipulación del DOM y consumo de APIs.',
+      en: 'Certificate of completion (12.5 hours) in modern JavaScript (ES6+), asynchronous programming, DOM manipulation, and API integration.',
+    },
+  },
+  {
+    id: 'udemy-html5-css3-cero-a-experto',
+    title: {
+      es: 'Aprende HTML5 y CSS3 de Cero a Experto',
+      en: 'Learn HTML5 and CSS3 from Zero to Expert',
+    },
+    issuer: 'Udemy (Portal Ingeniería)',
+    issueDate: '2026-11',
+    credentialId: 'UC-2879415a-d23c-4c5a-8378-45ae339cee9f',
+    credentialUrl: 'https://ude.my/UC-2879415a-d23c-4c5a-8378-45ae339cee9f',
+    pdfUrl: '/certificates/udemy-html5-css3-cero-a-experto.pdf',
+    skills: ['HTML5', 'CSS3', 'Flexbox', 'CSS Grid', 'Diseño Responsive'],
+    summary: {
+      es: 'Certificado de finalización (7.5 horas) en maquetación web semántica con HTML5, arquitectura CSS3, Flexbox, CSS Grid y diseño responsive.',
+      en: 'Certificate of completion (7.5 hours) in semantic HTML5 structure, CSS3 architecture, Flexbox, CSS Grid, and responsive design.',
+    },
+  },
+  {
+    id: 'udemy-desarrollo-web-html-css-js',
+    title: {
+      es: 'Desarrollo Web con HTML, CSS y JavaScript desde Cero',
+      en: 'Web Development with HTML, CSS & JavaScript from Scratch',
+    },
+    issuer: 'Udemy (DataBoosters Academy)',
+    issueDate: '2026-11',
+    credentialId: 'UC-37b898d7-5590-4f27-ac30-b3f9ae8e5cfe',
+    credentialUrl: 'https://ude.my/UC-37b898d7-5590-4f27-ac30-b3f9ae8e5cfe',
+    pdfUrl: '/certificates/udemy-desarrollo-web-html-css-js.pdf',
+    skills: ['HTML5', 'CSS3', 'JavaScript', 'Diseño Responsive'],
+    summary: {
+      es: 'Certificado de finalización (3.5 horas) en fundamentos de desarrollo frontend integrando HTML5, CSS3 e interactividad con JavaScript.',
+      en: 'Certificate of completion (3.5 hours) covering frontend web fundamentals integrating HTML5, CSS3, and JavaScript interactivity.',
+    },
+  },
+  {
+    id: 'udemy-curso-intensivo-mysql',
+    title: {
+      es: 'Curso Intensivo de MySQL: Aprende SQL desde Cero a Experto',
+      en: 'Intensive MySQL Course: Learn SQL from Zero to Expert',
+    },
+    issuer: 'Udemy (lubutech dev)',
+    issueDate: '2026-11',
+    credentialId: 'UC-913960aa-64fb-4d67-9bd4-7d0880338392',
+    credentialUrl: 'https://ude.my/UC-913960aa-64fb-4d67-9bd4-7d0880338392',
+    pdfUrl: '/certificates/udemy-curso-intensivo-mysql.pdf',
+    skills: ['MySQL', 'SQL', 'Joins', 'Agrupaciones', 'Subconsultas'],
+    summary: {
+      es: 'Certificado de finalización (3 horas) en consultas SQL sobre MySQL: joins, funciones de agregación, subconsultas y modelado.',
+      en: 'Certificate of completion (3 hours) in SQL querying on MySQL covering joins, aggregation functions, subqueries, and relational modeling.',
+    },
+  },
+  {
+    id: 'udemy-sql-creacion-bases-datos',
+    title: {
+      es: 'SQL: Creación de Bases de Datos (De Cero a Profesional)',
+      en: 'SQL: Database Creation (From Zero to Professional)',
+    },
+    issuer: 'Udemy (DataBoosters Academy)',
+    issueDate: '2026-11',
+    credentialId: 'UC-f1ec4a88-4323-4c8e-a224-4fefa15c652b',
+    credentialUrl: 'https://ude.my/UC-f1ec4a88-4323-4c8e-a224-4fefa15c652b',
+    pdfUrl: '/certificates/udemy-sql-creacion-bases-datos.pdf',
+    skills: ['SQL', 'Diseño de Esquemas', 'DDL / DML', 'Integridad Referencial'],
+    summary: {
+      es: 'Certificado de finalización (2 horas) enfocado en creación de esquemas relacionales, definición de tablas y claves en SQL.',
+      en: 'Certificate of completion (2 hours) focused on relational schema creation, table definitions, and SQL constraints.',
+    },
+  },
+  {
+    id: 'bigschool-hacking-etico-2026',
+    title: {
+      es: 'Curso de Hacking Ético: de 0 a Hackear Aplicaciones',
+      en: 'Ethical Hacking Course: From Zero to Hacking Applications',
+    },
+    issuer: 'BIG School',
+    issueDate: '2026-10',
+    pdfUrl: '/certificates/bigschool-hacking-etico-2026.pdf',
+    skills: ['Hacking Ético', 'Ciberseguridad', 'Seguridad de Aplicaciones'],
+    summary: {
+      es: 'Certificado de asistencia a las jornadas prácticas de Hacking Ético (6 horas, 28/10/2026) dictadas por Mario Álvarez y Romuald Fons en BIG School.',
+      en: 'Certificate of attendance for the hands-on Ethical Hacking workshop (6 hours, Oct 28, 2026) led by Mario Álvarez and Romuald Fons at BIG School.',
+    },
+  },
+  {
+    id: 'mouredev-bigschool-ia-2026',
+    title: {
+      es: 'Iniciación al Desarrollo con IA',
+      en: 'Introduction to AI Development',
+    },
+    issuer: 'MoureDev / BIG School',
+    issueDate: '2026-10',
+    pdfUrl: '/certificates/mouredev-bigschool-ia-2026.pdf',
+    skills: ['Python', 'IA Generativa', 'Prompt Engineering'],
+    summary: {
+      es: 'Certificado de asistencia (4 horas, 02/10/2026) al Curso de Desarrollo con IA con Brais Moure y Romuald Fons.',
+      en: 'Certificate of attendance (4 hours, Oct 2, 2026) for the AI Development course led by Brais Moure and Romuald Fons.',
+    },
+  },
+  {
+    id: 'udemy-introduccion-lenguaje-c',
     title: {
       es: 'Introducción a la Programación con el Lenguaje C desde Cero',
       en: 'Introduction to Programming with the C Language from Scratch',
     },
-    issuer: 'Udemy',
-    issueDate: '2025-11',
-    skills: ['Lenguaje C', 'Programación Estructurada', 'Punteros', 'Gestión de Memoria'],
+    issuer: 'Udemy (Alvaro Chirou & Brian De Vita)',
+    issueDate: '2026-06',
+    credentialId: 'UC-30ecb72e-149e-4bd9-b575-6406f63d7667',
+    credentialUrl: 'https://ude.my/UC-30ecb72e-149e-4bd9-b575-6406f63d7667',
+    pdfUrl: '/certificates/udemy-introduccion-lenguaje-c.pdf',
+    skills: ['Lenguaje C', 'Programación Estructurada', 'Punteros', 'Memoria'],
     summary: {
-      es: 'Formación práctica de 11 horas en lógica algorítmica, programación estructurada, manejo de punteros y gestión de memoria en lenguaje C.',
-      en: '11-hour hands-on training in algorithmic logic, structured programming, pointers, and low-level memory management in C.',
-    },
-  },
-  {
-    id: 'udemy-desarrollo-fullstack-python',
-    title: {
-      es: 'Desarrollo Full Stack con Python',
-      en: 'Full Stack Development with Python',
-    },
-    issuer: 'Udemy',
-    issueDate: '2025-09',
-    skills: ['Python', 'Flask', 'Django', 'Django REST Framework', 'SQL'],
-    summary: {
-      es: 'Desarrollo de aplicaciones web y APIs REST en el ecosistema Python integrando bases de datos relacionales y autenticación.',
-      en: 'Web application and REST API development in the Python ecosystem integrating relational databases and authentication.',
+      es: 'Certificado de finalización (11 horas, 09/06/2026) en lógica algorítmica, programación estructurada, punteros y gestión de memoria en C.',
+      en: 'Certificate of completion (11 hours, Jun 9, 2026) in algorithmic logic, structured programming, pointers, and memory management in C.',
     },
   },
   {
@@ -62,53 +170,25 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
       en: 'Full Stack Development with Java',
     },
     issuer: 'Udemy',
-    issueDate: '2025-07',
-    skills: ['Java SE', 'Spring Boot', 'Spring Security', 'Hibernate / JPA', 'Maven'],
+    issueDate: '2026-05',
+    skills: ['Java', 'Spring Boot', 'Hibernate / JPA', 'REST APIs'],
     summary: {
-      es: 'Construcción de aplicaciones empresariales en Java aplicando programación orientada a objetos, patrón MVC, Spring Boot y persistencia con Hibernate/JPA.',
-      en: 'Enterprise Java application development applying object-oriented programming, MVC architecture, Spring Boot, and Hibernate/JPA persistence.',
+      es: 'Construcción de aplicaciones y APIs RESTful en Java aplicando programación orientada a objetos, patrón MVC, Spring Boot y persistencia con Hibernate/JPA.',
+      en: 'Building enterprise applications and RESTful APIs in Java applying OOP, MVC architecture, Spring Boot, and Hibernate/JPA persistence.',
     },
   },
   {
-    id: 'udemy-bases-de-datos',
+    id: 'udemy-desarrollo-fullstack-python',
     title: {
-      es: 'Bases de Datos',
-      en: 'Relational Databases & SQL',
+      es: 'Desarrollo Full Stack con Python',
+      en: 'Full Stack Development with Python',
     },
     issuer: 'Udemy',
-    issueDate: '2025-05',
-    skills: ['SQL', 'MySQL', 'MariaDB', 'PostgreSQL', 'Modelado Relacional'],
+    issueDate: '2026-03',
+    skills: ['Python', 'Flask', 'Django', 'Bases de Datos SQL', 'Desarrollo Web'],
     summary: {
-      es: 'Diseño y normalización de esquemas relacionales, integridad referencial y optimización de consultas SQL en MySQL, MariaDB y PostgreSQL.',
-      en: 'Relational schema design and normalization, referential integrity, and SQL query construction across MySQL, MariaDB, and PostgreSQL.',
-    },
-  },
-  {
-    id: 'udemy-ciberseguridad-hacking-etico',
-    title: {
-      es: 'Ciberseguridad y Hacking Ético',
-      en: 'Cybersecurity & Ethical Hacking',
-    },
-    issuer: 'Udemy',
-    issueDate: '2025-03',
-    skills: ['Ciberseguridad', 'Seguridad Web', 'Buenas Prácticas', 'Autenticación'],
-    summary: {
-      es: 'Fundamentos de seguridad ofensiva y defensiva, identificación de vulnerabilidades comunes en aplicaciones web y endurecimiento de servicios.',
-      en: 'Offensive and defensive security fundamentals, common web application vulnerability identification, and service hardening practices.',
-    },
-  },
-  {
-    id: 'udemy-programacion-en-c',
-    title: {
-      es: 'Programación en C',
-      en: 'C Programming',
-    },
-    issuer: 'Udemy',
-    issueDate: '2024-11',
-    skills: ['Lenguaje C', 'Algoritmos', 'Estructuras de Datos'],
-    summary: {
-      es: 'Fundamentos de programación imperativa, tipos de datos, estructuras de control y modularización en lenguaje C.',
-      en: 'Imperative programming fundamentals, data types, control structures, and modularization in the C language.',
+      es: 'Desarrollo de servicios backend y aplicaciones web en Python con Flask y Django integrando bases de datos relacionales SQL.',
+      en: 'Backend service and web application development in Python with Flask and Django integrating relational SQL databases.',
     },
   },
 ];
