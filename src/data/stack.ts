@@ -17,6 +17,7 @@ export const STACK_GROUPS: readonly StackGroup[] = [
     },
     items: [
       'React.js',
+      'Angular',
       'TypeScript',
       'JavaScript (ES6+)',
       'Astro',

@@ -22,8 +22,8 @@ export const PROFILE: ProfileData = {
     en: 'Full Stack & Backend Developer',
   },
   valueProposition: {
-    es: 'Desarrollador Full Stack y Backend, estudiante avanzado (3.er año) de Ingeniería en Sistemas de Información (UNLaR). Experiencia práctica en diseño y construcción de APIs RESTful seguras con Java (Spring Boot, Spring Security, Hibernate/JPA) y Python (Django REST Framework, Flask), autenticación JWT, control de acceso basado en roles (RBAC), bases de datos SQL/NoSQL (PostgreSQL, MySQL, MariaDB, MongoDB) y desarrollo Frontend con React.js, TypeScript, JavaScript y Astro.',
-    en: 'Full Stack and Backend Developer, advanced (3rd-year) Information Systems Engineering student at UNLaR. Hands-on experience designing and building secure RESTful APIs with Java (Spring Boot, Spring Security, Hibernate/JPA) and Python (Django REST Framework, Flask), JWT authentication, role-based access control (RBAC), SQL/NoSQL databases (PostgreSQL, MySQL, MariaDB, MongoDB), and frontend interfaces with React.js, TypeScript, JavaScript, and Astro.',
+    es: 'Desarrollador Full Stack y Backend, estudiante avanzado (3.er año) de Ingeniería en Sistemas de Información (UNLaR). Experiencia práctica en diseño y construcción de APIs RESTful seguras con Java (Spring Boot, Spring Security, Hibernate/JPA) y Python (Django REST Framework, Flask), autenticación JWT, control de acceso basado en roles (RBAC), bases de datos SQL/NoSQL (PostgreSQL, MySQL, MariaDB, MongoDB) y desarrollo Frontend con React.js, Angular, TypeScript, JavaScript y Astro.',
+    en: 'Full Stack and Backend Developer, advanced (3rd-year) Information Systems Engineering student at UNLaR. Hands-on experience designing and building secure RESTful APIs with Java (Spring Boot, Spring Security, Hibernate/JPA) and Python (Django REST Framework, Flask), JWT authentication, role-based access control (RBAC), SQL/NoSQL databases (PostgreSQL, MySQL, MariaDB, MongoDB), and frontend interfaces with React.js, Angular, TypeScript, JavaScript, and Astro.',
   },
   location: {
     es: 'La Rioja, Argentina (Disponible para modalidad remota)',
@@ -46,6 +46,7 @@ export const PROFILE: ProfileData = {
     'Python',
     'Django REST',
     'React.js',
+    'Angular',
     'PostgreSQL',
     'Docker',
   ],

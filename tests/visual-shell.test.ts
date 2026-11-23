@@ -119,9 +119,10 @@ test('tokens.css enforces dark-only color-scheme and WCAG 2.2 AA/AAA contrast ra
   assert.ok(contrastRatio(focus, surface1) >= 3, 'Focus ring on --surface-1 must meet >= 3:1');
 });
 
-test('CSS enables native view-transitions and respects prefers-reduced-motion', () => {
+test('CSS enables native view-transitions, reduced-motion, and mobile horizontal-overflow hardening', () => {
   const baseCss = readText('src/styles/base.css');
   const resetCss = readText('src/styles/reset.css');
+  const layoutCss = readText('src/styles/layout.css');
 
   assert.match(baseCss, /@view-transition\s*\{\s*navigation:\s*auto;\s*\}/);
   assert.match(
@@ -130,6 +131,14 @@ test('CSS enables native view-transitions and respects prefers-reduced-motion', 
   );
   assert.match(resetCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(baseCss, /:focus-visible\s*\{/);
+
+  // Mobile overflow / wobble hardening without breaking position: sticky
+  assert.match(baseCss, /html\s*\{[\s\S]*?overflow-x:\s*clip;/);
+  assert.match(baseCss, /body\s*\{[\s\S]*?overflow-x:\s*clip;/);
+  assert.match(baseCss, /pre\s*\{[\s\S]*?overscroll-behavior-x:\s*contain;/);
+  assert.match(baseCss, /code\s*\{[\s\S]*?overflow-wrap:\s*anywhere;/);
+  assert.match(layoutCss, /\.prose\s*\{[\s\S]*?min-width:\s*0;/);
+  assert.match(layoutCss, /\.cert-credential\s*\{[\s\S]*?overflow-wrap:\s*anywhere;/);
 });
 
 test('self-hosted Geist Sans and Geist Mono WOFF2 fonts and OFL license exist and are valid', () => {

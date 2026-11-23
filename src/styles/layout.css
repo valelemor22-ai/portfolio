@@ -6,6 +6,7 @@
 
 .page-main {
   flex: 1 0 auto;
+  min-width: 0;
 }
 
 .container {
@@ -855,7 +856,9 @@
 }
 
 .prose {
+  width: 100%;
   max-width: var(--measure);
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -888,6 +891,7 @@
 
 .prose a {
   color: var(--accent);
+  overflow-wrap: anywhere;
 }
 
 .prose blockquote {
@@ -973,6 +977,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
 .cert-footer {
