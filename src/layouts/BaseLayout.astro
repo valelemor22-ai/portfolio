@@ -76,7 +76,7 @@ const personJsonLd = noindex ? null : buildPersonJsonLd(site, locale);
     {personJsonLd && <JsonLd data={personJsonLd} />}
   </head>
   <body>
-    <div class="page-shell">
+    <div id="top" class="page-shell">
       <SkipLink locale={locale} />
       <Header
         locale={locale}

@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import type { Locale } from '../../i18n/locales.ts';
 import { projectPath } from '../../i18n/routes.ts';
 import { UI } from '../../i18n/ui.ts';
@@ -28,12 +29,31 @@ const t = UI[locale].projects;
     />
 
     <div class="project-card-body">
-      <h3 class="project-card-title">
-        <a class="project-card-heading-link" href={href}>
-          {project.data.title}
-        </a>
-      </h3>
-      <p class="project-card-summary">{project.data.summary}</p>
+      <div class="project-card-copy">
+        <h3 class="project-card-title">
+          <a class="project-card-heading-link" href={href}>
+            {project.data.title}
+          </a>
+        </h3>
+        <p class="project-card-summary">{project.data.summary}</p>
+      </div>
+
+      {
+        project.data.cover && project.data.coverAlt && (
+          <div class="project-card-media">
+            <Picture
+              src={project.data.cover}
+              alt={project.data.coverAlt}
+              formats={['avif', 'webp']}
+              widths={[480, 760]}
+              sizes="(min-width: 64rem) 24rem, (min-width: 44rem) 42vw, 92vw"
+              loading="lazy"
+              decoding="async"
+              class="project-card-thumb"
+            />
+          </div>
+        )
+      }
     </div>
 
     <div class="project-card-footer">

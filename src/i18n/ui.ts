@@ -20,6 +20,7 @@ export interface UiDictionary {
     readonly rights: string;
     readonly fontAttributionPrefix: string;
     readonly fontLicenseLabel: string;
+    readonly backToTop: string;
   };
   readonly hero: {
     readonly cvLabel: string;
@@ -83,6 +84,11 @@ export interface UiDictionary {
     readonly yearLabel: string;
     readonly stackLabel: string;
     readonly linksLabel: string;
+    readonly tocHeading: string;
+    readonly pagerLabel: string;
+    readonly previousProject: string;
+    readonly nextProject: string;
+    readonly ctaPrompt: string;
   };
   readonly shell: {
     readonly title: string;
@@ -126,6 +132,7 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       rights: `${PROFILE.name} — Portfolio técnico`,
       fontAttributionPrefix: 'Tipografía: Geist Sans y Geist Mono',
       fontLicenseLabel: 'Licencia SIL OFL 1.1',
+      backToTop: 'Volver arriba',
     },
     hero: {
       cvLabel: 'Descargar CV (ES)',
@@ -190,6 +197,11 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       yearLabel: 'Año',
       stackLabel: 'Stack',
       linksLabel: 'Enlaces',
+      tocHeading: 'En esta página',
+      pagerLabel: 'Navegación entre proyectos',
+      previousProject: 'Proyecto anterior',
+      nextProject: 'Siguiente proyecto',
+      ctaPrompt: '¿Querés conversar sobre este proyecto o un rol Backend / Full Stack?',
     },
     shell: {
       title: `${PROFILE.name} — Full Stack Developer`,
@@ -233,6 +245,7 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       rights: `${PROFILE.name} — Technical portfolio`,
       fontAttributionPrefix: 'Typography: Geist Sans and Geist Mono',
       fontLicenseLabel: 'SIL OFL 1.1 License',
+      backToTop: 'Back to top',
     },
     hero: {
       cvLabel: 'Download CV (EN)',
@@ -297,6 +310,11 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       yearLabel: 'Year',
       stackLabel: 'Stack',
       linksLabel: 'Links',
+      tocHeading: 'On this page',
+      pagerLabel: 'Project navigation',
+      previousProject: 'Previous project',
+      nextProject: 'Next project',
+      ctaPrompt: 'Interested in discussing this project or a Backend / Full Stack role?',
     },
     shell: {
       title: `${PROFILE.name} — Full Stack Developer`,

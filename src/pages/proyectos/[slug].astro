@@ -1,8 +1,10 @@
 ---
 import { render } from 'astro:content';
+import CaseStudyFooter from '../../components/project/CaseStudyFooter.astro';
 import CaseStudyHeader from '../../components/project/CaseStudyHeader.astro';
 import { PROFILE } from '../../data/profile.ts';
 import { projectPath } from '../../i18n/routes.ts';
+import { UI } from '../../i18n/ui.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   getAlternateProjectPathFor,
@@ -14,24 +16,34 @@ import { assertRenderedProjectHeadings } from '../../lib/content-integrity.ts';
 
 export async function getStaticPaths() {
   const projects = await getPublishedProjects('es');
-  return projects.map((project) => ({
+  return projects.map((project, index) => ({
     params: { slug: getProjectSlug(project) },
-    props: { project },
+    props: {
+      project,
+      previousProject: index > 0 ? projects[index - 1] : undefined,
+      nextProject: index < projects.length - 1 ? projects[index + 1] : undefined,
+    },
   }));
 }
 
 interface Props {
   project: ProjectEntry;
+  previousProject?: ProjectEntry;
+  nextProject?: ProjectEntry;
 }
 
 const locale = 'es' as const;
-const { project } = Astro.props;
+const { project, previousProject, nextProject } = Astro.props;
 const slug = getProjectSlug(project);
 const currentPath = projectPath(locale, slug);
 const alternatePath = await getAlternateProjectPathFor(project);
 
 const { Content, headings } = await render(project);
 assertRenderedProjectHeadings(headings, locale, project.id);
+
+const tocHeadings = headings.filter((h) => h.depth === 2);
+const t = UI[locale].caseStudy;
+const projectsUi = UI[locale].projects;
 
 const pageTitle = project.data.seo?.title ?? `${project.data.title} — ${PROFILE.name}`;
 const pageDescription = project.data.seo?.description ?? project.data.summary;
@@ -52,11 +64,99 @@ const ogImageAlt = project.data.coverAlt ?? `${project.data.title} — ${PROFILE
   <article class="case-study">
     <CaseStudyHeader locale={locale} project={project} />
     <section class="section case-study-body" aria-label={project.data.title}>
-      <div class="container">
+      <div class="container case-study-layout">
+        <aside class="case-study-toc" aria-label={t.tocHeading}>
+          <p class="section-kicker">{t.tocHeading}</p>
+          <ol class="toc-list" role="list">
+            {
+              tocHeadings.map((heading, idx) => (
+                <li>
+                  <a class="toc-link" href={`#${heading.slug}`}>
+                    <span class="toc-index">0{idx + 1}</span>
+                    <span>{heading.text}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+
+          <dl class="toc-facts">
+            <div class="toc-fact">
+              <dt>{t.roleLabel}</dt>
+              <dd>{project.data.role}</dd>
+            </div>
+            <div class="toc-fact">
+              <dt>{t.yearLabel}</dt>
+              <dd>{project.data.year}</dd>
+            </div>
+          </dl>
+
+          <div class="toc-links">
+            {
+              project.data.links.repo && (
+                <a
+                  class="inline-link"
+                  href={project.data.links.repo}
+                  rel="noopener noreferrer"
+                >
+                  <span>{projectsUi.repositoryLabel}</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              )
+            }
+            {
+              project.data.links.demo && (
+                <a
+                  class="inline-link"
+                  href={project.data.links.demo}
+                  rel="noopener noreferrer"
+                >
+                  <span>{projectsUi.demoLabel}</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              )
+            }
+          </div>
+        </aside>
+
         <div class="prose">
           <Content />
         </div>
       </div>
     </section>
+
+    <CaseStudyFooter
+      locale={locale}
+      previousProject={previousProject}
+      nextProject={nextProject}
+    />
   </article>
 </BaseLayout>

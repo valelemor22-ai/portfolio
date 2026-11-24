@@ -1,0 +1,101 @@
+---
+import { PROFILE } from '../../data/profile.ts';
+import type { Locale } from '../../i18n/locales.ts';
+import { projectPath } from '../../i18n/routes.ts';
+import { UI } from '../../i18n/ui.ts';
+import { getProjectSlug, type ProjectEntry } from '../../lib/content.ts';
+
+interface Props {
+  locale: Locale;
+  previousProject?: ProjectEntry;
+  nextProject?: ProjectEntry;
+}
+
+const { locale, previousProject, nextProject } = Astro.props;
+const t = UI[locale].caseStudy;
+const contact = UI[locale].contact;
+---
+
+<section class="section case-study-footer" aria-label={t.pagerLabel}>
+  <div class="container case-study-footer-inner">
+    {
+      (previousProject || nextProject) && (
+        <nav class="case-study-pager" aria-label={t.pagerLabel}>
+          {previousProject ? (
+            <a
+              class="pager-card pager-card-prev"
+              href={projectPath(locale, getProjectSlug(previousProject))}
+            >
+              <span class="pager-direction">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M19 12H5" />
+                  <path d="m12 19-7-7 7-7" />
+                </svg>
+                <span>{t.previousProject}</span>
+              </span>
+              <span class="pager-title">{previousProject.data.title}</span>
+              <span class="pager-meta">
+                {previousProject.data.year} · {previousProject.data.role}
+              </span>
+            </a>
+          ) : (
+            <div class="pager-spacer" aria-hidden="true" />
+          )}
+
+          {nextProject && (
+            <a
+              class="pager-card pager-card-next"
+              href={projectPath(locale, getProjectSlug(nextProject))}
+            >
+              <span class="pager-direction">
+                <span>{t.nextProject}</span>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </span>
+              <span class="pager-title">{nextProject.data.title}</span>
+              <span class="pager-meta">
+                {nextProject.data.year} · {nextProject.data.role}
+              </span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+
+    <div class="case-study-cta">
+      <p class="case-study-cta-copy">{t.ctaPrompt}</p>
+      <div class="case-study-cta-actions">
+        <a class="button-primary" href={PROFILE.cv[locale]} download>
+          {contact.cvAction}
+        </a>
+        <a class="button-secondary" href={`mailto:${PROFILE.email}`}>
+          {contact.emailAction}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

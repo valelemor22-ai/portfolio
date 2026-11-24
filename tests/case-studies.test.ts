@@ -102,6 +102,7 @@ test('buildCanonicalAndAlternates generates reciprocal ES/EN links with x-defaul
 test('case study components and pages contain zero scripts, inline styles, or target=_blank', () => {
   const files = [
     'src/components/project/CaseStudyHeader.astro',
+    'src/components/project/CaseStudyFooter.astro',
     'src/pages/proyectos/[slug].astro',
     'src/pages/en/projects/[slug].astro',
   ];
