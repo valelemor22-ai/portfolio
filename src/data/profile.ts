@@ -38,7 +38,7 @@ export const PROFILE: ProfileData = {
     es: 'Disponible para posiciones Backend o Full Stack en modalidad remota',
     en: 'Available for remote Backend or Full Stack positions',
   },
-  email: 'valelemor22@gmail.com',
+  email: 'valentinolemor.dev@gmail.com',
   githubUrl: 'https://github.com/valelemor22-ai',
   linkedinUrl: 'https://www.linkedin.com/in/valentino-lemor-884665382',
   cv: {
