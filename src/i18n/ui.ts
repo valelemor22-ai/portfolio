@@ -57,6 +57,14 @@ export interface UiDictionary {
     readonly verifyLabel: string;
     readonly viewPdfLabel: string;
     readonly skillsLabel: string;
+    readonly filterLabel: string;
+    readonly categories: {
+      readonly all: string;
+      readonly backend: string;
+      readonly frontend: string;
+      readonly databases: string;
+      readonly 'security-ai': string;
+    };
   };
   readonly stack: {
     readonly kicker: string;
@@ -156,6 +164,14 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       verifyLabel: 'Verificar credencial',
       viewPdfLabel: 'Ver PDF',
       skillsLabel: 'Competencias',
+      filterLabel: 'Filtrar certificaciones por área',
+      categories: {
+        all: 'Todas',
+        backend: 'Backend',
+        frontend: 'Frontend',
+        databases: 'Bases de datos',
+        'security-ai': 'Seguridad e IA',
+      },
     },
     stack: {
       kicker: 'Capacidades técnicas',
@@ -255,6 +271,14 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       verifyLabel: 'Verify credential',
       viewPdfLabel: 'View PDF',
       skillsLabel: 'Skills',
+      filterLabel: 'Filter certifications by area',
+      categories: {
+        all: 'All',
+        backend: 'Backend',
+        frontend: 'Frontend',
+        databases: 'Databases',
+        'security-ai': 'Security & AI',
+      },
     },
     stack: {
       kicker: 'Technical capabilities',

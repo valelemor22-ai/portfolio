@@ -133,12 +133,21 @@ test('CSS enables native view-transitions, reduced-motion, and mobile horizontal
   assert.match(baseCss, /:focus-visible\s*\{/);
 
   // Mobile overflow / wobble hardening without breaking position: sticky
+  assert.match(baseCss, /html\s*\{[\s\S]*?scroll-behavior:\s*smooth;/);
   assert.match(baseCss, /html\s*\{[\s\S]*?overflow-x:\s*clip;/);
   assert.match(baseCss, /body\s*\{[\s\S]*?overflow-x:\s*clip;/);
   assert.match(baseCss, /pre\s*\{[\s\S]*?overscroll-behavior-x:\s*contain;/);
   assert.match(baseCss, /code\s*\{[\s\S]*?overflow-wrap:\s*anywhere;/);
   assert.match(layoutCss, /\.prose\s*\{[\s\S]*?min-width:\s*0;/);
   assert.match(layoutCss, /\.cert-credential\s*\{[\s\S]*?overflow-wrap:\s*anywhere;/);
+
+  // Senior editorial visual polish (stretched-link, CSS counters, tabular-nums, refined hover, CSS-only filter & scroll-driven reveal)
+  assert.match(layoutCss, /counter-reset:\s*featured-project;/);
+  assert.match(layoutCss, /\.project-card-heading-link::after\s*\{[\s\S]*?position:\s*absolute;/);
+  assert.match(layoutCss, /font-variant-numeric:\s*tabular-nums;/);
+  assert.match(layoutCss, /\.prose strong\s*\{[\s\S]*?color:\s*var\(--text\);/);
+  assert.match(layoutCss, /#cert-filter-backend:checked\s*~\s*\.cert-grid/);
+  assert.match(layoutCss, /@supports\s*\(animation-timeline:\s*view\(\)\)/);
 });
 
 test('self-hosted Geist Sans and Geist Mono WOFF2 fonts and OFL license exist and are valid', () => {

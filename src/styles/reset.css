@@ -57,6 +57,7 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html,
   html:focus-within {
     scroll-behavior: auto;
   }

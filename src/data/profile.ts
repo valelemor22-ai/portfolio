@@ -5,6 +5,7 @@ export type LocalizedText = Readonly<Record<Locale, string>>;
 export interface ProfileData {
   readonly name: string;
   readonly role: LocalizedText;
+  readonly heroLead: LocalizedText;
   readonly valueProposition: LocalizedText;
   readonly location: LocalizedText;
   readonly availability: LocalizedText;
@@ -20,6 +21,10 @@ export const PROFILE: ProfileData = {
   role: {
     es: 'Desarrollador Full Stack y Backend',
     en: 'Full Stack & Backend Developer',
+  },
+  heroLead: {
+    es: 'Estudiante de 3.er año de Ingeniería en Sistemas (UNLaR). Diseño APIs REST seguras con Java/Spring Boot y Python/Django, bases de datos SQL e interfaces en React, Angular y Astro.',
+    en: '3rd-year Information Systems Engineering student (UNLaR). I build secure REST APIs with Java/Spring Boot and Python/Django, SQL databases, and React, Angular & Astro interfaces.',
   },
   valueProposition: {
     es: 'Desarrollador Full Stack y Backend, estudiante avanzado (3.er año) de Ingeniería en Sistemas de Información (UNLaR). Experiencia práctica en diseño y construcción de APIs RESTful seguras con Java (Spring Boot, Spring Security, Hibernate/JPA) y Python (Django REST Framework, Flask), autenticación JWT, control de acceso basado en roles (RBAC), bases de datos SQL/NoSQL (PostgreSQL, MySQL, MariaDB, MongoDB) y desarrollo Frontend con React.js, Angular, TypeScript, JavaScript y Astro.',

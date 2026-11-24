@@ -11,6 +11,8 @@ interface Props {
   alternatePath: string;
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  ogImagePath?: string;
+  ogImageAlt?: string;
 }
 
 const {
@@ -22,6 +24,8 @@ const {
   alternatePath,
   noindex = false,
   ogType = 'website',
+  ogImagePath,
+  ogImageAlt,
 } = Astro.props;
 
 const seo = buildSeoMetadata({
@@ -33,6 +37,8 @@ const seo = buildSeoMetadata({
   alternatePath,
   noindex,
   ogType,
+  ogImagePath,
+  ogImageAlt,
 });
 ---
 

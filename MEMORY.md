@@ -4,7 +4,7 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Fase actual y progreso
 
-- **Fase actual:** Fase 8 completada en local el 2026-11-23 (`contentMode: 'final'`, 0 placeholders, Angular añadido en experiencia/stack/perfil/CVs, 11 certificaciones reales con 9 PDFs auditados en `public/certificates/` y 7 enlaces `ude.my`, 4 proyectos, `public/cv/{es,en}.pdf` ATS limpios).
+- **Fase actual:** Fase 8 completada en local el 2026-11-24 (`contentMode: 'final'`, 0 placeholders reales ni visuales, 5 mejoras visuales aplicadas + 4 diagramas arquitectónicos propios en `src/assets/projects/`, Angular añadido, 11 certificaciones con 9 PDFs auditados en `public/certificates/` y 7 enlaces `ude.my`, `public/cv/{es,en}.pdf` ATS limpios).
 - **Completado:** Fases 0–8 en local (`51/51` tests, `13` páginas, `verify:dist` en modo `final` PASSED, Lighthouse 100/100/100/100).
 - **Deuda temporal:** override `get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` ya elegible para retiro (`get-uri@8.0.2` superó la cuarentena de 7d el `2026-11-23T18:36Z`, sujeto a confirmación).
 
@@ -46,6 +46,7 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Próximos pasos y bloqueos
 
-- **Siguiente:** los 6 proyectos locales son comerciales (venta/alquiler → repos privados); definir con el usuario si mostrarlos vía demo en vivo y/o enlace externo a video + capturas optimizadas (sin `<iframe>` ni `<video>` embebido para preservar CSP `media-src 'none'`), y reemplazar links `404` antes del commit/push manual y deploy en Cloudflare Pages (`docs/DEPLOY.md`).
+- **Mejoras visuales y UX aplicadas (2026-11-24, 0 dependencias nuevas):** tarjetas con `stretched-link`, CSS counters `01–03` y grid 2-col (`@container 44rem`); Hero compacto above-the-fold (`heroLead` dedicado + status pill + grid simétrico móvil); `--border-hover` (`color-mix`), `tabular-nums`, contraste `.prose strong`/`::marker`, `scroll-behavior: smooth`; filtro interactivo CSS puro en `/certificados/` (`Backend 3 · Frontend 3 · BD 3 · Seguridad/IA 2`); revelado `animation-timeline: view()` (`transform` compositor-only, `CLS=0`); 4 diagramas propios `1200×675` (AVIF/WebP) y 4 tarjetas OG por proyecto `1200×630` en `public/og/`.
+- **Siguiente:** commit/push manual del usuario, conectar `valelemor22-ai/portfolio` en Cloudflare Pages y verificar cabeceras HTTP reales con `curl -sSI` (`docs/DEPLOY.md`); opcionalmente retirar override `get-uri>basic-ftp` o cargar los 2 PDFs pendientes (Java/Python).
 - **Bloqueos de contenido (8B):** ninguno (0 placeholders, 11 certificaciones depuradas con 9 PDFs alojados; quedan pendientes de adjuntar solo los PDFs de Java y Python Full Stack cuando el usuario los reciba).
 - **Bloqueos de despliegue (8B):** conectar repo a Cloudflare Pages, confirmar `SITE_URL` final y verificar cabeceras con `curl -I`.

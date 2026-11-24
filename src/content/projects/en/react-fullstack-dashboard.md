@@ -14,6 +14,8 @@ stack:
   - REST APIs
 featured: true
 order: 3
+cover: "../../../assets/projects/dashboard-fullstack.png"
+coverAlt: "Architecture diagram of the React.js Full Stack Dashboard connecting through a JWT HTTP client layer to custom Java and Python REST APIs"
 links:
   repo: "https://github.com/valelemor22-ai"
 seo:

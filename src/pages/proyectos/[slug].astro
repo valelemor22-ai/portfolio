@@ -35,6 +35,8 @@ assertRenderedProjectHeadings(headings, locale, project.id);
 
 const pageTitle = project.data.seo?.title ?? `${project.data.title} — ${PROFILE.name}`;
 const pageDescription = project.data.seo?.description ?? project.data.summary;
+const ogImagePath = `/og/${project.data.translationKey}.png`;
+const ogImageAlt = project.data.coverAlt ?? `${project.data.title} — ${PROFILE.name}`;
 ---
 
 <BaseLayout
@@ -44,6 +46,8 @@ const pageDescription = project.data.seo?.description ?? project.data.summary;
   currentPath={currentPath}
   alternatePath={alternatePath}
   ogType="article"
+  ogImagePath={ogImagePath}
+  ogImageAlt={ogImageAlt}
 >
   <article class="case-study">
     <CaseStudyHeader locale={locale} project={project} />

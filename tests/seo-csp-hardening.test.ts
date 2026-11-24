@@ -56,16 +56,20 @@ test('buildSeoMetadata produces Open Graph, Twitter Card, canonical, and recipro
     currentPath: '/proyectos/proyecto-alfa/',
     alternatePath: '/en/projects/project-alpha/',
     ogType: 'article',
+    ogImagePath: '/og/api-spring-boot.png',
+    ogImageAlt: 'Diagrama de arquitectura API REST Java',
   });
 
   assert.equal(seo.canonical, 'https://example.com/proyectos/proyecto-alfa/');
   assert.equal(seo.og.type, 'article');
-  assert.equal(seo.og.image, 'https://example.com/og/default.png');
+  assert.equal(seo.og.image, 'https://example.com/og/api-spring-boot.png');
+  assert.equal(seo.og.imageAlt, 'Diagrama de arquitectura API REST Java');
   assert.equal(seo.og.imageWidth, '1200');
   assert.equal(seo.og.imageHeight, '630');
   assert.equal(seo.og.locale, 'es_ES');
   assert.equal(seo.og.alternateLocale, 'en_US');
   assert.equal(seo.twitter.card, 'summary_large_image');
+  assert.equal(seo.twitter.image, 'https://example.com/og/api-spring-boot.png');
 
   const noindexSeo = buildSeoMetadata({
     site: 'https://example.com',

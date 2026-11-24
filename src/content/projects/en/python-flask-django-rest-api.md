@@ -15,6 +15,8 @@ stack:
   - Postman
 featured: true
 order: 2
+cover: "../../../assets/projects/api-flask-django.png"
+coverAlt: "Architecture diagram of the Python REST API built with Flask, Django REST Framework, JWT role-based access control, and PostgreSQL persistence"
 links:
   repo: "https://github.com/valelemor22-ai/api-flask-django"
 seo:

@@ -15,8 +15,8 @@ stack:
   - Maven
 featured: true
 order: 1
-cover: "../../../assets/projects/placeholder-cover.png"
-coverAlt: "Esquema arquitectónico en modo oscuro de la API REST Java con Spring Boot, Spring Security y MySQL"
+cover: "../../../assets/projects/api-spring-boot.png"
+coverAlt: "Diagrama de arquitectura de la API REST en Java con Spring Boot, autenticación JWT mediante Spring Security y persistencia Hibernate/JPA sobre MySQL"
 links:
   repo: "https://github.com/valelemor22-ai/api-spring-boot"
 seo:

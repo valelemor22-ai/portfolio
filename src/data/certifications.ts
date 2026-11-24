@@ -1,7 +1,21 @@
 import type { LocalizedText } from './profile.ts';
 
+export type CertificationCategory =
+  | 'backend'
+  | 'frontend'
+  | 'databases'
+  | 'security-ai';
+
+export const CERTIFICATION_CATEGORIES: readonly CertificationCategory[] = [
+  'backend',
+  'frontend',
+  'databases',
+  'security-ai',
+];
+
 export interface CertificationEntry {
   readonly id: string;
+  readonly category: CertificationCategory;
   readonly title: LocalizedText;
   readonly issuer: string;
   readonly issueDate: string; // YYYY-MM
@@ -16,6 +30,7 @@ export interface CertificationEntry {
 export const CERTIFICATIONS: readonly CertificationEntry[] = [
   {
     id: 'udemy-bases-datos-mysql-chatgpt-mongodb',
+    category: 'databases',
     title: {
       es: 'Bases de Datos con MySQL + ChatGPT y MongoDB',
       en: 'Databases with MySQL + ChatGPT and MongoDB',
@@ -33,6 +48,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'udemy-maestria-javascript',
+    category: 'frontend',
     title: {
       es: 'Maestría en JavaScript: Desde Principiante Hasta Experto',
       en: 'JavaScript Mastery: From Beginner to Expert',
@@ -50,6 +66,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'udemy-html5-css3-cero-a-experto',
+    category: 'frontend',
     title: {
       es: 'Aprende HTML5 y CSS3 de Cero a Experto',
       en: 'Learn HTML5 and CSS3 from Zero to Expert',
@@ -67,6 +84,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'udemy-desarrollo-web-html-css-js',
+    category: 'frontend',
     title: {
       es: 'Desarrollo Web con HTML, CSS y JavaScript desde Cero',
       en: 'Web Development with HTML, CSS & JavaScript from Scratch',
@@ -84,6 +102,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'udemy-curso-intensivo-mysql',
+    category: 'databases',
     title: {
       es: 'Curso Intensivo de MySQL: Aprende SQL desde Cero a Experto',
       en: 'Intensive MySQL Course: Learn SQL from Zero to Expert',
@@ -101,6 +120,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'udemy-sql-creacion-bases-datos',
+    category: 'databases',
     title: {
       es: 'SQL: Creación de Bases de Datos (De Cero a Profesional)',
       en: 'SQL: Database Creation (From Zero to Professional)',
@@ -118,6 +138,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'bigschool-hacking-etico-2026',
+    category: 'security-ai',
     title: {
       es: 'Curso de Hacking Ético: de 0 a Hackear Aplicaciones',
       en: 'Ethical Hacking Course: From Zero to Hacking Applications',
@@ -133,6 +154,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'mouredev-bigschool-ia-2026',
+    category: 'security-ai',
     title: {
       es: 'Iniciación al Desarrollo con IA',
       en: 'Introduction to AI Development',
@@ -148,6 +170,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'udemy-introduccion-lenguaje-c',
+    category: 'backend',
     title: {
       es: 'Introducción a la Programación con el Lenguaje C desde Cero',
       en: 'Introduction to Programming with the C Language from Scratch',
@@ -165,6 +188,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'udemy-desarrollo-fullstack-java',
+    category: 'backend',
     title: {
       es: 'Desarrollo Full Stack con Java',
       en: 'Full Stack Development with Java',
@@ -179,6 +203,7 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
   },
   {
     id: 'udemy-desarrollo-fullstack-python',
+    category: 'backend',
     title: {
       es: 'Desarrollo Full Stack con Python',
       en: 'Full Stack Development with Python',

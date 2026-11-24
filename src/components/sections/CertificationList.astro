@@ -1,5 +1,9 @@
 ---
-import type { CertificationEntry } from '../../data/certifications.ts';
+import {
+  CERTIFICATION_CATEGORIES,
+  type CertificationCategory,
+  type CertificationEntry,
+} from '../../data/certifications.ts';
 import { formatYearMonth } from '../../i18n/format.ts';
 import type { Locale } from '../../i18n/locales.ts';
 import { homePath } from '../../i18n/routes.ts';
@@ -13,6 +17,17 @@ interface Props {
 
 const { locale, certifications } = Astro.props;
 const t = UI[locale].certifications;
+
+const countsByCategory: Record<CertificationCategory, number> = {
+  backend: 0,
+  frontend: 0,
+  databases: 0,
+  'security-ai': 0,
+};
+
+for (const cert of certifications) {
+  countsByCategory[cert.category] += 1;
+}
 ---
 
 <section class="section cert-page" aria-labelledby="certifications-title">
@@ -44,110 +59,145 @@ const t = UI[locale].certifications;
       <p class="case-study-summary">{t.lead}</p>
     </header>
 
-    <ol class="cert-grid" role="list">
+    <div class="cert-filter-shell">
+      <input
+        class="cert-filter-radio sr-only"
+        type="radio"
+        name="cert-filter"
+        id="cert-filter-all"
+        checked
+      />
       {
-        certifications.map((cert) => (
-          <li class="cert-card-wrap">
-            <article class="cert-card">
-              <div class="cert-meta">
-                <span class="cert-issuer">{cert.issuer}</span>
-                <span class="cert-date">
-                  {t.issuedLabel}{' '}
-                  <time datetime={cert.issueDate}>
-                    {formatYearMonth(cert.issueDate, locale)}
-                  </time>
-                  {cert.expirationDate && (
-                    <>
-                      {' · '}
-                      {t.expiresLabel}{' '}
-                      <time datetime={cert.expirationDate}>
-                        {formatYearMonth(cert.expirationDate, locale)}
-                      </time>
-                    </>
-                  )}
-                </span>
-              </div>
-
-              <h2 class="cert-title">{cert.title[locale]}</h2>
-
-              {cert.summary && (
-                <p class="cert-summary">{cert.summary[locale]}</p>
-              )}
-
-              {cert.credentialId && (
-                <p class="cert-credential">
-                  {t.credentialIdLabel}: <code>{cert.credentialId}</code>
-                </p>
-              )}
-
-              <div class="cert-footer">
-                <ul class="tag-list" role="list" aria-label={t.skillsLabel}>
-                  {cert.skills.map((skill) => (
-                    <li>
-                      <Tag label={skill} subtle={true} />
-                    </li>
-                  ))}
-                </ul>
-
-                {(cert.credentialUrl || cert.pdfUrl) && (
-                  <div class="cert-actions">
-                    {cert.pdfUrl && (
-                      <a
-                        class="inline-link"
-                        href={cert.pdfUrl}
-                        aria-label={`${t.viewPdfLabel}: ${cert.title[locale]}`}
-                      >
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.75"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                          focusable="false"
-                        >
-                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                          <path d="M14 2v6h6" />
-                        </svg>
-                        <span>{t.viewPdfLabel}</span>
-                      </a>
-                    )}
-
-                    {cert.credentialUrl && (
-                      <a
-                        class="inline-link"
-                        href={cert.credentialUrl}
-                        rel="noopener noreferrer"
-                        aria-label={`${t.verifyLabel}: ${cert.title[locale]}`}
-                      >
-                        <span>{t.verifyLabel}</span>
-                        <svg
-                          width="14"
-                          height="14"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.75"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          aria-hidden="true"
-                          focusable="false"
-                        >
-                          <path d="M7 17 17 7" />
-                          <path d="M7 7h10v10" />
-                        </svg>
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-            </article>
-          </li>
+        CERTIFICATION_CATEGORIES.map((category) => (
+          <input
+            class="cert-filter-radio sr-only"
+            type="radio"
+            name="cert-filter"
+            id={`cert-filter-${category}`}
+          />
         ))
       }
-    </ol>
+
+      <div class="cert-filter-bar" role="group" aria-label={t.filterLabel}>
+        <label class="cert-filter-tab" for="cert-filter-all">
+          <span>{t.categories.all}</span>
+          <span class="cert-filter-count">{certifications.length}</span>
+        </label>
+        {
+          CERTIFICATION_CATEGORIES.map((category) => (
+            <label class="cert-filter-tab" for={`cert-filter-${category}`}>
+              <span>{t.categories[category]}</span>
+              <span class="cert-filter-count">{countsByCategory[category]}</span>
+            </label>
+          ))
+        }
+      </div>
+
+      <ol class="cert-grid" role="list">
+        {
+          certifications.map((cert) => (
+            <li class="cert-card-wrap" data-category={cert.category}>
+              <article class="cert-card">
+                <div class="cert-meta">
+                  <span class="cert-issuer">{cert.issuer}</span>
+                  <span class="cert-date">
+                    {t.issuedLabel}{' '}
+                    <time datetime={cert.issueDate}>
+                      {formatYearMonth(cert.issueDate, locale)}
+                    </time>
+                    {cert.expirationDate && (
+                      <>
+                        {' · '}
+                        {t.expiresLabel}{' '}
+                        <time datetime={cert.expirationDate}>
+                          {formatYearMonth(cert.expirationDate, locale)}
+                        </time>
+                      </>
+                    )}
+                  </span>
+                </div>
+
+                <h2 class="cert-title">{cert.title[locale]}</h2>
+
+                {cert.summary && (
+                  <p class="cert-summary">{cert.summary[locale]}</p>
+                )}
+
+                {cert.credentialId && (
+                  <p class="cert-credential">
+                    {t.credentialIdLabel}: <code>{cert.credentialId}</code>
+                  </p>
+                )}
+
+                <div class="cert-footer">
+                  <ul class="tag-list" role="list" aria-label={t.skillsLabel}>
+                    {cert.skills.map((skill) => (
+                      <li>
+                        <Tag label={skill} subtle={true} />
+                      </li>
+                    ))}
+                  </ul>
+
+                  {(cert.credentialUrl || cert.pdfUrl) && (
+                    <div class="cert-actions">
+                      {cert.pdfUrl && (
+                        <a
+                          class="inline-link"
+                          href={cert.pdfUrl}
+                          aria-label={`${t.viewPdfLabel}: ${cert.title[locale]}`}
+                        >
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <path d="M14 2v6h6" />
+                          </svg>
+                          <span>{t.viewPdfLabel}</span>
+                        </a>
+                      )}
+
+                      {cert.credentialUrl && (
+                        <a
+                          class="inline-link"
+                          href={cert.credentialUrl}
+                          rel="noopener noreferrer"
+                          aria-label={`${t.verifyLabel}: ${cert.title[locale]}`}
+                        >
+                          <span>{t.verifyLabel}</span>
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.75"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                            focusable="false"
+                          >
+                            <path d="M7 17 17 7" />
+                            <path d="M7 7h10v10" />
+                          </svg>
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </div>
 </section>

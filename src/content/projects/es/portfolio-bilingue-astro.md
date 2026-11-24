@@ -14,6 +14,8 @@ stack:
   - Lighthouse CI
 featured: false
 order: 4
+cover: "../../../assets/projects/portfolio-astro.png"
+coverAlt: "Diagrama de arquitectura del Portfolio técnico bilingüe en Astro 7 SSG con validadores en build, cero JS en cliente y CSP estricta en Cloudflare Pages"
 links:
   repo: "https://github.com/valelemor22-ai/portfolio"
 seo:

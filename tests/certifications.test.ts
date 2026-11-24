@@ -48,6 +48,7 @@ test('repository certifications pass validation in both placeholder and final mo
     ...CERTIFICATIONS,
     {
       id: 'placeholder-cert',
+      category: 'backend',
       title: { es: '[PLACEHOLDER] Curso demo', en: '[PLACEHOLDER] Demo course' },
       issuer: 'example.com',
       issueDate: '2025-01',
@@ -75,6 +76,7 @@ test('validateSiteDataIntegrity rejects invalid certification dates, URLs, dupli
   const brokenCerts: readonly CertificationEntry[] = [
     {
       id: 'dup-cert',
+      category: 'backend',
       title: { es: '', en: 'Valid EN title' },
       issuer: '',
       issueDate: '2025-10',
@@ -84,6 +86,7 @@ test('validateSiteDataIntegrity rejects invalid certification dates, URLs, dupli
     },
     {
       id: 'dup-cert',
+      category: 'frontend',
       title: { es: 'Título ES', en: 'Title EN' },
       issuer: 'Issuer',
       issueDate: '2025-13',
@@ -92,6 +95,7 @@ test('validateSiteDataIntegrity rejects invalid certification dates, URLs, dupli
     },
     {
       id: 'missing-pdf-cert',
+      category: 'databases',
       title: { es: 'Falta PDF', en: 'Missing PDF' },
       issuer: 'Issuer',
       issueDate: '2025-05',

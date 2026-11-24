@@ -350,13 +350,21 @@ export function verifyDistDirectory(
     }
   }
 
-  const ogImagePath = path.join(distDir, 'og', 'default.png');
+  const ogDir = path.join(distDir, 'og');
+  const ogImagePath = path.join(ogDir, 'default.png');
+  const expectedPngSig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
   if (!existsSync(ogImagePath)) {
     errors.push('Missing required Open Graph image: dist/og/default.png.');
-  } else {
-    const pngHeader = readFileSync(ogImagePath).subarray(0, 8);
-    if (!pngHeader.equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
-      errors.push('dist/og/default.png: Invalid PNG signature.');
+  }
+  if (existsSync(ogDir)) {
+    for (const ogFile of walkFiles(ogDir)) {
+      if (ogFile.toLowerCase().endsWith('.png')) {
+        const rel = path.relative(distDir, ogFile).replaceAll('\\', '/');
+        const pngHeader = readFileSync(ogFile).subarray(0, 8);
+        if (!pngHeader.equals(expectedPngSig)) {
+          errors.push(`dist/${rel}: Invalid PNG signature.`);
+        }
+      }
     }
   }
 

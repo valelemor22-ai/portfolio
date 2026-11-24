@@ -24,6 +24,8 @@ interface Props {
   markActiveLanguage?: boolean;
   noindex?: boolean;
   ogType?: 'website' | 'article';
+  ogImagePath?: string;
+  ogImageAlt?: string;
 }
 
 const {
@@ -35,6 +37,8 @@ const {
   markActiveLanguage = true,
   noindex = false,
   ogType = 'website',
+  ogImagePath,
+  ogImageAlt,
 } = Astro.props;
 
 const site = Astro.site ?? new URL(SITE_CONFIG.placeholderSiteUrl);
@@ -57,6 +61,8 @@ const personJsonLd = noindex ? null : buildPersonJsonLd(site, locale);
       alternatePath={alternatePath}
       noindex={noindex}
       ogType={ogType}
+      ogImagePath={ogImagePath}
+      ogImageAlt={ogImageAlt}
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />

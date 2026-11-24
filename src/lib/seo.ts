@@ -24,6 +24,7 @@ export interface SeoMetadataInput extends SeoRouteInput {
   readonly noindex?: boolean;
   readonly ogType?: 'website' | 'article';
   readonly ogImagePath?: string;
+  readonly ogImageAlt?: string;
 }
 
 export interface SeoMetadata {
@@ -96,6 +97,7 @@ export function buildSeoMetadata(input: SeoMetadataInput): SeoMetadata {
   const noindex = Boolean(input.noindex);
   const ogType = input.ogType ?? 'website';
   const imageUrl = toAbsoluteUrl(input.ogImagePath ?? DEFAULT_OG_IMAGE_PATH, input.site);
+  const imageAlt = input.ogImageAlt?.trim() || OG_IMAGE_ALT[input.locale];
   const pageUrl = toAbsoluteUrl(input.currentPath, input.site);
   const links = noindex ? null : buildCanonicalAndAlternates(input);
   const altLocale: Locale = input.locale === 'es' ? 'en' : 'es';
@@ -115,7 +117,7 @@ export function buildSeoMetadata(input: SeoMetadataInput): SeoMetadata {
       image: imageUrl,
       imageWidth: DEFAULT_OG_IMAGE_WIDTH,
       imageHeight: DEFAULT_OG_IMAGE_HEIGHT,
-      imageAlt: OG_IMAGE_ALT[input.locale],
+      imageAlt,
       locale: OG_LOCALE[input.locale],
       alternateLocale: OG_LOCALE[altLocale],
     },
@@ -124,7 +126,7 @@ export function buildSeoMetadata(input: SeoMetadataInput): SeoMetadata {
       title: input.title,
       description: input.description,
       image: imageUrl,
-      imageAlt: OG_IMAGE_ALT[input.locale],
+      imageAlt,
     },
   };
 }

@@ -1,6 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import type { CertificationEntry } from '../data/certifications.ts';
+import {
+  CERTIFICATION_CATEGORIES,
+  type CertificationEntry,
+} from '../data/certifications.ts';
 import type { EducationEntry } from '../data/education.ts';
 import type { ExperienceEntry } from '../data/experience.ts';
 import type { ProfileData } from '../data/profile.ts';
@@ -447,6 +450,9 @@ export function validateSiteDataIntegrity(
     if (!profile.role[locale].trim()) {
       errors.push(`profile.role.${locale} must not be empty.`);
     }
+    if (!profile.heroLead[locale].trim()) {
+      errors.push(`profile.heroLead.${locale} must not be empty.`);
+    }
     if (!profile.valueProposition[locale].trim()) {
       errors.push(`profile.valueProposition.${locale} must not be empty.`);
     }
@@ -573,6 +579,9 @@ export function validateSiteDataIntegrity(
     if (!cert.issuer.trim()) {
       errors.push(`${label}: issuer must not be empty.`);
     }
+    if (!CERTIFICATION_CATEGORIES.includes(cert.category)) {
+      errors.push(`${label}: invalid category "${String(cert.category)}".`);
+    }
     validateIsoRange(cert.issueDate, cert.expirationDate ?? null, label, errors);
     if (cert.credentialUrl) {
       assertHttpsUrl(cert.credentialUrl, `${label}.credentialUrl`, errors);
@@ -618,6 +627,7 @@ export function validateSiteDataIntegrity(
     checkNoPlaceholders(profile.linkedinUrl, 'profile.linkedinUrl', errors);
     for (const locale of LOCALES) {
       checkNoPlaceholders(profile.role[locale], `profile.role.${locale}`, errors);
+      checkNoPlaceholders(profile.heroLead[locale], `profile.heroLead.${locale}`, errors);
       checkNoPlaceholders(
         profile.valueProposition[locale],
         `profile.valueProposition.${locale}`,
