@@ -4,7 +4,7 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Fase actual y progreso
 
-- **Fase actual:** Fase 8 completada en local el 2026-11-24 (`contentMode: 'final'`, 0 placeholders reales ni visuales, 5 mejoras visuales aplicadas + 4 diagramas arquitectónicos propios en `src/assets/projects/`, Angular añadido, 11 certificaciones con 9 PDFs auditados en `public/certificates/` y 7 enlaces `ude.my`, `public/cv/{es,en}.pdf` ATS limpios).
+- **Fase actual:** Fase 8 completada en local (actualizado 2026-11-25: `contentMode: 'final'`, 0 placeholders, 5 mejoras visuales + 4 diagramas en `src/assets/projects/`, Angular añadido, **12 certificaciones** con 9 PDFs en `public/certificates/`, 8 enlaces verificables y categoría CSS `tools`, `public/cv/{es,en}.pdf` ATS limpios con las 12 certs).
 - **Completado:** Fases 0–8 en local (`51/51` tests, `13` páginas, `verify:dist` en modo `final` PASSED, Lighthouse 100/100/100/100).
 - **Deuda temporal:** override `get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` ya elegible para retiro (`get-uri@8.0.2` superó la cuarentena de 7d el `2026-11-23T18:36Z`, sujeto a confirmación).
 
@@ -12,7 +12,7 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 - Repo Git en `main`; todos los datos finales del CV y `public/cv/{es,en}.pdf` cargados en working tree listos para commit/push manual del usuario. Host elegido: **Cloudflare Pages**.
 - Entorno local: Node `24.16.0` + Corepack `0.35.0` en Windows (desde WSL2 vía `cmd.exe /c ... < /dev/null`); `pnpm@12.19.0`.
-- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit` ✅ (0 vulns) | `check` ✅ (59 archivos) | `test` ✅ (51/51) | `build` (`final`) ✅ | `verify:dist` (`final`) ✅ | `lhci` ✅ (18/18 runs) | blindaje overflow móvil (`html`/`body` `clip`, `<pre>` `overscroll-behavior-x: contain`, `overflow-wrap: anywhere`) verificado en Chrome (`320px–768px`, 78 combinaciones) ✅.
+- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit` ✅ (0 vulns) | `check` ✅ (60 archivos) | `test` ✅ (51/51) | `build` (`final`) ✅ | `verify:dist` (`final`) ✅ | `lhci` ✅ (18/18 runs) | blindaje overflow móvil (`html`/`body` `clip`, `<pre>` `overscroll-behavior-x: contain`, `overflow-wrap: anywhere`) verificado en Chrome (`320px–768px`, 78 combinaciones) ✅.
 
 ## Decisiones clave (y por qué)
 
@@ -46,7 +46,7 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Próximos pasos y bloqueos
 
-- **Mejoras visuales y UX aplicadas (2026-11-24, 0 deps nuevas):** cards con `stretched-link`, counters `01–03` y miniaturas AVIF lazy (`16:9`); Hero compacto above-the-fold (`ctaBottom=716px <= 844px`); matriz tipográfica limpia en Stack (sin fatiga de 44 pills); header estático en móvil + sticky desktop con `scroll-padding-top` calibrado y `↑ Volver arriba` en Footer; filtro CSS puro en `/certificados/` (`11/3/3/3/2`); TOC lateral sticky + pager `Anterior/Siguiente` + CTA en case studies; `animation-timeline: view()` (`CLS=0`); 4 diagramas propios (`1200×675`) y 5 tarjetas OG reales (`default.png` + 4 por proyecto `1200×630`).
-- **Siguiente:** commit/push manual del usuario (correo laboral exclusivo ya aplicado en `PROFILE.email` y `public/cv/{es,en}.pdf`, 0 rastros del personal), conectar `valelemor22-ai/portfolio` en Cloudflare Pages y verificar cabeceras con `curl -sSI` (`docs/DEPLOY.md`). Opcional: retirar override `get-uri>basic-ftp` o cargar los 2 PDFs pendientes (Java/Python).
-- **Bloqueos de contenido (8B):** ninguno (0 placeholders, 11 certificaciones depuradas con 9 PDFs alojados; quedan pendientes de adjuntar solo los PDFs de Java y Python Full Stack cuando el usuario los reciba).
+- **Mejoras visuales y UX aplicadas (2026-11-24/25, 0 deps nuevas):** cards con `stretched-link`, counters `01–03` y miniaturas AVIF lazy (`16:9`); Hero compacto above-the-fold (`ctaBottom=716px <= 844px`); matriz tipográfica limpia en Stack (sin fatiga de 44 pills); header estático en móvil + sticky desktop con `scroll-padding-top` calibrado y `↑ Volver arriba` en Footer; filtro CSS puro en `/certificados/` (`12/3/3/3/1/2` con `tools`); TOC lateral sticky + pager `Anterior/Siguiente` + CTA en case studies; `animation-timeline: view()` (`CLS=0`); 4 diagramas propios (`1200×675`) y 5 tarjetas OG reales (`default.png` + 4 por proyecto `1200×630`).
+- **Siguiente:** commit/push manual del usuario (correo laboral exclusivo ya aplicado en `PROFILE.email` y `public/cv/{es,en}.pdf`, 0 rastros del personal), conectar `valelemor22-ai/portfolio` en Cloudflare Pages y verificar cabeceras con `curl -sSI` (`docs/DEPLOY.md`). Opcional: retirar override `get-uri>basic-ftp` o cargar los PDFs pendientes (Java/Python/TodoCode).
+- **Bloqueos de contenido (8B):** todos los repos actualmente enlazados en `src/content/projects/` están en **privado** (darían 404 con `links.repo`; cambiar a `links.demo` sandbox o abrir `portfolio`). Certificado #12 (`Introducción a Git y GitHub`, TodoCode, `2026-11`) ya cargado en portfolio y `public/cv/{es,en}.pdf`: **el usuario debe hacer clic en "Enable sharing" en TodoCode** para que `https://todocodeacademy.com/certificate/git-y-github-cho/` sea público (sin exponer `_llms_cert_auth`). Siguen pendientes PDFs opcionales de Java/Python/TodoCode.
 - **Bloqueos de despliegue (8B):** conectar repo a Cloudflare Pages, confirmar `SITE_URL` final y verificar cabeceras con `curl -I`.

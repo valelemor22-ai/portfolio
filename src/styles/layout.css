@@ -1409,6 +1409,7 @@
 #cert-filter-backend:checked ~ .cert-filter-bar label[for='cert-filter-backend'],
 #cert-filter-frontend:checked ~ .cert-filter-bar label[for='cert-filter-frontend'],
 #cert-filter-databases:checked ~ .cert-filter-bar label[for='cert-filter-databases'],
+#cert-filter-tools:checked ~ .cert-filter-bar label[for='cert-filter-tools'],
 #cert-filter-security-ai:checked ~ .cert-filter-bar label[for='cert-filter-security-ai'] {
   background-color: var(--accent);
   border-color: var(--accent);
@@ -1420,6 +1421,7 @@
 #cert-filter-backend:checked ~ .cert-filter-bar label[for='cert-filter-backend'] .cert-filter-count,
 #cert-filter-frontend:checked ~ .cert-filter-bar label[for='cert-filter-frontend'] .cert-filter-count,
 #cert-filter-databases:checked ~ .cert-filter-bar label[for='cert-filter-databases'] .cert-filter-count,
+#cert-filter-tools:checked ~ .cert-filter-bar label[for='cert-filter-tools'] .cert-filter-count,
 #cert-filter-security-ai:checked ~ .cert-filter-bar label[for='cert-filter-security-ai'] .cert-filter-count {
   color: var(--accent-contrast);
 }
@@ -1428,6 +1430,7 @@
 #cert-filter-backend:focus-visible ~ .cert-filter-bar label[for='cert-filter-backend'],
 #cert-filter-frontend:focus-visible ~ .cert-filter-bar label[for='cert-filter-frontend'],
 #cert-filter-databases:focus-visible ~ .cert-filter-bar label[for='cert-filter-databases'],
+#cert-filter-tools:focus-visible ~ .cert-filter-bar label[for='cert-filter-tools'],
 #cert-filter-security-ai:focus-visible ~ .cert-filter-bar label[for='cert-filter-security-ai'] {
   outline: var(--focus-ring-width) solid var(--focus);
   outline-offset: var(--focus-ring-offset);
@@ -1436,6 +1439,7 @@
 #cert-filter-backend:checked ~ .cert-grid .cert-card-wrap:not([data-category='backend']),
 #cert-filter-frontend:checked ~ .cert-grid .cert-card-wrap:not([data-category='frontend']),
 #cert-filter-databases:checked ~ .cert-grid .cert-card-wrap:not([data-category='databases']),
+#cert-filter-tools:checked ~ .cert-grid .cert-card-wrap:not([data-category='tools']),
 #cert-filter-security-ai:checked ~ .cert-grid .cert-card-wrap:not([data-category='security-ai']) {
   display: none;
 }

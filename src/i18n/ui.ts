@@ -64,6 +64,7 @@ export interface UiDictionary {
       readonly backend: string;
       readonly frontend: string;
       readonly databases: string;
+      readonly tools: string;
       readonly 'security-ai': string;
     };
   };
@@ -177,6 +178,7 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
         backend: 'Backend',
         frontend: 'Frontend',
         databases: 'Bases de datos',
+        tools: 'Herramientas',
         'security-ai': 'Seguridad e IA',
       },
     },
@@ -290,6 +292,7 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
         backend: 'Backend',
         frontend: 'Frontend',
         databases: 'Databases',
+        tools: 'Tools',
         'security-ai': 'Security & AI',
       },
     },

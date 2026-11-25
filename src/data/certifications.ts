@@ -4,12 +4,14 @@ export type CertificationCategory =
   | 'backend'
   | 'frontend'
   | 'databases'
+  | 'tools'
   | 'security-ai';
 
 export const CERTIFICATION_CATEGORIES: readonly CertificationCategory[] = [
   'backend',
   'frontend',
   'databases',
+  'tools',
   'security-ai',
 ];
 
@@ -28,6 +30,22 @@ export interface CertificationEntry {
 }
 
 export const CERTIFICATIONS: readonly CertificationEntry[] = [
+  {
+    id: 'todocode-introduccion-git-github',
+    category: 'tools',
+    title: {
+      es: 'Introducción a Git y GitHub',
+      en: 'Introduction to Git and GitHub',
+    },
+    issuer: 'TodoCode',
+    issueDate: '2026-11',
+    credentialUrl: 'https://todocodeacademy.com/certificate/git-y-github-cho/',
+    skills: ['Git', 'GitHub', 'Control de Versiones'],
+    summary: {
+      es: 'Certificado de finalización (25/11/2026) en fundamentos de control de versiones con Git y trabajo colaborativo con repositorios en GitHub.',
+      en: 'Certificate of completion (Nov 25, 2026) in version control fundamentals with Git and collaborative repository workflows on GitHub.',
+    },
+  },
   {
     id: 'udemy-bases-datos-mysql-chatgpt-mongodb',
     category: 'databases',

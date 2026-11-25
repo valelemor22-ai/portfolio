@@ -18,7 +18,7 @@ function readText(relativePath: string): string {
 }
 
 test('repository certifications pass validation in both placeholder and final mode, and final mode rejects placeholder fixtures', () => {
-  assert.equal(CERTIFICATIONS.length, 11, 'Expected all 11 real certifications');
+  assert.equal(CERTIFICATIONS.length, 12, 'Expected all 12 real certifications');
   assert.equal(
     CERTIFICATIONS.filter((cert) => Boolean(cert.pdfUrl)).length,
     9,
@@ -26,8 +26,8 @@ test('repository certifications pass validation in both placeholder and final mo
   );
   assert.equal(
     CERTIFICATIONS.filter((cert) => Boolean(cert.credentialUrl)).length,
-    7,
-    'Expected 7 official external verification URLs',
+    8,
+    'Expected 8 official external verification URLs',
   );
 
   for (const mode of ['placeholder', 'final'] as const) {
