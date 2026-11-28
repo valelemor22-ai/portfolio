@@ -21,14 +21,13 @@ const projects = defineCollection({
         order: z.number().int().nonnegative().default(100),
         cover: image().optional(),
         coverAlt: z.string().min(8).max(180).optional(),
+        privateRepo: z.boolean().default(false),
         links: z
           .object({
             repo: z.url().startsWith('https://').optional(),
             demo: z.url().startsWith('https://').optional(),
           })
-          .refine((links) => Boolean(links.repo || links.demo), {
-            message: 'Debe existir al menos un enlace de repositorio o demo',
-          }),
+          .default({}),
         seo: z
           .object({
             title: z.string().min(20).max(60).optional(),
@@ -36,6 +35,14 @@ const projects = defineCollection({
           })
           .optional(),
         draft: z.boolean().default(false),
+      })
+      .refine((data) => Boolean(data.links.repo || data.links.demo || data.privateRepo), {
+        message: 'Debe existir al menos un enlace de repositorio, demo o privateRepo: true',
+        path: ['links'],
+      })
+      .refine((data) => !(data.privateRepo && data.links.repo), {
+        message: 'Un proyecto con privateRepo: true no debe incluir links.repo',
+        path: ['links'],
       })
       .refine((data) => Boolean(data.cover) === Boolean(data.coverAlt), {
         message: 'cover y coverAlt deben existir juntos',

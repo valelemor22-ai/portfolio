@@ -593,6 +593,20 @@
   gap: var(--space-3);
 }
 
+.private-repo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
 .project-card .project-meta-links {
   position: relative;
   z-index: 2;

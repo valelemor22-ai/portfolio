@@ -30,6 +30,7 @@ export interface ProjectRecord {
   readonly order: number;
   readonly cover?: unknown;
   readonly coverAlt?: string;
+  readonly privateRepo?: boolean;
   readonly links: {
     readonly repo?: string;
     readonly demo?: string;
@@ -315,8 +316,15 @@ export function validateProjectsIntegrity(
       errors.push(`${label}: invalid translationKey "${project.translationKey}".`);
     }
 
-    if (!project.links.repo && !project.links.demo) {
-      errors.push(`${label}: must define at least links.repo or links.demo.`);
+    if (!project.links.repo && !project.links.demo && !project.privateRepo) {
+      errors.push(
+        `${label}: must define at least links.repo, links.demo, or privateRepo: true.`,
+      );
+    }
+    if (project.privateRepo && project.links.repo) {
+      errors.push(
+        `${label}: privateRepo: true must not include links.repo (private repositories return 404).`,
+      );
     }
     if (project.links.repo) {
       assertHttpsUrl(project.links.repo, `${label}.links.repo`, errors);
@@ -361,6 +369,11 @@ export function validateProjectsIntegrity(
     if (es.featured !== en.featured) {
       errors.push(
         `translationKey("${key}"): featured mismatch between es (${es.featured}) and en (${en.featured}).`,
+      );
+    }
+    if (Boolean(es.privateRepo) !== Boolean(en.privateRepo)) {
+      errors.push(
+        `translationKey("${key}"): privateRepo mismatch between es (${Boolean(es.privateRepo)}) and en (${Boolean(en.privateRepo)}).`,
       );
     }
     if (es.order !== en.order) {

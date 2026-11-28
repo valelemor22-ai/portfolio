@@ -4,15 +4,15 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 ## Fase actual y progreso
 
-- **Fase actual:** Fase 8 completada en local (actualizado 2026-11-25: `contentMode: 'final'`, 0 placeholders, 5 mejoras visuales + 4 diagramas en `src/assets/projects/`, Angular añadido, **12 certificaciones** con 9 PDFs en `public/certificates/`, 8 enlaces verificables y categoría CSS `tools`, `public/cv/{es,en}.pdf` ATS limpios con las 12 certs).
-- **Completado:** Fases 0–8 en local (`51/51` tests, `13` páginas, `verify:dist` en modo `final` PASSED, Lighthouse 100/100/100/100).
+- **Fase actual:** Fase 8 completada en local (actualizado 2026-11-26: `contentMode: 'final'`, **6 proyectos reales** con soporte `privateRepo` —5 productos comerciales privados + `portfolio`—, 6 diagramas `1200×675` + 7 OG `1200×630`, `FastAPI`/`SQLAlchemy 2.0`/`Celery & Redis`/`Playwright` en stack, **12 certificaciones** y `public/cv/{es,en}.pdf` ATS limpios sincronizados con los 6 proyectos).
+- **Completado:** Fases 0–8 en local (`52/52` tests, `17` páginas, `verify:dist` en modo `final` PASSED, Lighthouse ≥95 en las 18 ejecuciones).
 - **Deuda temporal:** override `get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` ya elegible para retiro (`get-uri@8.0.2` superó la cuarentena de 7d el `2026-11-23T18:36Z`, sujeto a confirmación).
 
 ## Estado actual
 
 - Repo Git en `main`; todos los datos finales del CV y `public/cv/{es,en}.pdf` cargados en working tree listos para commit/push manual del usuario. Host elegido: **Cloudflare Pages**.
 - Entorno local: Node `24.16.0` + Corepack `0.35.0` en Windows (desde WSL2 vía `cmd.exe /c ... < /dev/null`); `pnpm@12.19.0`.
-- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit` ✅ (0 vulns) | `check` ✅ (60 archivos) | `test` ✅ (51/51) | `build` (`final`) ✅ | `verify:dist` (`final`) ✅ | `lhci` ✅ (18/18 runs) | blindaje overflow móvil (`html`/`body` `clip`, `<pre>` `overscroll-behavior-x: contain`, `overflow-wrap: anywhere`) verificado en Chrome (`320px–768px`, 78 combinaciones) ✅.
+- **Salud del repo:** `install --frozen-lockfile` ✅ | `audit` ✅ (0 vulns) | `check` ✅ (60 archivos) | `test` ✅ (52/52) | `build` (`final`, 17 páginas) ✅ | `verify:dist` (`final`, 17 HTML, 0 JS) ✅ | `lhci` ✅ (18/18 runs) | blindaje overflow móvil (`320px–768px`) ✅.
 
 ## Decisiones clave (y por qué)
 
@@ -43,10 +43,11 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 - En TypeScript 6.0 `compilerOptions.types` ya no auto-incluye `@types/*`: declarar `"types": ["node"]` explícitamente en `tsconfig.json`.
 - En Astro 7.4.11, importar `z` desde `astro/zod` (Zod v4, usar `z.url()`), y resolver rutas a `public/` desde `process.cwd()` en código ejecutado dentro del bundle `.prerender/`.
 - **Commits y pushes:** nunca ejecutar `git commit` ni `git push`; el usuario hace todos los commits manualmente.
+- **Proyectos comerciales privados (`privateRepo: true`):** omiten `links.repo` (evita 404), muestran badge `Código privado` / `Private codebase` y usan `links.demo` (etiqueta `Video demo`); no poner enlaces externos `https://` crudos en el cuerpo Markdown porque Astro no les añade `rel="noopener noreferrer"` y fallan `verify:dist`.
 
 ## Próximos pasos y bloqueos
 
-- **Mejoras visuales y UX aplicadas (2026-11-24/25, 0 deps nuevas):** cards con `stretched-link`, counters `01–03` y miniaturas AVIF lazy (`16:9`); Hero compacto above-the-fold (`ctaBottom=716px <= 844px`); matriz tipográfica limpia en Stack (sin fatiga de 44 pills); header estático en móvil + sticky desktop con `scroll-padding-top` calibrado y `↑ Volver arriba` en Footer; filtro CSS puro en `/certificados/` (`12/3/3/3/1/2` con `tools`); TOC lateral sticky + pager `Anterior/Siguiente` + CTA en case studies; `animation-timeline: view()` (`CLS=0`); 4 diagramas propios (`1200×675`) y 5 tarjetas OG reales (`default.png` + 4 por proyecto `1200×630`).
-- **Siguiente:** commit/push manual del usuario (correo laboral exclusivo ya aplicado en `PROFILE.email` y `public/cv/{es,en}.pdf`, 0 rastros del personal), conectar `valelemor22-ai/portfolio` en Cloudflare Pages y verificar cabeceras con `curl -sSI` (`docs/DEPLOY.md`). Opcional: retirar override `get-uri>basic-ftp` o cargar los PDFs pendientes (Java/Python/TodoCode).
-- **Bloqueos de contenido (8B):** todos los repos actualmente enlazados en `src/content/projects/` están en **privado** (darían 404 con `links.repo`; cambiar a `links.demo` sandbox o abrir `portfolio`). Certificado #12 (`Introducción a Git y GitHub`, TodoCode, `2026-11`) ya cargado en portfolio y `public/cv/{es,en}.pdf`: **el usuario debe hacer clic en "Enable sharing" en TodoCode** para que `https://todocodeacademy.com/certificate/git-y-github-cho/` sea público (sin exponer `_llms_cert_auth`). Siguen pendientes PDFs opcionales de Java/Python/TodoCode.
+- **Mejoras y contenido al 2026-11-28 (0 deps nuevas):** **5/5** proyectos comerciales cerrados con case study profundo + video demo YouTube + diagrama/OG + CVs PDF sincronizados: `#1 white-label-restaurant` (`YB22bM94Aeo`), `#2 petshop-ecommerce` (`e28yuaD7ZIE`), `#3 zonafit-gym` (`KPAnPybcnh8`), `#4 pyme-hr-system` (`9Fx6UZZVb2Y`) y `#5 petwms-warehouse` (`PJ9KmEyIUHw`, 59 tests MySQL reales, FEFO, locks `id ASC`, Keyset, CSV streaming, React 19 + Tailwind 4 offline). **7/7 gates en verde** (`check`, `52/52` tests, `build` 17 págs, `verify:dist`, `lhci` 18/18 ≥95).
+- **Siguiente:** listo en local para commit/push manual del usuario y despliegue en Cloudflare Pages (8B).
+- **Bloqueos externos (8B):** 1) actualizar el perfil público `valelemor22-ai/README.md` en GitHub (aún expone el correo personal `valelemor22@gmail.com` y enlaces `404` a repos viejos; plantilla lista entregada el `2026-11-26`); 2) en `proyecto_deposito` retirar `MIT license`; 3) en `proyecto_restaurante` revisar check rojo de Actions; 4) en TodoCode activar **"Enable sharing"** del certificado #12.
 - **Bloqueos de despliegue (8B):** conectar repo a Cloudflare Pages, confirmar `SITE_URL` final y verificar cabeceras con `curl -I`.

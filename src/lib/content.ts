@@ -45,6 +45,7 @@ function toProjectRecord(entry: ProjectEntry): ProjectRecord {
     order: entry.data.order,
     cover: entry.data.cover,
     coverAlt: entry.data.coverAlt,
+    privateRepo: entry.data.privateRepo,
     links: entry.data.links,
     seo: entry.data.seo,
     draft: entry.data.draft,

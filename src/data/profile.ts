@@ -23,12 +23,12 @@ export const PROFILE: ProfileData = {
     en: 'Full Stack & Backend Developer',
   },
   heroLead: {
-    es: 'Estudiante de 3.er año de Ingeniería en Sistemas (UNLaR). Diseño APIs REST seguras con Java/Spring Boot y Python/Django, bases de datos SQL e interfaces en React, Angular y Astro.',
-    en: '3rd-year Information Systems Engineering student (UNLaR). I build secure REST APIs with Java/Spring Boot and Python/Django, SQL databases, and React, Angular & Astro interfaces.',
+    es: 'Estudiante de 3.er año de Ingeniería en Sistemas (UNLaR). Desarrollo plataformas Full Stack y APIs seguras con Python (FastAPI, Django, Flask), Java/Spring Boot, Angular, React y MySQL.',
+    en: '3rd-year Information Systems Engineering student (UNLaR). I build Full Stack platforms and secure APIs with Python (FastAPI, Django, Flask), Java/Spring Boot, Angular, React & MySQL.',
   },
   valueProposition: {
-    es: 'Desarrollador Full Stack y Backend, estudiante avanzado (3.er año) de Ingeniería en Sistemas de Información (UNLaR). Experiencia práctica en diseño y construcción de APIs RESTful seguras con Java (Spring Boot, Spring Security, Hibernate/JPA) y Python (Django REST Framework, Flask), autenticación JWT, control de acceso basado en roles (RBAC), bases de datos SQL/NoSQL (PostgreSQL, MySQL, MariaDB, MongoDB) y desarrollo Frontend con React.js, Angular, TypeScript, JavaScript y Astro.',
-    en: 'Full Stack and Backend Developer, advanced (3rd-year) Information Systems Engineering student at UNLaR. Hands-on experience designing and building secure RESTful APIs with Java (Spring Boot, Spring Security, Hibernate/JPA) and Python (Django REST Framework, Flask), JWT authentication, role-based access control (RBAC), SQL/NoSQL databases (PostgreSQL, MySQL, MariaDB, MongoDB), and frontend interfaces with React.js, Angular, TypeScript, JavaScript, and Astro.',
+    es: 'Desarrollador Full Stack y Backend, estudiante avanzado (3.er año) de Ingeniería en Sistemas de Información (UNLaR). Experiencia práctica diseñando plataformas modulares y APIs RESTful seguras con Python (FastAPI, Django REST Framework, Flask, SQLAlchemy 2.0, Celery/Redis) y Java (Spring Boot, Spring Security, Hibernate/JPA), autenticación JWT/2FA TOTP, control de acceso RBAC, bases de datos relacionales (MySQL 8, PostgreSQL) e interfaces en Angular, React.js, TypeScript y Astro.',
+    en: 'Full Stack and Backend Developer, advanced (3rd-year) Information Systems Engineering student at UNLaR. Hands-on experience designing modular platforms and secure RESTful APIs with Python (FastAPI, Django REST Framework, Flask, SQLAlchemy 2.0, Celery/Redis) and Java (Spring Boot, Spring Security, Hibernate/JPA), JWT/TOTP 2FA authentication, RBAC authorization, relational databases (MySQL 8, PostgreSQL), and frontend interfaces with Angular, React.js, TypeScript, and Astro.',
   },
   location: {
     es: 'La Rioja, Argentina (Disponible para modalidad remota)',
@@ -46,13 +46,13 @@ export const PROFILE: ProfileData = {
     en: '/cv/en.pdf',
   },
   coreStack: [
-    'Java',
-    'Spring Boot',
     'Python',
+    'FastAPI',
     'Django REST',
-    'React.js',
+    'Spring Boot',
     'Angular',
-    'PostgreSQL',
+    'React.js',
+    'MySQL',
     'Docker',
   ],
 };

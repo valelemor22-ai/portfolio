@@ -13,7 +13,7 @@ stack:
   - GitHub Actions
   - Lighthouse CI
 featured: false
-order: 4
+order: 6
 cover: "../../../assets/projects/portfolio-astro.png"
 coverAlt: "Architecture diagram of the bilingual Astro 7 SSG technical portfolio with build-time guards, zero client JS, and strict CSP on Cloudflare Pages"
 links:

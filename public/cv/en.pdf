@@ -15,46 +15,45 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
 endobj
 6 0 obj
-<< /Length 4519 >>
+<< /Length 4885 >>
 stream
 BT
-/F2 18 Tf 1 0 0 1 44 792 Tm (VALENTINO LEMOR) Tj
-/F2 11 Tf 1 0 0 1 44 774 Tm (Full Stack & Backend Developer | Java - Spring Boot - Python - React.js - Angular) Tj
-/F1 9 Tf 1 0 0 1 44 759 Tm (La Rioja, Argentina \(available for remote work\) | valentinolemor.dev@gmail.com) Tj
-/F1 9 Tf 1 0 0 1 44 746 Tm (LinkedIn: https://www.linkedin.com/in/valentino-lemor-884665382 | GitHub: https://github.com/valelemor22-ai) Tj
-/F2 10.5 Tf 1 0 0 1 44 724 Tm (PROFESSIONAL SUMMARY) Tj
-/F1 9 Tf 1 0 0 1 44 709 Tm (Full Stack and Backend Developer, advanced \(3rd-year\) Information Systems Engineering student at UNLaR.) Tj
-/F1 9 Tf 1 0 0 1 44 696 Tm (Hands-on experience designing and building secure RESTful APIs with Java \(Spring Boot, Spring Security,) Tj
-/F1 9 Tf 1 0 0 1 44 683 Tm (Hibernate/JPA\) and Python \(Django REST Framework, Flask\), JWT authentication, role-based access control \(RBAC\),) Tj
-/F1 9 Tf 1 0 0 1 44 670 Tm (relational database modeling \(PostgreSQL, MySQL, MariaDB\), and frontend web interfaces with React.js, Angular,) Tj
-/F1 9 Tf 1 0 0 1 44 657 Tm (TypeScript, JavaScript, and Astro. Proficient with Docker containers, API contract testing with Postman, CI/CD) Tj
-/F1 9 Tf 1 0 0 1 44 644 Tm (pipelines with GitHub Actions, MVC/OOP architecture, and Git/GitHub version control.) Tj
-/F2 10.5 Tf 1 0 0 1 44 622 Tm (TECHNICAL SKILLS) Tj
-/F1 9 Tf 1 0 0 1 44 607 Tm (- Java Backend: Java SE, Spring Boot, Spring Framework, Spring MVC, Spring Security, Hibernate, JPA, Maven) Tj
-/F1 9 Tf 1 0 0 1 44 593 Tm (- Python Backend: Python, Django, Django REST Framework, Flask, Flask-SQLAlchemy) Tj
-/F1 9 Tf 1 0 0 1 44 579 Tm (- API Architecture & Security: REST APIs, JWT, RBAC, CRUD Operations, Schema Validation, JSON, HTTP Security / CSP) Tj
-/F1 9 Tf 1 0 0 1 44 565 Tm (- Frontend: React.js, Angular, TypeScript, JavaScript \(ES6+\), Astro, HTML5, CSS3, Tailwind CSS, WCAG 2.2 AA) Tj
-/F1 9 Tf 1 0 0 1 44 551 Tm (- Databases: SQL, PostgreSQL, MySQL, MariaDB, MongoDB \(NoSQL\), Relational Modeling, SQL Querying) Tj
-/F1 9 Tf 1 0 0 1 44 537 Tm (- Tools & Methodologies: Git, GitHub, Docker, GitHub Actions \(CI/CD\), Postman, Lighthouse CI, VS Code, Scrum, OOP, MVC) Tj
-/F2 10.5 Tf 1 0 0 1 44 515 Tm (PROJECTS) Tj
-/F2 9.5 Tf 1 0 0 1 44 499 Tm (Java REST API | Spring Boot, Spring Security, Hibernate/JPA, MySQL, JWT | 2025 - 2026) Tj
-/F1 9 Tf 1 0 0 1 44 485 Tm (- Designed and developed a RESTful API in Java with Spring Boot applying layered architecture, MVC pattern, and OOP.) Tj
-/F1 9 Tf 1 0 0 1 44 472 Tm (- Implemented stateless authentication and authorization using JWT tokens with Spring Security.) Tj
-/F1 9 Tf 1 0 0 1 44 459 Tm (- Managed relational persistence with Hibernate/JPA on MySQL, including entity validation and HTTP exception handling.) Tj
-/F1 9 Tf 1 0 0 1 44 446 Tm (Repository: https://github.com/valelemor22-ai/api-spring-boot) Tj
-/F2 9.5 Tf 1 0 0 1 44 428 Tm (Python REST API | Flask, Django REST Framework, PostgreSQL, JWT | 2025 - 2026) Tj
-/F1 9 Tf 1 0 0 1 44 414 Tm (- Built RESTful services in Python using Flask \(Flask-SQLAlchemy\) and Django REST Framework for CRUD operations.) Tj
-/F1 9 Tf 1 0 0 1 44 401 Tm (- Implemented JWT authentication and role-based access control \(RBAC\) to protect sensitive endpoints.) Tj
-/F1 9 Tf 1 0 0 1 44 388 Tm (- Designed and normalized relational schemas in PostgreSQL and verified HTTP contracts with Postman.) Tj
-/F1 9 Tf 1 0 0 1 44 375 Tm (Repository: https://github.com/valelemor22-ai/api-flask-django) Tj
-/F2 9.5 Tf 1 0 0 1 44 357 Tm (Full Stack Dashboard | React.js, JavaScript \(ES6+\), REST APIs \(Java / Python\) | 2026) Tj
-/F1 9 Tf 1 0 0 1 44 343 Tm (- Built a React.js frontend connected to custom REST APIs developed in Java \(Spring Boot\) and Python \(Flask / DRF\).) Tj
-/F1 9 Tf 1 0 0 1 44 330 Tm (- Designed reusable UI components, client state management, and asynchronous API fetching with loading/error handling.) Tj
-/F1 9 Tf 1 0 0 1 44 317 Tm (Repository: https://github.com/valelemor22-ai) Tj
-/F2 9.5 Tf 1 0 0 1 44 299 Tm (Bilingual Technical Portfolio | Astro, TypeScript, Native CSS, GitHub Actions \(CI/CD\) | 2026) Tj
-/F1 9 Tf 1 0 0 1 44 285 Tm (- Engineered a bilingual \(ES/EN\) static site with strict TypeScript, build-time schema validation, and zero client JS.) Tj
-/F1 9 Tf 1 0 0 1 44 272 Tm (- Hardened HTTP security with strict CSP \(script-src none\), 51 automated node:test tests, and 100/100 Lighthouse CI.) Tj
-/F1 9 Tf 1 0 0 1 44 259 Tm (Repository: https://github.com/valelemor22-ai/portfolio) Tj
+/F2 18 Tf 1 0 0 1 44 794 Tm (VALENTINO LEMOR) Tj
+/F2 10 Tf 1 0 0 1 44 776 Tm (Full Stack & Backend Developer | FastAPI - Django - Flask - Spring Boot - Angular - React) Tj
+/F1 9 Tf 1 0 0 1 44 761 Tm (La Rioja, Argentina \(available for remote work\) | valentinolemor.dev@gmail.com) Tj
+/F1 9 Tf 1 0 0 1 44 748 Tm (LinkedIn: https://www.linkedin.com/in/valentino-lemor-884665382 | GitHub: https://github.com/valelemor22-ai) Tj
+/F2 10.5 Tf 1 0 0 1 44 726 Tm (PROFESSIONAL SUMMARY) Tj
+/F1 8.8 Tf 1 0 0 1 44 711 Tm (Full Stack and Backend Developer, advanced \(3rd-year\) Information Systems Engineering student at UNLaR.) Tj
+/F1 8.8 Tf 1 0 0 1 44 698.5 Tm (Hands-on experience architecting modular monoliths, commercial web platforms, and secure REST APIs with Python) Tj
+/F1 8.8 Tf 1 0 0 1 44 686 Tm (\(FastAPI, Django REST Framework, Flask, SQLAlchemy 2.0, Celery/Redis\) and Java \(Spring Boot, Spring Security,) Tj
+/F1 8.8 Tf 1 0 0 1 44 673.5 Tm (Hibernate/JPA\), JWT, opaque sessions, TOTP 2FA, RBAC, relational databases \(MySQL 8, PostgreSQL\), and Angular 22,) Tj
+/F1 8.8 Tf 1 0 0 1 44 661 Tm (React 19, TypeScript & Astro interfaces. Proficient with Docker Compose, Nginx, CI/CD, Pytest, and Playwright.) Tj
+/F2 10.5 Tf 1 0 0 1 44 639 Tm (TECHNICAL SKILLS) Tj
+/F1 8.8 Tf 1 0 0 1 44 624 Tm (- Python Backend: Python 3.13, FastAPI, Django, Django REST Framework, Flask, SQLAlchemy 2.0, Celery, Redis) Tj
+/F1 8.8 Tf 1 0 0 1 44 611 Tm (- Java Backend: Java SE, Spring Boot, Spring Framework, Spring MVC, Spring Security, Hibernate/JPA, Maven) Tj
+/F1 8.8 Tf 1 0 0 1 44 598 Tm (- Architecture & Security: Modular Monolith, REST, OpenAPI 3.1, JWT, Opaque Sessions, TOTP 2FA, RBAC, Outbox, CSP) Tj
+/F1 8.8 Tf 1 0 0 1 44 585 Tm (- Frontend: Angular 22 \(Standalone, Signals\), React 19, TypeScript, JavaScript \(ES6+\), Astro, Tailwind CSS, WCAG 2.2 AA) Tj
+/F1 8.8 Tf 1 0 0 1 44 572 Tm (- Databases: MySQL 8 \(InnoDB\), PostgreSQL, MariaDB, MongoDB \(NoSQL\), Alembic, Relational Modeling & SQL Transactions) Tj
+/F1 8.8 Tf 1 0 0 1 44 559 Tm (- Tools & QA: Git, GitHub, Docker Compose, Nginx, Gunicorn, GitHub Actions, Pytest, Playwright, Postman, Scrum) Tj
+/F2 10.5 Tf 1 0 0 1 44 537 Tm (ENGINEERING PROJECTS) Tj
+/F2 9.2 Tf 1 0 0 1 44 521 Tm (White-Label Restaurant Platform | FastAPI, React 18, SQLAlchemy 2.0, MySQL 8 | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 508 Tm (- 4-layer Modular Monolith with offline KDS \(no PII\), ARCA e-invoicing, SKIP LOCKED Outbox, TOTP 2FA & 76.72 KB gzip.) Tj
+/F1 8.7 Tf 1 0 0 1 44 495.5 Tm (- 678 passing tests \(MySQL 8, Vitest, Playwright\), 0 WCAG 2.2 AA violations | Demo: https://youtu.be/YB22bM94Aeo) Tj
+/F2 9.2 Tf 1 0 0 1 44 476.5 Tm (PetShop Pro E-Commerce | Django 5.2, DRF, Angular 22 Zoneless, MySQL 8, Celery/Redis | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 463.5 Tm (- Zero-Trust checkout \(/orders/quote/\), Idempotency-Key, PAID_AFTER_CANCEL, Strategy payments & HttpOnly single-flight JWT.) Tj
+/F1 8.7 Tf 1 0 0 1 44 451 Tm (- 106 passing tests \(Django + Vitest\), -26.6% CSS, <100 kB load & Gitleaks CI | Demo: https://youtu.be/e28yuaD7ZIE) Tj
+/F2 9.2 Tf 1 0 0 1 44 432 Tm (Zona Fit — Gym Operations | React 19, Vite 8, Tailwind 4, Django REST, MySQL 8.4 | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 419 Tm (- WCAG AA redesign \(5.14:1\), 0 new deps, 888-line monolith split into 5 modules, -85% duplication & 0 oxlint warnings.) Tj
+/F1 8.7 Tf 1 0 0 1 44 406.5 Tm (- Focus-safe ID kiosk, printable PDF receipts, FOR UPDATE locks & Docker | Demo: https://youtu.be/KPAnPybcnh8) Tj
+/F2 9.2 Tf 1 0 0 1 44 387.5 Tm (Corporate HR Portal | Angular 22 Zoneless, Flask 3.1, MySQL 8, Redis, Nginx | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 374.5 Tm (- Self-hosted CSP light/dark redesign, Reactive Forms, focus-trap modals, WeakSet error dedup & 122.35 kB gzip.) Tj
+/F1 8.7 Tf 1 0 0 1 44 362 Tm (- Revocable token_version JWT, magic bytes, CSV injection guard, 23 Vitest + Pytest | Demo: https://youtu.be/9Fx6UZZVb2Y) Tj
+/F2 9.2 Tf 1 0 0 1 44 343 Tm (PetWMS — On-Premise WMS | Django DRF, MySQL 8 InnoDB, React 19, Tailwind 4 | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 330 Tm (- 100% offline WMS with immutable Kardex, strict FEFO, deadlock-free id ASC locks, Keyset cursor & streaming CSV.) Tj
+/F1 8.7 Tf 1 0 0 1 44 317.5 Tm (- A4 recall tracing, barcode-ready UI & 59 real MySQL concurrency tests | Demo: https://youtu.be/PJ9KmEyIUHw) Tj
+/F2 9.2 Tf 1 0 0 1 44 298.5 Tm (Bilingual Technical Portfolio | Astro 7 SSG, TypeScript 6, Native CSS, GitHub Actions, Lighthouse CI | 2026) Tj
+/F1 8.7 Tf 1 0 0 1 44 285.5 Tm (- Bilingual \(ES/EN\) static site with 0 KB client JS, build-time schema guards, and strict HTTP CSP \(script-src none\).) Tj
+/F1 8.7 Tf 1 0 0 1 44 273 Tm (- 52 automated node:test specs and >=95 Lighthouse CI | Repository: https://github.com/valelemor22-ai/portfolio) Tj
 ET
 endstream
 endobj
@@ -96,10 +95,10 @@ xref
 0000000218 00000 n 
 0000000320 00000 n 
 0000000456 00000 n 
-0000005026 00000 n 
-0000005162 00000 n 
+0000005393 00000 n 
+0000005529 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-7296
+7663
 %%EOF

@@ -1,8 +1,8 @@
 # Plan — Portfolio Full Stack bilingüe
 
-**Estado:** aprobado (revisado tras auditoría técnica)  
-**Fecha:** 2026-11-19 (actualizado: 2026-11-23)  
-**Fase actual:** Fase 8 completada en local (`contentMode: 'final'`, 11 certificaciones depuradas con 9 PDFs alojados y 7 URLs verificables, CVs PDF reales ES/EN, 0 placeholders). Solo resta desplegar en Cloudflare Pages y verificar cabeceras con `curl -I`.  
+**Estado:** aprobado (revisado tras auditoría técnica y actualización comercial 2026-11-26)  
+**Fecha:** 2026-11-19 (actualizado: 2026-11-26)  
+**Fase actual:** Fase 8 completada en local (`contentMode: 'final'`, 6 proyectos reales con soporte `privateRepo` para software comercial privado, 12 certificaciones depuradas, CVs PDF reales ES/EN, 0 placeholders). Solo resta desplegar en Cloudflare Pages y verificar cabeceras con `curl -I`.  
 **Implementación:** Fases 1 a 8 completadas y verificadas en local.
 
 ---
@@ -405,11 +405,11 @@ Se validan en build, no solo en tests:
 - Cada `translationKey` tiene exactamente una entrada `es` y una `en`.
 - No hay `translationKey` duplicados ni slugs duplicados por locale.
 - `locale` coincide con la carpeta.
-- `stack`, `featured` y `order` coinciden entre ambas traducciones.
+- `stack`, `featured`, `privateRepo` y `order` coinciden entre ambas traducciones.
 - Hay exactamente 3 proyectos `featured` por locale cuando existan al menos 3; los demás van a “otros proyectos”.
 - `order` es único dentro de cada locale.
 - Todos los proyectos publicados aparecen en la home: destacados o lista compacta.
-- Cada proyecto tiene al menos repo o demo.
+- Cada proyecto tiene al menos `links.repo`, `links.demo` o `privateRepo: true` (decisión aprobada el 2026-11-26 para repositorios comerciales privados sin exponer enlaces `404`; si `privateRepo: true`, se omite `links.repo` y se añade `links.demo` conforme se publique cada entorno sandbox).
 - Las secciones obligatorias están presentes en ambos idiomas.
 - El cuerpo Markdown no contiene HTML crudo ni enlaces fuera de esquemas permitidos (`https://`, `mailto:`, `/`, `#`).
 - Ningún proyecto borrador se renderiza en producción.

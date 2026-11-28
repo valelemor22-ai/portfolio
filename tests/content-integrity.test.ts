@@ -111,6 +111,7 @@ function loadRepoProjects(): ProjectRecord[] {
         order: Number(data.order ?? 100),
         cover: data.cover,
         coverAlt: data.coverAlt ? String(data.coverAlt) : undefined,
+        privateRepo: Boolean(data.privateRepo),
         links: (data.links as { repo?: string; demo?: string }) ?? {},
         seo: data.seo as { title?: string; description?: string } | undefined,
         draft: Boolean(data.draft),
@@ -215,7 +216,7 @@ const REPO_SITE_DATA: SiteDataBundle = {
 
 test('repository content passes all integrity checks in both placeholder and final content mode', () => {
   const projects = loadRepoProjects();
-  assert.equal(projects.length, 8, 'Expected 4 ES + 4 EN projects (3 featured + 1 other per locale)');
+  assert.equal(projects.length, 12, 'Expected 6 ES + 6 EN projects (3 featured + 3 other per locale)');
 
   for (const mode of ['placeholder', 'final'] as const) {
     const result = validateAllContent(projects, REPO_SITE_DATA, {
@@ -390,4 +391,25 @@ test('draft projects are excluded from published parity and featured counts', ()
   const fixtures = [...makeThreeValidPairs(), draftEs];
   const errors = validateProjectsIntegrity(fixtures, 'placeholder');
   assert.deepEqual(errors, []);
+});
+
+test('privateRepo allows omitting repo/demo links, blocks privateRepo+repo 404 leaks, and enforces ES/EN parity', () => {
+  const validPrivate = makeThreeValidPairs().map((p) => ({
+    ...p,
+    privateRepo: true,
+    links: {},
+  }));
+  assert.deepEqual(validateProjectsIntegrity(validPrivate, 'placeholder'), []);
+
+  const leakedRepo = validPrivate.map((p, idx) =>
+    idx === 0 ? { ...p, links: { repo: 'https://github.com/org/private-repo' } } : p,
+  );
+  const leakErrors = validateProjectsIntegrity(leakedRepo, 'placeholder');
+  assert.ok(leakErrors.some((err) => err.includes('privateRepo: true must not include links.repo')));
+
+  const parityMismatch = validPrivate.map((p, idx) =>
+    idx === 1 ? { ...p, privateRepo: false, links: { demo: 'https://demo.pages.dev' } } : p,
+  );
+  const parityErrors = validateProjectsIntegrity(parityMismatch, 'placeholder');
+  assert.ok(parityErrors.some((err) => err.includes('privateRepo mismatch')));
 });

@@ -39,7 +39,8 @@ Cada proyecto publicado **debe tener exactamente dos archivos** con el mismo `tr
 - `stack`: 3–12 tecnologías (el array debe ser idéntico entre ES y EN).
 - `featured`: booleano idéntico entre ES y EN. Cuando existan 3 o más proyectos publicados, **deben ser exactamente 3 `featured: true`** (el resto pasa automáticamente a *Otros proyectos*).
 - `order`: entero `>= 0` único por idioma e idéntico entre ES y EN.
-- `links`: al menos `repo` o `demo`, ambos empezando por `https://`.
+- `privateRepo`: booleano opcional (`default: false`, idéntico entre ES y EN) para sistemas comerciales con código propietario. Si es `true`, **no debe definirse `links.repo`** (evita `404`) y el proyecto muestra la etiqueta `Código privado` / `Private codebase`, pudiendo acompañarse de `links.demo` cuando el entorno sandbox esté publicado.
+- `links`: `repo` y/o `demo` empezando por `https://` (obligatorio al menos uno cuando `privateRepo` es `false`).
 - `cover` y `coverAlt`: opcionales, pero si se define uno, el otro es obligatorio (`coverAlt` de 8–180 caracteres).
 - `draft`: si es `true`, el proyecto se excluye de producción y del sitemap.
 

@@ -9,8 +9,8 @@ module.exports = {
         'http://localhost/en/',
         'http://localhost/certificados/',
         'http://localhost/en/certificates/',
-        'http://localhost/proyectos/api-rest-java-spring-boot/',
-        'http://localhost/en/projects/java-spring-boot-rest-api/',
+        'http://localhost/proyectos/plataforma-restaurantes-white-label/',
+        'http://localhost/en/projects/white-label-restaurant-platform/',
       ],
       settings: {
         chromeFlags:

@@ -37,6 +37,7 @@ export interface UiDictionary {
     readonly readCaseStudy: string;
     readonly repositoryLabel: string;
     readonly demoLabel: string;
+    readonly privateRepoLabel: string;
   };
   readonly experience: {
     readonly kicker: string;
@@ -149,7 +150,8 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       otherHeading: 'Otros proyectos',
       readCaseStudy: 'Leer case study',
       repositoryLabel: 'Repositorio',
-      demoLabel: 'Demo',
+      demoLabel: 'Video demo',
+      privateRepoLabel: 'Código privado',
     },
     experience: {
       kicker: 'Trayectoria',
@@ -263,7 +265,8 @@ export const UI: Readonly<Record<Locale, UiDictionary>> = {
       otherHeading: 'Other projects',
       readCaseStudy: 'Read case study',
       repositoryLabel: 'Repository',
-      demoLabel: 'Live demo',
+      demoLabel: 'Video demo',
+      privateRepoLabel: 'Private codebase',
     },
     experience: {
       kicker: 'Background',
