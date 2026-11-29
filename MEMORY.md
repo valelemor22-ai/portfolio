@@ -6,7 +6,7 @@ Memoria persistente entre sesiones de OpenCode. Mantener ≤50–60 líneas; no 
 
 - **Fase actual:** Fase 8 completada en local (actualizado 2026-11-26: `contentMode: 'final'`, **6 proyectos reales** con soporte `privateRepo` —5 productos comerciales privados + `portfolio`—, 6 diagramas `1200×675` + 7 OG `1200×630`, `FastAPI`/`SQLAlchemy 2.0`/`Celery & Redis`/`Playwright` en stack, **12 certificaciones** y `public/cv/{es,en}.pdf` ATS limpios sincronizados con los 6 proyectos).
 - **Completado:** Fases 0–8 en local (`52/52` tests, `17` páginas, `verify:dist` en modo `final` PASSED, Lighthouse ≥95 en las 18 ejecuciones).
-- **Deuda temporal:** override `get-uri>basic-ftp: 6.2.6` en `pnpm-workspace.yaml` ya elegible para retiro (`get-uri@8.0.2` superó la cuarentena de 7d el `2026-11-23T18:36Z`, sujeto a confirmación).
+- **Deuda temporal:** ninguna (override `get-uri>basic-ftp: 6.2.6` retirado el `2026-11-29`; `proxy-agent@8.0.3` → `pac-proxy-agent@9.1.1` → `get-uri@8.0.2` → `basic-ftp@6.2.6` resuelto sin overrides).
 
 ## Estado actual
 

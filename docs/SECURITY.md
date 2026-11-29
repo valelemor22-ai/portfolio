@@ -49,4 +49,4 @@ Este proyecto aplica defensa en profundidad tanto en el navegador como en el pip
   - `permissions: contents: read`, cero secretos, `actions/checkout` con `persist-credentials: false`, todas las acciones fijadas por SHA de commit de 40 caracteres.
   - Dependabot mensual agrupado para `npm` y `github-actions` con `cooldown: { default-days: 7 }`.
   - `corepack pnpm audit --audit-level high` obligatorio en cada push y PR.
-- **Mantenimiento de overrides temporales:** cualquier `overrides` en `pnpm-workspace.yaml` debe estar documentado con fecha de retirada y auditoría asociada (ver `get-uri>basic-ftp: 6.2.6`, retirable a partir del `2026-11-24`).
+- **Mantenimiento de overrides temporales:** cualquier `overrides` en `pnpm-workspace.yaml` debe estar documentado con fecha de retirada y auditoría asociada. Actualmente no hay overrides activos (el override temporal `get-uri>basic-ftp: 6.2.6` se retiró el `2026-11-29` al resolverse `proxy-agent@8.0.3` → `pac-proxy-agent@9.1.1` → `get-uri@8.0.2` → `basic-ftp@6.2.6` bajo cuarentena de 7 días).
