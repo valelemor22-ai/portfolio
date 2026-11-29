@@ -123,6 +123,10 @@ test('deploy/headers.ts enforces strict CSP script-src none, CORP exceptions, an
   const cfText = formatCloudflareNetlifyHeaders(rulesNoHsts);
   assert.match(cfText, /^\/\*\n/m);
   assert.match(cfText, /script-src 'none'/);
+  assert.match(
+    cfText,
+    /\/og\/\*\n  ! Cross-Origin-Resource-Policy\n  Cross-Origin-Resource-Policy: cross-origin\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable/,
+  );
 
   const vercelConfig = formatVercelHeadersConfig(rulesNoHsts);
   assert.equal(vercelConfig.headers[0]?.source, '/(.*)');

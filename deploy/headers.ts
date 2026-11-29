@@ -137,8 +137,20 @@ export function buildHeaderRules(
 export function formatCloudflareNetlifyHeaders(
   rules: readonly RouteHeaderRule[],
 ): string {
+  const globalKeys = new Set(
+    rules
+      .find((rule) => rule.source === '/*')
+      ?.headers.map((header) => header.key.toLowerCase()) ?? [],
+  );
+
   const blocks = rules.map((rule) => {
-    const lines = rule.headers.map((h) => `  ${h.key}: ${h.value}`);
+    const lines: string[] = [];
+    for (const h of rule.headers) {
+      if (rule.source !== '/*' && globalKeys.has(h.key.toLowerCase())) {
+        lines.push(`  ! ${h.key}`);
+      }
+      lines.push(`  ${h.key}: ${h.value}`);
+    }
     return `${rule.source}\n${lines.join('\n')}`;
   });
   return `${blocks.join('\n\n')}\n`;

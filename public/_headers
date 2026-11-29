@@ -9,26 +9,37 @@
   Cache-Control: public, max-age=0, must-revalidate
 
 /_astro/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /fonts/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /og/*
+  ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /favicon.svg
+  ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
+  ! Cache-Control
   Cache-Control: public, max-age=86400
 
 /robots.txt
+  ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
+  ! Cache-Control
   Cache-Control: public, max-age=3600
 
 /sitemap.xml
+  ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
+  ! Cache-Control
   Cache-Control: public, max-age=3600
 
 /cv/*
+  ! Cache-Control
   Cache-Control: public, max-age=3600, must-revalidate
