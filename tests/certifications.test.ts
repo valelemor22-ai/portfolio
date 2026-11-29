@@ -21,13 +21,13 @@ test('repository certifications pass validation in both placeholder and final mo
   assert.equal(CERTIFICATIONS.length, 12, 'Expected all 12 real certifications');
   assert.equal(
     CERTIFICATIONS.filter((cert) => Boolean(cert.pdfUrl)).length,
-    9,
-    'Expected 9 hosted certificate PDFs',
+    10,
+    'Expected 10 hosted certificate PDFs',
   );
   assert.equal(
     CERTIFICATIONS.filter((cert) => Boolean(cert.credentialUrl)).length,
-    8,
-    'Expected 8 official external verification URLs',
+    9,
+    'Expected 9 official external verification URLs',
   );
 
   for (const mode of ['placeholder', 'final'] as const) {

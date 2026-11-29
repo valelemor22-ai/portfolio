@@ -61,25 +61,25 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
 endobj
 8 0 obj
-<< /Length 2082 >>
+<< /Length 2084 >>
 stream
 BT
 /F2 10.5 Tf 1 0 0 1 44 792 Tm (EDUCATION) Tj
 /F2 9.5 Tf 1 0 0 1 44 776 Tm (Information Systems Engineering — Universidad Nacional de La Rioja \(UNLaR\), La Rioja, Argentina) Tj
 /F1 9 Tf 1 0 0 1 44 762 Tm (March 2023 - Present \(3rd year in progress, advanced student\)) Tj
 /F2 10.5 Tf 1 0 0 1 44 738 Tm (CERTIFICATIONS \(12\)) Tj
-/F1 9 Tf 1 0 0 1 44 722 Tm (- Introduction to Git and GitHub — TodoCode | Nov 2026 | Git, GitHub) Tj
-/F1 9 Tf 1 0 0 1 44 708 Tm (- Databases with MySQL + ChatGPT and MongoDB — Udemy \(DataBoosters Academy\) | Nov 2026 | 12.5 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 694 Tm (- JavaScript Mastery: From Beginner to Expert — Udemy \(lubutech dev\) | Nov 2026 | 12.5 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 680 Tm (- Learn HTML5 and CSS3 from Zero to Expert — Udemy \(Portal Ingeniería\) | Nov 2026 | 7.5 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 666 Tm (- Web Development with HTML, CSS & JavaScript from Scratch — Udemy \(DataBoosters Academy\) | Nov 2026 | 3.5 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 652 Tm (- Intensive MySQL Course: Learn SQL from Zero to Expert — Udemy \(lubutech dev\) | Nov 2026 | 3 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 638 Tm (- SQL: Database Creation \(From Zero to Professional\) — Udemy \(DataBoosters Academy\) | Nov 2026 | 2 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 624 Tm (- Ethical Hacking Course: From Zero to Hacking Applications — BIG School | Oct 2026 | 6 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 610 Tm (- Introduction to AI Development — MoureDev / BIG School | Oct 2026 | 4 hrs | Python, Generative AI) Tj
-/F1 9 Tf 1 0 0 1 44 596 Tm (- Introduction to Programming with the C Language from Scratch — Udemy | Jun 2026 | 11 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 582 Tm (- Full Stack Development with Java — Udemy | Java, Spring Boot, Hibernate/JPA, REST APIs) Tj
-/F1 9 Tf 1 0 0 1 44 568 Tm (- Full Stack Development with Python — Udemy | Python, Flask, Django, SQL Databases) Tj
+/F1 9 Tf 1 0 0 1 44 722 Tm (- Python University: Zero to Expert — Udemy \(Global Mentoring\) | Nov 2026 | 114 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 708 Tm (- Introduction to Git and GitHub — TodoCode | Nov 2026 | Git, GitHub) Tj
+/F1 9 Tf 1 0 0 1 44 694 Tm (- Databases with MySQL + ChatGPT and MongoDB — Udemy \(DataBoosters Academy\) | Nov 2026 | 12.5 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 680 Tm (- JavaScript Mastery: From Beginner to Expert — Udemy \(lubutech dev\) | Nov 2026 | 12.5 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 666 Tm (- Learn HTML5 and CSS3 from Zero to Expert — Udemy \(Portal Ingeniería\) | Nov 2026 | 7.5 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 652 Tm (- Web Development with HTML, CSS & JavaScript from Scratch — Udemy \(DataBoosters Academy\) | Nov 2026 | 3.5 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 638 Tm (- Intensive MySQL Course: Learn SQL from Zero to Expert — Udemy \(lubutech dev\) | Nov 2026 | 3 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 624 Tm (- SQL: Database Creation \(From Zero to Professional\) — Udemy \(DataBoosters Academy\) | Nov 2026 | 2 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 610 Tm (- Ethical Hacking Course: From Zero to Hacking Applications — BIG School | Oct 2026 | 6 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 596 Tm (- Introduction to AI Development — MoureDev / BIG School | Oct 2026 | 4 hrs | Python, Generative AI) Tj
+/F1 9 Tf 1 0 0 1 44 582 Tm (- Introduction to Programming with the C Language from Scratch — Udemy | Jun 2026 | 11 hrs) Tj
+/F1 9 Tf 1 0 0 1 44 568 Tm (- Full Stack Development with Java — Udemy | Java, Spring Boot, Hibernate/JPA, REST APIs) Tj
 /F2 10.5 Tf 1 0 0 1 44 542 Tm (LANGUAGES) Tj
 /F1 9 Tf 1 0 0 1 44 526 Tm (- Spanish: Native) Tj
 /F1 9 Tf 1 0 0 1 44 512 Tm (- English: Intermediate \(B1\) — Technical documentation reading and software engineering comprehension) Tj
@@ -100,5 +100,5 @@ xref
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-7703
+7705
 %%EOF

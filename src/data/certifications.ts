@@ -31,6 +31,24 @@ export interface CertificationEntry {
 
 export const CERTIFICATIONS: readonly CertificationEntry[] = [
   {
+    id: 'udemy-universidad-python',
+    category: 'backend',
+    title: {
+      es: 'Universidad Python - Cero a Experto - Actualizado (+114 hrs)',
+      en: 'Python University - Zero to Expert (+114 hrs)',
+    },
+    issuer: 'Udemy (Global Mentoring — Ing. Ubaldo Acosta & Ing. Marcela Gamiño)',
+    issueDate: '2026-11',
+    credentialId: 'UC-216da2d2-c396-4bca-a9e4-86f2f202317b',
+    credentialUrl: 'https://ude.my/UC-216da2d2-c396-4bca-a9e4-86f2f202317b',
+    pdfUrl: '/certificates/udemy-universidad-python.pdf',
+    skills: ['Python', 'POO', 'Django', 'Flask', 'Bases de Datos SQL'],
+    summary: {
+      es: 'Certificado de finalización (114 horas, 29/11/2026) en programación con Python de cero a experto: POO, manejo de archivos, bases de datos SQL y desarrollo web con Django y Flask.',
+      en: 'Certificate of completion (114 hours, Nov 29, 2026) covering Python from zero to expert: OOP, file handling, SQL databases, and web development with Django and Flask.',
+    },
+  },
+  {
     id: 'todocode-introduccion-git-github',
     category: 'tools',
     title: {
@@ -217,21 +235,6 @@ export const CERTIFICATIONS: readonly CertificationEntry[] = [
     summary: {
       es: 'Construcción de aplicaciones y APIs RESTful en Java aplicando programación orientada a objetos, patrón MVC, Spring Boot y persistencia con Hibernate/JPA.',
       en: 'Building enterprise applications and RESTful APIs in Java applying OOP, MVC architecture, Spring Boot, and Hibernate/JPA persistence.',
-    },
-  },
-  {
-    id: 'udemy-desarrollo-fullstack-python',
-    category: 'backend',
-    title: {
-      es: 'Desarrollo Full Stack con Python',
-      en: 'Full Stack Development with Python',
-    },
-    issuer: 'Udemy',
-    issueDate: '2026-03',
-    skills: ['Python', 'Flask', 'Django', 'Bases de Datos SQL', 'Desarrollo Web'],
-    summary: {
-      es: 'Desarrollo de servicios backend y aplicaciones web en Python con Flask y Django integrando bases de datos relacionales SQL.',
-      en: 'Backend service and web application development in Python with Flask and Django integrating relational SQL databases.',
     },
   },
 ];
