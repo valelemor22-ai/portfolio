@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Annots [9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R] >>
 endobj
 6 0 obj
 << /Length 4925 >>
@@ -86,19 +86,59 @@ BT
 ET
 endstream
 endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [199.5 758.5 320.8 771.4] /Border [0 0 0] /A << /Type /Action /S /URI /URI (mailto:valentinolemor.dev@gmail.com) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [364.3 758.5 498.3 771.4] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://valentino-lemor.pages.dev) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [82.3 745.5 305.0 758.5] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.linkedin.com/in/valentino-lemor-884665382) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [342.4 745.5 478.1 758.5] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/valelemor22-ai) >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [372.5 493.0 494.7 505.7] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/YB22bM94Aeo) >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Link /Rect [371.3 448.5 489.7 461.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/e28yuaD7ZIE) >> >>
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Link /Rect [373.1 404.0 494.7 416.7] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/KPAnPybcnh8) >> >>
+endobj
+16 0 obj
+<< /Type /Annot /Subtype /Link /Rect [404.7 359.5 529.2 372.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/9Fx6UZZVb2Y) >> >>
+endobj
+17 0 obj
+<< /Type /Annot /Subtype /Link /Rect [355.1 315.0 480.7 327.7] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/PJ9KmEyIUHw) >> >>
+endobj
+18 0 obj
+<< /Type /Annot /Subtype /Link /Rect [308.3 270.5 474.7 283.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/valelemor22-ai/portfolio) >> >>
+endobj
 xref
-0 9
+0 19
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000121 00000 n 
 0000000218 00000 n 
 0000000320 00000 n 
-0000000456 00000 n 
-0000005433 00000 n 
-0000005569 00000 n 
+0000000535 00000 n 
+0000005512 00000 n 
+0000005648 00000 n 
+0000007784 00000 n 
+0000007955 00000 n 
+0000008125 00000 n 
+0000008314 00000 n 
+0000008484 00000 n 
+0000008649 00000 n 
+0000008814 00000 n 
+0000008979 00000 n 
+0000009144 00000 n 
+0000009309 00000 n 
 trailer
-<< /Size 9 /Root 1 0 R >>
+<< /Size 19 /Root 1 0 R >>
 startxref
-7705
+9489
 %%EOF
