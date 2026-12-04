@@ -17,13 +17,13 @@
     "lhci": "lhci collect --config=./lighthouserc.cjs && lhci assert --config=./lighthouserc.cjs"
   },
   "dependencies": {
-    "astro": "7.4.11",
+    "astro": "7.4.13",
     "sharp": "0.35.5"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@lhci/cli": "0.16.1",
-    "@types/node": "24.19.2",
+    "@types/node": "26.6.6",
     "typescript": "6.0.3"
   }
 }
