@@ -15,45 +15,49 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Annots [9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R] >>
 endobj
 6 0 obj
-<< /Length 4925 >>
+<< /Length 4690 >>
 stream
 BT
 /F2 18 Tf 1 0 0 1 44 794 Tm (VALENTINO LEMOR) Tj
-/F2 10 Tf 1 0 0 1 44 776 Tm (Full Stack & Backend Developer | FastAPI - Django - Flask - Spring Boot - Angular - React) Tj
+/F2 9.6 Tf 1 0 0 1 44 776 Tm (Junior Full Stack & Backend Developer | FastAPI - Django - Flask - Spring Boot - Angular - React) Tj
 /F1 8.9 Tf 1 0 0 1 44 761 Tm (La Rioja, Argentina \(remote available\) | valentinolemor.dev@gmail.com | Portfolio: https://valentino-lemor.pages.dev) Tj
-/F1 9 Tf 1 0 0 1 44 748 Tm (LinkedIn: https://www.linkedin.com/in/valentino-lemor-884665382 | GitHub: https://github.com/valelemor22-ai) Tj
-/F2 10.5 Tf 1 0 0 1 44 726 Tm (PROFESSIONAL SUMMARY) Tj
-/F1 8.8 Tf 1 0 0 1 44 711 Tm (Full Stack and Backend Developer, advanced \(3rd-year\) Information Systems Engineering student at UNLaR.) Tj
-/F1 8.8 Tf 1 0 0 1 44 698.5 Tm (Hands-on experience architecting modular monoliths, commercial web platforms, and secure REST APIs with Python) Tj
-/F1 8.8 Tf 1 0 0 1 44 686 Tm (\(FastAPI, Django REST Framework, Flask, SQLAlchemy 2.0, Celery/Redis\) and Java \(Spring Boot, Spring Security,) Tj
-/F1 8.8 Tf 1 0 0 1 44 673.5 Tm (Hibernate/JPA\), JWT, opaque sessions, TOTP 2FA, RBAC, relational databases \(MySQL 8, PostgreSQL\), and Angular 22,) Tj
-/F1 8.8 Tf 1 0 0 1 44 661 Tm (React 19, TypeScript & Astro interfaces. Proficient with Docker Compose, Nginx, CI/CD, Pytest, and Playwright.) Tj
-/F2 10.5 Tf 1 0 0 1 44 639 Tm (TECHNICAL SKILLS) Tj
-/F1 8.8 Tf 1 0 0 1 44 624 Tm (- Python Backend: Python 3.13, FastAPI, Django, Django REST Framework, Flask, SQLAlchemy 2.0, Celery, Redis) Tj
-/F1 8.8 Tf 1 0 0 1 44 611 Tm (- Java Backend: Java SE, Spring Boot, Spring Framework, Spring MVC, Spring Security, Hibernate/JPA, Maven) Tj
-/F1 8.8 Tf 1 0 0 1 44 598 Tm (- Architecture & Security: Modular Monolith, REST, OpenAPI 3.1, JWT, Opaque Sessions, TOTP 2FA, RBAC, Outbox, CSP) Tj
-/F1 8.8 Tf 1 0 0 1 44 585 Tm (- Frontend: Angular 22 \(Standalone, Signals\), React 19, TypeScript, JavaScript \(ES6+\), Astro, Tailwind CSS, WCAG 2.2 AA) Tj
-/F1 8.8 Tf 1 0 0 1 44 572 Tm (- Databases: MySQL 8 \(InnoDB\), PostgreSQL, MariaDB, MongoDB \(NoSQL\), Alembic, Relational Modeling & SQL Transactions) Tj
-/F1 8.8 Tf 1 0 0 1 44 559 Tm (- Tools & QA: Git, GitHub, Docker Compose, Nginx, Gunicorn, GitHub Actions, Pytest, Playwright, Postman, Scrum) Tj
-/F2 10.5 Tf 1 0 0 1 44 537 Tm (ENGINEERING PROJECTS) Tj
-/F2 9.2 Tf 1 0 0 1 44 521 Tm (White-Label Restaurant Platform | FastAPI, React 18, SQLAlchemy 2.0, MySQL 8 | 2026 \(Private codebase\)) Tj
-/F1 8.7 Tf 1 0 0 1 44 508 Tm (- 4-layer Modular Monolith with offline KDS \(no PII\), ARCA e-invoicing, SKIP LOCKED Outbox, TOTP 2FA & 76.72 KB gzip.) Tj
-/F1 8.7 Tf 1 0 0 1 44 495.5 Tm (- 678 passing tests \(MySQL 8, Vitest, Playwright\), 0 WCAG 2.2 AA violations | Demo: https://youtu.be/YB22bM94Aeo) Tj
-/F2 9.2 Tf 1 0 0 1 44 476.5 Tm (PetShop Pro E-Commerce | Django 5.2, DRF, Angular 22 Zoneless, MySQL 8, Celery/Redis | 2026 \(Private codebase\)) Tj
-/F1 8.7 Tf 1 0 0 1 44 463.5 Tm (- Zero-Trust checkout \(/orders/quote/\), Idempotency-Key, PAID_AFTER_CANCEL, Strategy payments & HttpOnly single-flight JWT.) Tj
-/F1 8.7 Tf 1 0 0 1 44 451 Tm (- 106 passing tests \(Django + Vitest\), -26.6% CSS, <100 kB load & Gitleaks CI | Demo: https://youtu.be/e28yuaD7ZIE) Tj
-/F2 9.2 Tf 1 0 0 1 44 432 Tm (Zona Fit — Gym Operations | React 19, Vite 8, Tailwind 4, Django REST, MySQL 8.4 | 2026 \(Private codebase\)) Tj
-/F1 8.7 Tf 1 0 0 1 44 419 Tm (- WCAG AA redesign \(5.14:1\), 0 new deps, 888-line monolith split into 5 modules, -85% duplication & 0 oxlint warnings.) Tj
-/F1 8.7 Tf 1 0 0 1 44 406.5 Tm (- Focus-safe ID kiosk, printable PDF receipts, FOR UPDATE locks & Docker | Demo: https://youtu.be/KPAnPybcnh8) Tj
-/F2 9.2 Tf 1 0 0 1 44 387.5 Tm (Corporate HR Portal | Angular 22 Zoneless, Flask 3.1, MySQL 8, Redis, Nginx | 2026 \(Private codebase\)) Tj
-/F1 8.7 Tf 1 0 0 1 44 374.5 Tm (- Self-hosted CSP light/dark redesign, Reactive Forms, focus-trap modals, WeakSet error dedup & 122.35 kB gzip.) Tj
-/F1 8.7 Tf 1 0 0 1 44 362 Tm (- Revocable token_version JWT, magic bytes, CSV injection guard, 23 Vitest + Pytest | Demo: https://youtu.be/9Fx6UZZVb2Y) Tj
-/F2 9.2 Tf 1 0 0 1 44 343 Tm (PetWMS — On-Premise WMS | Django DRF, MySQL 8 InnoDB, React 19, Tailwind 4 | 2026 \(Private codebase\)) Tj
-/F1 8.7 Tf 1 0 0 1 44 330 Tm (- 100% offline WMS with immutable Kardex, strict FEFO, deadlock-free id ASC locks, Keyset cursor & streaming CSV.) Tj
-/F1 8.7 Tf 1 0 0 1 44 317.5 Tm (- A4 recall tracing, barcode-ready UI & 59 real MySQL concurrency tests | Demo: https://youtu.be/PJ9KmEyIUHw) Tj
-/F2 9.2 Tf 1 0 0 1 44 298.5 Tm (Bilingual Technical Portfolio | Astro 7 SSG, TypeScript 6, Native CSS, GitHub Actions, Lighthouse CI | 2026) Tj
-/F1 8.7 Tf 1 0 0 1 44 285.5 Tm (- Bilingual \(ES/EN\) static site with 0 KB client JS, build-time schema guards, and strict HTTP CSP \(script-src none\).) Tj
-/F1 8.7 Tf 1 0 0 1 44 273 Tm (- 52 automated node:test specs and >=95 Lighthouse CI | Repository: https://github.com/valelemor22-ai/portfolio) Tj
+/F1 8.9 Tf 1 0 0 1 44 748 Tm (LinkedIn: https://www.linkedin.com/in/valentino-lemor-884665382 | GitHub: https://github.com/valelemor22-ai) Tj
+/F2 10.5 Tf 1 0 0 1 44 724 Tm (PROFESSIONAL SUMMARY) Tj
+/F1 9 Tf 1 0 0 1 44 709 Tm (Full Stack and Backend Developer, advanced Information Systems Engineering student at UNLaR.) Tj
+/F1 9 Tf 1 0 0 1 44 696.5 Tm (I build secure REST APIs and web applications with Python \(FastAPI, Django, Flask\) and Java \(Spring Boot\),) Tj
+/F1 9 Tf 1 0 0 1 44 684 Tm (MySQL and PostgreSQL databases, and React and Angular interfaces. I use Docker, GitHub Actions, and) Tj
+/F1 9 Tf 1 0 0 1 44 671.5 Tm (automated testing. Seeking my first opportunity as a Junior Backend or Full Stack Developer, remote.) Tj
+/F2 10.5 Tf 1 0 0 1 44 648 Tm (TECHNICAL SKILLS) Tj
+/F1 8.8 Tf 1 0 0 1 44 633 Tm (- Python Backend: Python, FastAPI, Django, Django REST Framework, Flask, SQLAlchemy 2.0, Celery, Redis) Tj
+/F1 8.8 Tf 1 0 0 1 44 620 Tm (- Java Backend: Java SE, Spring Boot, Spring Framework, Spring MVC, Spring Security, Hibernate/JPA, Maven) Tj
+/F1 8.8 Tf 1 0 0 1 44 607 Tm (- Frontend: Angular \(Standalone, Signals\), React, TypeScript, JavaScript \(ES6+\), Astro, Tailwind CSS, HTML5, CSS3,) Tj
+/F1 8.8 Tf 1 0 0 1 52 595 Tm (WCAG 2.2 AA) Tj
+/F1 8.8 Tf 1 0 0 1 44 582 Tm (- Databases: MySQL 8 \(InnoDB\), PostgreSQL, MariaDB, MongoDB, Alembic, SQL modeling and transactions) Tj
+/F1 8.8 Tf 1 0 0 1 44 569 Tm (- Architecture & security: Modular monolith, REST, OpenAPI 3.1, JWT, opaque sessions, TOTP 2FA, RBAC, CSP) Tj
+/F1 8.8 Tf 1 0 0 1 44 556 Tm (- Tools & QA: Git, GitHub, Docker Compose, Nginx, Gunicorn, GitHub Actions, Pytest, Playwright, Postman, Scrum) Tj
+/F2 10.5 Tf 1 0 0 1 44 532 Tm (EXPERIENCE & PROJECTS) Tj
+/F1 8.7 Tf 1 0 0 1 44 518 Tm (Personal engineering projects; full technical breakdown available on my portfolio.) Tj
+/F2 9.2 Tf 1 0 0 1 44 499 Tm (White-Label Restaurant Platform | FastAPI, React, SQLAlchemy 2.0, MySQL 8 | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 486 Tm (- Restaurant system with offline Kitchen Display System \(KDS\), ARCA electronic invoicing, and TOTP 2FA;) Tj
+/F1 8.7 Tf 1 0 0 1 52 474 Tm (678 automated tests and 0 WCAG 2.2 AA violations. Demo: https://youtu.be/YB22bM94Aeo) Tj
+/F2 9.2 Tf 1 0 0 1 44 454 Tm (PetShop Pro E-Commerce | Django 5.2, DRF, Angular, MySQL 8, Celery/Redis | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 441 Tm (- Online store with server-validated checkout, duplicate charge prevention \(Idempotency-Key\), and) Tj
+/F1 8.7 Tf 1 0 0 1 52 429 Tm (HttpOnly JWT cookies; 106 tests and Gitleaks CI. Demo: https://youtu.be/e28yuaD7ZIE) Tj
+/F2 9.2 Tf 1 0 0 1 44 409 Tm (Zona Fit — Gym Operations | React 19, Vite, Tailwind 4, Django REST, MySQL 8.4 | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 396 Tm (- Management app with ID-number check-in kiosk, printable PDF receipts, DB concurrency locks, and Docker;) Tj
+/F1 8.7 Tf 1 0 0 1 52 384 Tm (WCAG AA redesign and -85% duplicated code. Demo: https://youtu.be/KPAnPybcnh8) Tj
+/F2 9.2 Tf 1 0 0 1 44 364 Tm (Corporate HR Portal | Angular, Flask 3.1, MySQL 8, Redis, Nginx | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 351 Tm (- Internal portal with light/dark theme, strict CSP, session-revocable JWTs, file validation, and) Tj
+/F1 8.7 Tf 1 0 0 1 52 339 Tm (CSV injection protection; 23 tests. Demo: https://youtu.be/9Fx6UZZVb2Y) Tj
+/F2 9.2 Tf 1 0 0 1 44 319 Tm (PetWMS — Warehouse System | Django DRF, MySQL 8 InnoDB, React 19, Tailwind 4 | 2026 \(Private codebase\)) Tj
+/F1 8.7 Tf 1 0 0 1 44 306 Tm (- 100% offline WMS with immutable Kardex, strict FEFO expiry control, keyset pagination, A4 sanitary recall,) Tj
+/F1 8.7 Tf 1 0 0 1 52 294 Tm (and 59 tests on real MySQL. Demo: https://youtu.be/PJ9KmEyIUHw) Tj
+/F2 9.2 Tf 1 0 0 1 44 274 Tm (Bilingual Technical Portfolio | Astro, TypeScript, GitHub Actions, Lighthouse CI | 2026) Tj
+/F1 8.7 Tf 1 0 0 1 44 261 Tm (- ES/EN static site with 0 KB client JS, strict CSP, 52 automated tests, and Lighthouse CI >= 95.) Tj
+/F1 8.7 Tf 1 0 0 1 52 249 Tm (Code: https://github.com/valelemor22-ai/portfolio) Tj
+/F2 10.5 Tf 1 0 0 1 44 218 Tm (EDUCATION) Tj
+/F2 9.3 Tf 1 0 0 1 44 202 Tm (Information Systems Engineering — Universidad Nacional de La Rioja \(UNLaR\), Argentina) Tj
+/F1 9 Tf 1 0 0 1 44 188 Tm (March 2023 - Present | Advanced student) Tj
 ET
 endstream
 endobj
@@ -61,28 +65,17 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
 endobj
 8 0 obj
-<< /Length 2084 >>
+<< /Length 866 >>
 stream
 BT
-/F2 10.5 Tf 1 0 0 1 44 792 Tm (EDUCATION) Tj
-/F2 9.5 Tf 1 0 0 1 44 776 Tm (Information Systems Engineering — Universidad Nacional de La Rioja \(UNLaR\), La Rioja, Argentina) Tj
-/F1 9 Tf 1 0 0 1 44 762 Tm (March 2023 - Present \(3rd year in progress, advanced student\)) Tj
-/F2 10.5 Tf 1 0 0 1 44 738 Tm (CERTIFICATIONS \(12\)) Tj
-/F1 9 Tf 1 0 0 1 44 722 Tm (- Python University: Zero to Expert — Udemy \(Global Mentoring\) | Nov 2026 | 114 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 708 Tm (- Introduction to Git and GitHub — TodoCode | Nov 2026 | Git, GitHub) Tj
-/F1 9 Tf 1 0 0 1 44 694 Tm (- Databases with MySQL + ChatGPT and MongoDB — Udemy \(DataBoosters Academy\) | Nov 2026 | 12.5 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 680 Tm (- JavaScript Mastery: From Beginner to Expert — Udemy \(lubutech dev\) | Nov 2026 | 12.5 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 666 Tm (- Learn HTML5 and CSS3 from Zero to Expert — Udemy \(Portal Ingeniería\) | Nov 2026 | 7.5 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 652 Tm (- Web Development with HTML, CSS & JavaScript from Scratch — Udemy \(DataBoosters Academy\) | Nov 2026 | 3.5 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 638 Tm (- Intensive MySQL Course: Learn SQL from Zero to Expert — Udemy \(lubutech dev\) | Nov 2026 | 3 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 624 Tm (- SQL: Database Creation \(From Zero to Professional\) — Udemy \(DataBoosters Academy\) | Nov 2026 | 2 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 610 Tm (- Ethical Hacking Course: From Zero to Hacking Applications — BIG School | Oct 2026 | 6 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 596 Tm (- Introduction to AI Development — MoureDev / BIG School | Oct 2026 | 4 hrs | Python, Generative AI) Tj
-/F1 9 Tf 1 0 0 1 44 582 Tm (- Introduction to Programming with the C Language from Scratch — Udemy | Jun 2026 | 11 hrs) Tj
-/F1 9 Tf 1 0 0 1 44 568 Tm (- Full Stack Development with Java — Udemy | Java, Spring Boot, Hibernate/JPA, REST APIs) Tj
-/F2 10.5 Tf 1 0 0 1 44 542 Tm (LANGUAGES) Tj
-/F1 9 Tf 1 0 0 1 44 526 Tm (- Spanish: Native) Tj
-/F1 9 Tf 1 0 0 1 44 512 Tm (- English: Intermediate \(B1\) — Technical documentation reading and software engineering comprehension) Tj
+/F2 10.5 Tf 1 0 0 1 44 792 Tm (CERTIFICATIONS \(12\)) Tj
+/F1 9 Tf 1 0 0 1 44 775 Tm (- Python University: Zero to Expert \(Udemy, 114 hrs\); Introduction to Git and GitHub \(TodoCode\) | Nov 2026) Tj
+/F1 9 Tf 1 0 0 1 44 759 Tm (- Udemy, Nov 2026: MySQL + ChatGPT and MongoDB; Intensive MySQL Course; SQL: Database Creation;) Tj
+/F1 9 Tf 1 0 0 1 52 746 Tm (JavaScript Mastery; HTML5 and CSS3; Web Development with HTML, CSS & JavaScript) Tj
+/F1 9 Tf 1 0 0 1 44 730 Tm (- Ethical Hacking & AI Development \(BIG School, Oct 2026\); C Programming from Scratch \(Udemy, Jun 2026\)) Tj
+/F1 9 Tf 1 0 0 1 44 714 Tm (- Full Stack Development with Java \(Udemy\): Java, Spring Boot, Hibernate/JPA, REST APIs) Tj
+/F2 10.5 Tf 1 0 0 1 44 684 Tm (LANGUAGES) Tj
+/F1 9 Tf 1 0 0 1 44 667 Tm (- Spanish: native | English: intermediate \(B1\), technical documentation reading) Tj
 ET
 endstream
 endobj
@@ -93,28 +86,28 @@ endobj
 << /Type /Annot /Subtype /Link /Rect [364.3 758.5 498.3 771.4] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://valentino-lemor.pages.dev) >> >>
 endobj
 11 0 obj
-<< /Type /Annot /Subtype /Link /Rect [82.3 745.5 305.0 758.5] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.linkedin.com/in/valentino-lemor-884665382) >> >>
+<< /Type /Annot /Subtype /Link /Rect [81.9 745.5 302.1 758.4] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://www.linkedin.com/in/valentino-lemor-884665382) >> >>
 endobj
 12 0 obj
-<< /Type /Annot /Subtype /Link /Rect [342.4 745.5 478.1 758.5] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/valelemor22-ai) >> >>
+<< /Type /Annot /Subtype /Link /Rect [339.1 745.5 473.3 758.4] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/valelemor22-ai) >> >>
 endobj
 13 0 obj
-<< /Type /Annot /Subtype /Link /Rect [372.5 493.0 494.7 505.7] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/YB22bM94Aeo) >> >>
+<< /Type /Annot /Subtype /Link /Rect [277.9 471.5 400.1 484.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/YB22bM94Aeo) >> >>
 endobj
 14 0 obj
-<< /Type /Annot /Subtype /Link /Rect [371.3 448.5 489.7 461.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/e28yuaD7ZIE) >> >>
+<< /Type /Annot /Subtype /Link /Rect [268.2 426.5 386.6 439.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/e28yuaD7ZIE) >> >>
 endobj
 15 0 obj
-<< /Type /Annot /Subtype /Link /Rect [373.1 404.0 494.7 416.7] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/KPAnPybcnh8) >> >>
+<< /Type /Annot /Subtype /Link /Rect [255.4 381.5 377.1 394.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/KPAnPybcnh8) >> >>
 endobj
 16 0 obj
-<< /Type /Annot /Subtype /Link /Rect [404.7 359.5 529.2 372.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/9Fx6UZZVb2Y) >> >>
+<< /Type /Annot /Subtype /Link /Rect [212.2 336.5 336.7 349.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/9Fx6UZZVb2Y) >> >>
 endobj
 17 0 obj
-<< /Type /Annot /Subtype /Link /Rect [355.1 315.0 480.7 327.7] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/PJ9KmEyIUHw) >> >>
+<< /Type /Annot /Subtype /Link /Rect [188.4 291.5 314.0 304.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://youtu.be/PJ9KmEyIUHw) >> >>
 endobj
 18 0 obj
-<< /Type /Annot /Subtype /Link /Rect [308.3 270.5 474.7 283.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/valelemor22-ai/portfolio) >> >>
+<< /Type /Annot /Subtype /Link /Rect [75.1 246.5 241.5 259.2] /Border [0 0 0] /A << /Type /Action /S /URI /URI (https://github.com/valelemor22-ai/portfolio) >> >>
 endobj
 xref
 0 19
@@ -125,20 +118,20 @@ xref
 0000000218 00000 n 
 0000000320 00000 n 
 0000000535 00000 n 
-0000005512 00000 n 
-0000005648 00000 n 
-0000007784 00000 n 
-0000007955 00000 n 
-0000008125 00000 n 
-0000008314 00000 n 
-0000008484 00000 n 
-0000008649 00000 n 
-0000008814 00000 n 
-0000008979 00000 n 
-0000009144 00000 n 
-0000009309 00000 n 
+0000005277 00000 n 
+0000005413 00000 n 
+0000006330 00000 n 
+0000006501 00000 n 
+0000006671 00000 n 
+0000006860 00000 n 
+0000007030 00000 n 
+0000007195 00000 n 
+0000007360 00000 n 
+0000007525 00000 n 
+0000007690 00000 n 
+0000007855 00000 n 
 trailer
 << /Size 19 /Root 1 0 R >>
 startxref
-9489
+8034
 %%EOF
